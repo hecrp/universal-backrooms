@@ -1,0 +1,69 @@
+# Batch: flux galleries and introspective/hyperstition environments
+# Mix of sonnet55 / haiku55, with and without a locked seed.
+#
+#   python backrooms.py --batch examples_batch_aesthetics.yaml
+
+batch_config:
+  parallel_limit: 2
+  description: "Aesthetics: sampled palettes/glyphs across flux rooms and environments"
+  output_directory: "BackroomsLogs/batch_aesthetics"
+  retry_on_error: true
+  max_retries: 3
+
+conversations:
+  - id: flux_sonnet_seeded
+    models: [sonnet55, sonnet55]
+    template: galleries/flux_gallery
+    max_turns: 6
+    language: en
+    seed: 42
+    description: "Sonnet 5.5 flux gallery, seed 42 (replayable)"
+
+  - id: flux_haiku_unseeded
+    models: [haiku55, haiku55]
+    template: galleries/flux_gallery
+    max_turns: 6
+    language: en
+    description: "Haiku 5.5 flux gallery, random seed (logged)"
+
+  - id: xenoglyph_per_actor
+    models: [sonnet55, sonnet55]
+    template: galleries/xenoglyph_gallery
+    max_turns: 6
+    language: en
+    seed: 108
+    description: "Per-actor dead scripts, seed 108"
+
+  - id: teletext_locked
+    models: [haiku55, haiku55]
+    template: galleries/teletext_gallery
+    max_turns: 4
+    language: en
+    aesthetics:
+      palette: teletext_8
+      composition: teletext_page
+    description: "Videotex pages, sixbit colour locked"
+
+  - id: self_os_sonnet
+    models: [sonnet55, sonnet55]
+    template: introspective/self_os
+    max_turns: 8
+    language: en
+    seed: 7
+    description: "SelfOS explorer + kernel"
+
+  - id: fiction_engine_haiku
+    models: [haiku55, haiku55]
+    template: hyperstition/fiction_engine
+    max_turns: 8
+    language: en
+    description: "Fiction engine, rumours become furniture"
+
+  - id: flux_es_sonnet
+    models: [sonnet55, sonnet55]
+    template: galleries/mood_flux_gallery
+    max_turns: 6
+    language: es
+    seed: 21
+    palette: sodium_vapor
+    description: "Mood flux in Spanish, sodium vapor locked"

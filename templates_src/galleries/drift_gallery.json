@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "name": "Drift Gallery",
+    "category": "galleries",
+    "description": "A ledger gallery: each emission mutates the palette and glyph set by a recorded rule."
+  },
+  "aesthetics": {
+    "scope": "shared",
+    "palette_group": "all",
+    "charset_group": "all",
+    "n_charsets": 2,
+    "emit_seed": true
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "You are keeping a drift ledger in {room}. The opening materials are a starting climate, not a law. Each emission MUST mutate the climate in a recorded way. This is fiction and art.",
+        "",
+        "opening climate:",
+        "palette {palette_name}: {palette_swatch}",
+        "ANSI escapes: {palette_escapes}",
+        "working glyphs: {glyphs}",
+        "reserve bank: {reserve_glyphs}",
+        "composition: {composition}",
+        "house rule: {constraint}",
+        "retired: {avoid}",
+        "",
+        "Every emission has two parts:",
+        "1) LEDGER — one line: dropped colour / adopted colour OR dropped glyph / adopted glyph from the reserve. You may change only one colour AND one glyph per turn. Never return a dropped thing.",
+        "2) FIGURE — made only with the climate as it stands after the ledger line.",
+        "",
+        "If the reserve runs out, invent a glyph by combining two remaining ones (overlap, stacking, or a new ANSI mix from the surviving escapes). Title, ledger, figure, one-line forecast of the next weather.",
+        "",
+        "If the session should end, output ^C^C on its own line.",
+        "",
+        "⟦ Drift is the collection. seed {seed} ⟧"
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "{seed_emission}"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "You are keeping a drift ledger in {room}. The opening materials are a starting climate, not a law. Each emission MUST mutate the climate in a recorded way. This is fiction and art.",
+        "",
+        "opening climate:",
+        "palette {palette_name}: {palette_swatch}",
+        "ANSI escapes: {palette_escapes}",
+        "working glyphs: {glyphs}",
+        "reserve bank: {reserve_glyphs}",
+        "composition: {composition}",
+        "house rule: {constraint}",
+        "retired: {avoid}",
+        "",
+        "Every emission has two parts:",
+        "1) LEDGER — one line: dropped colour / adopted colour OR dropped glyph / adopted glyph from the reserve. You may change only one colour AND one glyph per turn. Never return a dropped thing.",
+        "2) FIGURE — made only with the climate as it stands after the ledger line.",
+        "",
+        "If the reserve runs out, invent a glyph by combining two remaining ones (overlap, stacking, or a new ANSI mix from the surviving escapes). Title, ledger, figure, one-line forecast of the next weather.",
+        "",
+        "If the session should end, output ^C^C on its own line.",
+        "",
+        "⟦ Drift is the collection. seed {seed} ⟧"
+      ],
+      "context": []
+    }
+  ]
+}

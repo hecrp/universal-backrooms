@@ -1,0 +1,164 @@
+{
+  "session_id": "opus55_opus55_galleries_oulipo_gallery_20261027_233213",
+  "metadata": {
+    "start_time": "2026-10-27T23:32:13.852841",
+    "end_time": "2026-10-27T23:32:24.356299",
+    "duration_seconds": 10.503461,
+    "models": [
+      "opus55",
+      "opus55"
+    ],
+    "template": "galleries/oulipo_gallery",
+    "language": "en",
+    "aesthetics": {
+      "seed": 1206197948,
+      "scope": "shared",
+      "language": "en",
+      "actors": [
+        {
+          "seed": 1206197948,
+          "language": "en",
+          "scope": "shared",
+          "actor_index": 0,
+          "palette": "hsl_anchor_70",
+          "palette_mode": "truecolor",
+          "charsets": [
+            "braille",
+            "deseret"
+          ],
+          "composition": "column_rain",
+          "constraint": "no_box_drawing",
+          "theme": "thaw",
+          "room": "gallery_0",
+          "year": "1461-AH",
+          "emission_id": "GAL68.418"
+        },
+        {
+          "seed": 1206197948,
+          "language": "en",
+          "scope": "shared",
+          "actor_index": 0,
+          "palette": "hsl_anchor_70",
+          "palette_mode": "truecolor",
+          "charsets": [
+            "braille",
+            "deseret"
+          ],
+          "composition": "column_rain",
+          "constraint": "no_box_drawing",
+          "theme": "thaw",
+          "room": "gallery_0",
+          "year": "1461-AH",
+          "emission_id": "GAL68.418"
+        }
+      ]
+    }
+  },
+  "conversation": [],
+  "events": [
+    {
+      "type": "aesthetics",
+      "timestamp": "2026-10-27T23:32:14.039209",
+      "data": {
+        "seed": 1206197948,
+        "scope": "shared",
+        "language": "en",
+        "actors": [
+          {
+            "seed": 1206197948,
+            "language": "en",
+            "scope": "shared",
+            "actor_index": 0,
+            "palette": "hsl_anchor_70",
+            "palette_mode": "truecolor",
+            "charsets": [
+              "braille",
+              "deseret"
+            ],
+            "composition": "column_rain",
+            "constraint": "no_box_drawing",
+            "theme": "thaw",
+            "room": "gallery_0",
+            "year": "1461-AH",
+            "emission_id": "GAL68.418"
+          },
+          {
+            "seed": 1206197948,
+            "language": "en",
+            "scope": "shared",
+            "actor_index": 0,
+            "palette": "hsl_anchor_70",
+            "palette_mode": "truecolor",
+            "charsets": [
+              "braille",
+              "deseret"
+            ],
+            "composition": "column_rain",
+            "constraint": "no_box_drawing",
+            "theme": "thaw",
+            "room": "gallery_0",
+            "year": "1461-AH",
+            "emission_id": "GAL68.418"
+          }
+        ]
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:32:16.821374",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude Opus 5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:32:20.437092",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude Opus 5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:32:24.355604",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 3,
+          "actor": "Claude Opus 5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:32:24.355681",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {}
+      }
+    }
+  ],
+  "cost_summary": {
+    "total_cost": 0.0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "cost_by_model": {
+      "opus55": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      }
+    }
+  }
+}

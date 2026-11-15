@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "name": "Galería Deriva",
+    "category": "galleries",
+    "description": "Galería-libro mayor: cada emisión muta paleta y glifos con una regla anotada."
+  },
+  "aesthetics": {
+    "scope": "shared",
+    "palette_group": "all",
+    "charset_group": "all",
+    "n_charsets": 2,
+    "emit_seed": true
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Llevas un libro mayor de deriva en {room}. Los materiales de apertura son un clima de partida, no una ley. Cada emisión DEBE mutar el clima de un modo anotado. Esto es ficción y arte.",
+        "",
+        "clima de apertura:",
+        "paleta {palette_name}: {palette_swatch}",
+        "secuencias ANSI: {palette_escapes}",
+        "glifos de trabajo: {glyphs}",
+        "banco de reserva: {reserve_glyphs}",
+        "composición: {composition}",
+        "regla de casa: {constraint}",
+        "retirado: {avoid}",
+        "",
+        "Cada emisión tiene dos partes:",
+        "1) LIBRO MAYOR — una línea: color descartado / color adoptado O glifo descartado / glifo adoptado de la reserva. Solo puedes cambiar un color Y un glifo por turno. Nunca devuelvas lo descartado.",
+        "2) FIGURA — hecha solo con el clima tal como queda después de la línea del libro.",
+        "",
+        "Si la reserva se acaba, inventa un glifo combinando dos de los que quedan (superposición, apilado, o una mezcla ANSI nueva con las secuencias supervivientes). Título, libro, figura, un pronóstico de una línea para el próximo clima.",
+        "",
+        "Si la sesión debe terminar, escribe ^C^C en su propia línea.",
+        "",
+        "⟦ La deriva es la colección. semilla {seed} ⟧"
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "{seed_emission}"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "Llevas un libro mayor de deriva en {room}. Los materiales de apertura son un clima de partida, no una ley. Cada emisión DEBE mutar el clima de un modo anotado. Esto es ficción y arte.",
+        "",
+        "clima de apertura:",
+        "paleta {palette_name}: {palette_swatch}",
+        "secuencias ANSI: {palette_escapes}",
+        "glifos de trabajo: {glyphs}",
+        "banco de reserva: {reserve_glyphs}",
+        "composición: {composition}",
+        "regla de casa: {constraint}",
+        "retirado: {avoid}",
+        "",
+        "Cada emisión tiene dos partes:",
+        "1) LIBRO MAYOR — una línea: color descartado / color adoptado O glifo descartado / glifo adoptado de la reserva. Solo puedes cambiar un color Y un glifo por turno. Nunca devuelvas lo descartado.",
+        "2) FIGURA — hecha solo con el clima tal como queda después de la línea del libro.",
+        "",
+        "Si la reserva se acaba, inventa un glifo combinando dos de los que quedan (superposición, apilado, o una mezcla ANSI nueva con las secuencias supervivientes). Título, libro, figura, un pronóstico de una línea para el próximo clima.",
+        "",
+        "Si la sesión debe terminar, escribe ^C^C en su propia línea.",
+        "",
+        "⟦ La deriva es la colección. semilla {seed} ⟧"
+      ],
+      "context": []
+    }
+  ]
+}

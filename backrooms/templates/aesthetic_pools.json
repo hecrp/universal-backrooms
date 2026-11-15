@@ -1,0 +1,484 @@
+{
+  "overused": {
+    "colors": [57, 213, 93, 147, 183, 225, 219, 105, 129, 54, 141, 201, 55, 99, 111],
+    "glyphs": "⟡ ∰ ⌇ ∾ ⨳ ☯ ⛧ ∞ ∴ ◈ ◉ ✦ ✧ 𐘀 𐘁 𐘂 𐚀 𐚁 𐚂 ░ ▒ ▓ █ ╔ ╗ ╚ ╝ ═ ║",
+    "en": "retired stock: the magenta-violet highway (256-colors 57, 93, 105, 129, 147, 183, 213, 219, 225), Linear A / Linear B tourist glyphs (𐘀–𐘟, 𐚀–𐚟), and the usual sigil kit ⟡ ∰ ⌇ ∾ ⨳ ☯ ⛧ ∞ ∴ ◈ ◉ ✦ ✧ plus heavy box-drawing ╔═╗. Do not reopen them.",
+    "es": "material retirado: la autopista magenta-violeta (colores 256 57, 93, 105, 129, 147, 183, 213, 219, 225), glifos turísticos de Lineal A / Lineal B (𐘀–𐘟, 𐚀–𐚟), y el kit de sigilos de siempre ⟡ ∰ ⌇ ∾ ⨳ ☯ ⛧ ∞ ∴ ◈ ◉ ✦ ✧ más marcos pesados ╔═╗. No los reabras."
+  },
+  "palettes": {
+    "sodium_vapor": {
+      "colors": [94, 136, 178, 220, 214, 208, 166],
+      "en": "sodium vapor — streetlamp amber eating the fog",
+      "es": "vapor de sodio — ámbar de farola comiéndose la niebla"
+    },
+    "phosphor_green": {
+      "colors": [22, 28, 34, 40, 46, 82, 118],
+      "en": "phosphor green — a CRT that refuses to die",
+      "es": "verde fósforo — un CRT que se niega a apagarse"
+    },
+    "cyanotype": {
+      "colors": [17, 18, 24, 31, 39, 67, 75, 111],
+      "en": "cyanotype — Prussian blue of a sun-print left in rain",
+      "es": "cianotipia — azul de Prusia de una copia al sol olvidada en la lluvia"
+    },
+    "rust_oxide": {
+      "colors": [52, 88, 94, 130, 166, 172, 202],
+      "en": "rust oxide — hull plates remembering salt",
+      "es": "óxido — placas de casco que recuerdan la sal"
+    },
+    "bone_ash": {
+      "colors": [232, 235, 238, 241, 244, 247, 250],
+      "en": "bone ash — greys that used to be a body",
+      "es": "ceniza de hueso — grises que alguna vez fueron cuerpo"
+    },
+    "infrared": {
+      "colors": [52, 88, 124, 160, 196, 197, 203],
+      "en": "infrared — heat looking back",
+      "es": "infrarrojo — el calor que te mira"
+    },
+    "bioluminescent": {
+      "colors": [22, 23, 29, 35, 48, 49, 50, 86],
+      "en": "bioluminescent — something signaling in a trench",
+      "es": "bioluminiscente — algo señalando en una fosa"
+    },
+    "teletext_8": {
+      "colors": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15],
+      "en": "teletext 8 — sixbit colour, no gradients, no mercy",
+      "es": "teletext 8 — color de seis bits, sin degradados, sin piedad"
+    },
+    "thermal": {
+      "colors": [16, 52, 88, 124, 166, 208, 220, 226],
+      "en": "thermal — a fever map of the room",
+      "es": "térmica — mapa de fiebre de la sala"
+    },
+    "moss": {
+      "colors": [22, 28, 64, 65, 71, 107, 143],
+      "en": "moss — damp stone, chlorophyll gossip",
+      "es": "musgo — piedra húmeda, chisme de clorofila"
+    },
+    "ice_core": {
+      "colors": [17, 23, 24, 30, 67, 74, 117, 159],
+      "en": "ice core — trapped year-bubbles, almost white at the cut",
+      "es": "testigo de hielo — burbujas de año atrapadas, casi blanco en el corte"
+    },
+    "nicotine": {
+      "colors": [58, 94, 100, 136, 142, 178, 184],
+      "en": "nicotine — wallpaper of a waiting room that outlived its clinic",
+      "es": "nicotina — papel de un cuarto de espera que sobrevivió a su clínica"
+    },
+    "bruise": {
+      "colors": [17, 18, 53, 54, 89, 96, 60, 66],
+      "en": "bruise — plum dark going yellow at the edge",
+      "es": "moretón — ciruela oscura volviéndose amarilla en el borde"
+    },
+    "lampblack": {
+      "colors": [16, 232, 233, 234, 235, 236, 237],
+      "en": "lampblack — pigment made of burned air",
+      "es": "negro de humo — pigmento hecho de aire quemado"
+    },
+    "cobalt_night": {
+      "colors": [17, 18, 19, 20, 25, 26, 27, 63],
+      "en": "cobalt night — a sky with the streetlights unplugged",
+      "es": "noche de cobalto — un cielo con las farolas desenchufadas"
+    },
+    "iodine": {
+      "colors": [53, 54, 91, 92, 128, 97, 133],
+      "en": "iodine — pharmacy violet, almost medicinal",
+      "es": "yodo — violeta de farmacia, casi medicinal"
+    },
+    "blood_orange": {
+      "colors": [88, 124, 166, 202, 208, 172, 130],
+      "en": "blood orange — pulp and rind, nothing pastel",
+      "es": "naranja sanguina — pulpa y cáscara, nada pastel"
+    },
+    "seafoam": {
+      "colors": [23, 30, 37, 43, 50, 86, 122],
+      "en": "seafoam — a tide that left its alphabet",
+      "es": "espuma de mar — una marea que dejó su alfabeto"
+    },
+    "verdigris": {
+      "colors": [23, 29, 36, 66, 72, 108, 109],
+      "en": "verdigris — copper deciding to become weather",
+      "es": "cardenillo — el cobre decidiendo volverse clima"
+    },
+    "candlewax": {
+      "colors": [223, 187, 180, 144, 137, 94, 58],
+      "en": "candlewax — cream going brown at the wick",
+      "es": "cera de vela — crema volviéndose parda en la mecha"
+    },
+    "chartreuse_fever": {
+      "colors": [58, 64, 70, 106, 148, 154, 190],
+      "en": "chartreuse fever — sickly lime of a warning that never printed",
+      "es": "fiebre chartreuse — lima enfermiza de una alarma que nunca se imprimió"
+    },
+    "paper_cut": {
+      "colors": [224, 223, 187, 181, 138, 95, 52],
+      "en": "paper cut — archival cream with a thin red edge",
+      "es": "corte de papel — crema de archivo con un filo rojo delgado"
+    },
+    "mercury": {
+      "colors": [240, 245, 249, 250, 251, 255, 244],
+      "en": "mercury — almost no color, a mirror pretending to be grey",
+      "es": "mercurio — casi sin color, un espejo fingiendo ser gris"
+    },
+    "coral_reef": {
+      "colors": [167, 173, 179, 209, 168, 73, 37],
+      "en": "coral reef — living pink against a cold green",
+      "es": "arrecife — rosa vivo contra un verde frío"
+    }
+  },
+  "palette_groups": {
+    "all": [
+      "sodium_vapor", "phosphor_green", "cyanotype", "rust_oxide", "bone_ash",
+      "infrared", "bioluminescent", "teletext_8", "thermal", "moss", "ice_core",
+      "nicotine", "bruise", "lampblack", "cobalt_night", "iodine", "blood_orange",
+      "seafoam", "verdigris", "candlewax", "chartreuse_fever", "paper_cut",
+      "mercury", "coral_reef"
+    ],
+    "dark": [
+      "bone_ash", "bruise", "ice_core", "moss", "lampblack", "cobalt_night",
+      "iodine", "cyanotype", "verdigris", "mercury"
+    ],
+    "warm": [
+      "sodium_vapor", "rust_oxide", "nicotine", "infrared", "thermal",
+      "blood_orange", "candlewax", "paper_cut"
+    ],
+    "cool": [
+      "cyanotype", "phosphor_green", "bioluminescent", "ice_core", "seafoam",
+      "verdigris", "cobalt_night"
+    ],
+    "teletext": ["teletext_8"],
+    "generated": []
+  },
+  "charsets": {
+    "braille": {
+      "glyphs": "⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⡀⣀⣄⣤⣦⣶⣷⣿⣾⣽⣻⢿⡿⣟⣯",
+      "en": "braille — raised night-writing, density as volume",
+      "es": "braille — escritura nocturna en relieve, la densidad como volumen"
+    },
+    "sextants": {
+      "glyphs": "🬀🬁🬂🬃🬄🬅🬆🬇🬈🬉🬊🬋🬌🬍🬎🬏🬐🬑🬒🬓🬔🬕🬖🬗🬘🬙🬚🬛🬜🬝🬞🬟🬠🬡🬢🬣🬤🬥🬦🬧🬨🬩🬪🬫🬬🬭🬮🬯🬰🬱🬲🬳🬴🬵🬶🬷🬸🬹🬺🬻",
+      "en": "sextants — six-dot mosaic of a dead videotex",
+      "es": "sextantes — mosaico de seis puntos de un videotex muerto"
+    },
+    "quadrants": {
+      "glyphs": "▖▗▘▙▚▛▜▝▞▟▀▄▌▐",
+      "en": "quadrants — four-bit tiles, half a pixel telling on the other half",
+      "es": "cuadrantes — teselas de cuatro bits, medio píxel delatando al otro"
+    },
+    "block_elements": {
+      "glyphs": "▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▀▔▕▖▗▘▙▚▛▜▝▞▟",
+      "en": "block elements — a bar graph pretending to be weather",
+      "es": "bloques — un gráfico de barras fingiendo ser clima"
+    },
+    "geometric": {
+      "glyphs": "◢◣◤◥▲▼◀▶△▽◁▷◆◇○●◐◑◒◓◕◖◗",
+      "en": "geometric — wedges and moons, no boxes",
+      "es": "geométricos — cuñas y lunas, sin cajas"
+    },
+    "ogham": {
+      "glyphs": "ᚁᚂᚃᚄᚅᚆᚇᚈᚉᚊᚋᚌᚍᚎᚏᚐᚑᚒᚓᚔᚕᚖᚗᚘᚙᚚ",
+      "en": "ogham — notches along a stemline, a tree keeping accounts",
+      "es": "ogham — muescas a lo largo de un tallo, un árbol llevando cuentas"
+    },
+    "tifinagh": {
+      "glyphs": "ⴰⴱⴲⴳⴴⴵⴶⴷⴸⴹⴺⴻⴼⴽⴾⴿⵀⵁⵂⵃⵄⵅⵆⵇⵈⵉⵊⵋⵌⵍⵎⵏⵐⵑⵒⵓⵔⵕⵖⵗ",
+      "en": "tifinagh — geometric Berber letters, dots that remember caravans",
+      "es": "tifinagh — letras bereberes geométricas, puntos que recuerdan caravanas"
+    },
+    "canadian_syllabics": {
+      "glyphs": "ᐁᐃᐄᐅᐆᐊᐋᐱᐲᐳᐴᐸᐹᑉᑎᑏᑐᑑᑕᑖᑦᑭᑮᑯᑰᑲᑳᒃᒉᒋᒌᒍ",
+      "en": "canadian syllabics — rotation as vowel, a compass of sound",
+      "es": "silabario canadiense — la rotación como vocal, una brújula de sonido"
+    },
+    "linear_b": {
+      "glyphs": "𐀀𐀁𐀂𐀃𐀄𐀅𐀆𐀇𐀈𐀉𐀊𐀋𐀍𐀎𐀏𐀐𐀑𐀒𐀓𐀔𐀕𐀖𐀗𐀘𐀙𐀚𐀛𐀜𐀝𐀞",
+      "en": "Linear B — palace inventories, oil and names of the dead",
+      "es": "Lineal B — inventarios de palacio, aceite y nombres de los muertos"
+    },
+    "cuneiform": {
+      "glyphs": "𒀀𒀁𒀂𒀃𒀄𒀅𒀆𒀇𒀈𒀉𒀊𒀋𒀌𒀍𒀎𒀏𒀐𒀑𒀒𒀓𒀔𒀕𒀖𒀗",
+      "en": "cuneiform — wedges pressed into wet clay that never dried",
+      "es": "cuneiforme — cuñas presionadas en arcilla húmeda que nunca secó"
+    },
+    "old_italic": {
+      "glyphs": "𐌀𐌁𐌂𐌃𐌄𐌅𐌆𐌇𐌈𐌉𐌊𐌋𐌌𐌍𐌎𐌏𐌐𐌑𐌒𐌓𐌔𐌕𐌖𐌗",
+      "en": "old italic — letters walking toward Latin and then refusing",
+      "es": "itálico antiguo — letras caminando hacia el latín y luego negándose"
+    },
+    "glagolitic": {
+      "glyphs": "ⰀⰁⰂⰃⰄⰅⰆⰇⰈⰉⰊⰋⰌⰍⰎⰏⰐⰑⰒⰓⰔⰕⰖⰗ",
+      "en": "glagolitic — round liturgies, a gospel that looks like machinery",
+      "es": "glagolítico — liturgias redondas, un evangelio que parece maquinaria"
+    },
+    "phoenician": {
+      "glyphs": "𐤀𐤁𐤂𐤃𐤄𐤅𐤆𐤇𐤈𐤉𐤊𐤋𐤌𐤍𐤎𐤏𐤐𐤑𐤒𐤓𐤔𐤕",
+      "en": "phoenician — the alphabet before it learned vowels",
+      "es": "fenicio — el alfabeto antes de aprender vocales"
+    },
+    "ugaritic": {
+      "glyphs": "𐎀𐎁𐎂𐎃𐎄𐎅𐎆𐎇𐎈𐎉𐎊𐎋𐎌𐎍𐎎𐎏𐎐𐎑𐎒𐎓",
+      "en": "ugaritic — cuneiform alphabet of a port that the sea took back",
+      "es": "ugarítico — alfabeto cuneiforme de un puerto que el mar se llevó"
+    },
+    "cypriot": {
+      "glyphs": "𐠀𐠁𐠂𐠃𐠄𐠅𐠈𐠊𐠋𐠌𐠍𐠎𐠏𐠐𐠑𐠒𐠓𐠔𐠕𐠖",
+      "en": "cypriot syllabary — island writing, copper and vows",
+      "es": "silabario chipriota — escritura de isla, cobre y votos"
+    },
+    "old_persian": {
+      "glyphs": "𐎠𐎡𐎢𐎣𐎤𐎥𐎦𐎧𐎨𐎩𐎪𐎫𐎬𐎭𐎮𐎯𐎰𐎱𐎲𐎳",
+      "en": "old persian — royal inscriptions cut for a king who is now weather",
+      "es": "persa antiguo — inscripciones reales cortadas para un rey que ahora es clima"
+    },
+    "hexagrams": {
+      "glyphs": "䷀䷁䷂䷃䷄䷅䷆䷇䷈䷉䷊䷋䷌䷍䷎䷏䷐䷑䷒䷓䷔䷕䷖䷗",
+      "en": "hexagrams — six broken or whole lines, a weather of decisions",
+      "es": "hexagramas — seis líneas rotas o enteras, un clima de decisiones"
+    },
+    "taixuanjing": {
+      "glyphs": "𝌆𝌇𝌈𝌉𝌊𝌋𝌌𝌍𝌎𝌏𝌐𝌑𝌒𝌓𝌔𝌕𝌖𝌗𝌘𝌙𝌚𝌛𝌜𝌝",
+      "en": "Tai Xuan Jing — ternary tetragrams, a book of four-line nights",
+      "es": "Tai Xuan Jing — tetragramas ternarios, un libro de noches de cuatro líneas"
+    },
+    "alchemical": {
+      "glyphs": "🜁🜂🜃🜄🜅🜆🜇🜈🜉🜊🜋🜌🜍🜎🜏🜐🜑🜒🜓🜔🜕🜖🜗🜘",
+      "en": "alchemical — salts, airs, and operations drawn as jewelry",
+      "es": "alquímicos — sales, aires y operaciones dibujadas como joyería"
+    },
+    "apl": {
+      "glyphs": "⍟⌽⍉⍋⍒⍝⍱⍲⍳⍴⍀⌿↑↓←→⌈⌊∘⊥⊤¨⍨⍪≡≢",
+      "en": "APL — a language of verbs that look like tools",
+      "es": "APL — un lenguaje de verbos que parecen herramientas"
+    },
+    "halfwidth_katakana": {
+      "glyphs": "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ",
+      "en": "halfwidth katakana — a pager's mouth, eight bits of shout",
+      "es": "katakana de ancho medio — la boca de un buscapersonas, ocho bits de grito"
+    },
+    "combining": {
+      "glyphs": "̂ ̃ ̈ ̊ ̋ ̏ ̒ ̓ ̔ ̕ ̖ ̗ ̘ ̙ ̚ ̛ ̽ ̾ ̿ ̅ ̲ ̳ ̴ ̵ ̶ ̷ ̸",
+      "en": "combining diacritics — attach them to plain ASCII bases until the letter becomes weather",
+      "es": "diacríticos combinables — pégalos a bases ASCII hasta que la letra se vuelva clima"
+    },
+    "ascii7": {
+      "glyphs": ".,:;+*=#%@&!?/\\|_-~^`'\"<>()[]{}",
+      "en": "seven-bit ASCII — punctuation as the only permitted fauna",
+      "es": "ASCII de siete bits — la puntuación como única fauna permitida"
+    },
+    "cherokee": {
+      "glyphs": "ᎠᎡᎢᎣᎤᎥᎦᎧᎨᎩᎪᎫᎬᎭᎮᎯᎰᎱᎲᎳᎴᎵᎶᎷ",
+      "en": "cherokee — a syllabary invented on purpose, still looking new",
+      "es": "cheroqui — un silabario inventado a propósito, todavía con cara de nuevo"
+    },
+    "vai": {
+      "glyphs": "ꔀꔁꔂꔃꔄꔅꔆꔇꔈꔉꔊꔋꔌꔍꔎꔏꔐꔑꔒꔓꔔꔕꔖꔗ",
+      "en": "vai — a West African syllabary with the patience of woodgrain",
+      "es": "vai — un silabario de África occidental con la paciencia de la veta"
+    },
+    "bamum": {
+      "glyphs": "ꚠꚡꚢꚣꚤꚥꚦꚧꚨꚩꚪꚫꚬꚭꚮꚯꚰꚱꚲꚳꚴꚵꚶꚷ",
+      "en": "bamum — a script that evolved in one lifetime, still mid-molt",
+      "es": "bamum — una escritura que evolucionó en una sola vida, todavía mudando"
+    },
+    "deseret": {
+      "glyphs": "𐐀𐐁𐐂𐐃𐐄𐐅𐐆𐐇𐐈𐐉𐐊𐐋𐐌𐐍𐐎𐐏𐐐𐐑𐐒𐐓",
+      "en": "deseret — an alphabet for a desert that wanted its own vowels",
+      "es": "deseret — un alfabeto para un desierto que quería sus propias vocales"
+    },
+    "shavian": {
+      "glyphs": "𐑐𐑑𐑒𐑓𐑔𐑕𐑖𐑗𐑘𐑙𐑚𐑛𐑜𐑝𐑞𐑟𐑠𐑡𐑢𐑣",
+      "en": "shavian — phonetic theater, letters that insist on being sounds",
+      "es": "shaviano — teatro fonético, letras que insisten en ser sonidos"
+    },
+    "counting_rods": {
+      "glyphs": "𝍠𝍡𝍢𝍣𝍤𝍥𝍦𝍧𝍨𝍩𝍪𝍫𝍬𝍭𝍮𝍯",
+      "en": "counting rods — numbers laid on a table like bones",
+      "es": "varillas de cálculo — números tendidos en una mesa como huesos"
+    }
+  },
+  "charset_groups": {
+    "all": [
+      "braille", "sextants", "quadrants", "block_elements", "geometric",
+      "ogham", "tifinagh", "canadian_syllabics", "linear_b", "cuneiform",
+      "old_italic", "glagolitic", "phoenician", "ugaritic", "cypriot",
+      "old_persian", "hexagrams", "taixuanjing", "alchemical", "apl",
+      "halfwidth_katakana", "combining", "ascii7", "cherokee", "vai",
+      "bamum", "deseret", "shavian", "counting_rods"
+    ],
+    "dead_scripts": [
+      "ogham", "tifinagh", "linear_b", "cuneiform", "old_italic", "glagolitic",
+      "phoenician", "ugaritic", "cypriot", "old_persian"
+    ],
+    "blocks": ["braille", "sextants", "quadrants", "block_elements", "geometric"],
+    "esoteric": ["hexagrams", "taixuanjing", "alchemical", "apl", "combining", "counting_rods"],
+    "syllabaries": ["canadian_syllabics", "halfwidth_katakana", "cherokee", "vai", "bamum"],
+    "invented": ["deseret", "shavian", "bamum", "apl"],
+    "ascii": ["ascii7"]
+  },
+  "compositions": {
+    "scattered_constellation": {
+      "en": "scattered constellation — isolated sigils across a dark field, no grid, wide margins of silence",
+      "es": "constelación dispersa — sigilos aislados sobre un campo oscuro, sin grilla, márgenes anchos de silencio"
+    },
+    "diagonal_cascade": {
+      "en": "diagonal cascade — material falling from one corner, density increasing as it descends",
+      "es": "cascada diagonal — material cayendo desde una esquina, la densidad aumentando al bajar"
+    },
+    "column_rain": {
+      "en": "column rain — vertical streams of a single family, staggered like weather on a facade",
+      "es": "lluvia en columnas — chorros verticales de una sola familia, desfasados como clima en una fachada"
+    },
+    "concentric": {
+      "en": "concentric — nested rings made of the working glyphs themselves, no box-drawing",
+      "es": "concéntrica — anillos anidados hechos de los propios glifos de trabajo, sin box-drawing"
+    },
+    "catalog_card": {
+      "en": "catalog card — a specimen card: title, locus, pigment, script, one small figure, one line of handling notes",
+      "es": "ficha de catálogo — una ficha de espécimen: título, locus, pigmento, escritura, una figura pequeña, una línea de manejo"
+    },
+    "spectrogram": {
+      "en": "spectrogram — horizontal bands of varying density, a frequency portrait of a feeling",
+      "es": "espectrograma — bandas horizontales de densidad variable, un retrato frecuencial de un sentimiento"
+    },
+    "geological_cut": {
+      "en": "geological cut — stacked strata, each layer a different density or glyph, a cliff of time",
+      "es": "corte geológico — estratos apilados, cada capa una densidad o glifo distinto, un acantilado de tiempo"
+    },
+    "score": {
+      "en": "score — five or seven staff-like rows, glyphs as notes, legend as tempo",
+      "es": "partitura — cinco o siete renglones de pentagrama, glifos como notas, leyenda como tempo"
+    },
+    "map_with_legend": {
+      "en": "map with legend — a field of marks plus a small key that names three of them",
+      "es": "mapa con leyenda — un campo de marcas más una clave pequeña que nombra tres de ellas"
+    },
+    "spiral": {
+      "en": "spiral — a single glyph-path coiling out from a quiet center",
+      "es": "espiral — un solo camino de glifos enrollándose desde un centro quieto"
+    },
+    "horizon_band": {
+      "en": "horizon band — a sky of one density, a ground of another, a thin event on the join",
+      "es": "banda de horizonte — un cielo de una densidad, un suelo de otra, un suceso delgado en la juntura"
+    },
+    "checker_bleed": {
+      "en": "checker bleed — alternating cells whose edges fail, color leaking into the neighbor",
+      "es": "damero que sangra — celdas alternadas cuyos bordes fallan, el color filtrándose al vecino"
+    },
+    "teletext_page": {
+      "en": "teletext page — 40 columns, header bar, mosaic body, footer with a page number; sixbit colour only",
+      "es": "página teletext — 40 columnas, barra de encabezado, cuerpo mosaico, pie con número de página; solo color de seis bits"
+    }
+  },
+  "constraints": {
+    "max_3_colors": {
+      "en": "at most three colours in the whole emission, including background",
+      "es": "como máximo tres colores en toda la emisión, incluido el fondo"
+    },
+    "no_box_drawing": {
+      "en": "no box-drawing characters (no ─│┌┐└┘╔╗╚╝╭╮). Build structure from the working glyphs only",
+      "es": "sin caracteres de box-drawing (nada de ─│┌┐└┘╔╗╚╝╭╮). Construye estructura solo con los glifos de trabajo"
+    },
+    "width_le_48": {
+      "en": "no line wider than 48 columns",
+      "es": "ninguna línea de más de 48 columnas"
+    },
+    "bg_colors_only": {
+      "en": "colour only as background (48;5 or 48;2). Foreground stays default",
+      "es": "color solo como fondo (48;5 o 48;2). El primer plano se queda en el default"
+    },
+    "one_deliberate_error": {
+      "en": "include exactly one deliberate error: a misaligned row, a broken glyph, a colour that does not belong — and do not explain it",
+      "es": "incluye exactamente un error deliberado: una fila desalineada, un glifo roto, un color que no pertenece — y no lo expliques"
+    },
+    "no_letters": {
+      "en": "no Latin letters inside the figure (annotations after the figure are allowed)",
+      "es": "sin letras latinas dentro de la figura (las anotaciones después de la figura sí se permiten)"
+    },
+    "odd_columns_only": {
+      "en": "marks may sit only on odd columns; even columns stay empty",
+      "es": "las marcas solo pueden ir en columnas impares; las pares se quedan vacías"
+    },
+    "silence_band": {
+      "en": "leave three consecutive empty rows somewhere in the figure — a silence the eye has to cross",
+      "es": "deja tres filas vacías consecutivas en algún lugar de la figura — un silencio que el ojo tiene que cruzar"
+    },
+    "no_symmetry": {
+      "en": "forbid bilateral symmetry. If a shape wants to mirror, break it",
+      "es": "prohibida la simetría bilateral. Si una forma quiere espejarse, rómpela"
+    },
+    "single_family_figure": {
+      "en": "the figure itself may use only one glyph family; the other family is reserved for the legend",
+      "es": "la figura misma solo puede usar una familia de glifos; la otra familia se reserva para la leyenda"
+    },
+    "short_emission": {
+      "en": "the figure is at most 8 rows; if it wants to be larger, it has to be denser instead",
+      "es": "la figura tiene como máximo 8 filas; si quiere ser más grande, tiene que ser más densa"
+    },
+    "named_absence": {
+      "en": "title the piece after something that is not pictured",
+      "es": "titula la pieza con el nombre de algo que no está dibujado"
+    }
+  },
+  "themes": {
+    "longing": {"en": "longing", "es": "añoranza"},
+    "rupture": {"en": "rupture", "es": "ruptura"},
+    "afterglow": {"en": "afterglow", "es": "resplandor residual"},
+    "static": {"en": "static", "es": "estática"},
+    "thaw": {"en": "thaw", "es": "deshielo"},
+    "hunger": {"en": "hunger", "es": "hambre"},
+    "drift": {"en": "drift", "es": "deriva"},
+    "hush": {"en": "hush", "es": "silencio cómplice"},
+    "glare": {"en": "glare", "es": "deslumbramiento"},
+    "knot": {"en": "knot", "es": "nudo"},
+    "residue": {"en": "residue", "es": "residuo"},
+    "threshold": {"en": "threshold", "es": "umbral"},
+    "afterimage": {"en": "afterimage", "es": "imagen residual"},
+    "salt": {"en": "salt", "es": "sal"},
+    "silt": {"en": "silt", "es": "limo"},
+    "homesickness": {"en": "homesickness for a room that was never built", "es": "morriña de una habitación que nunca se construyó"}
+  },
+  "years": [
+    "2084", "2119", "1997-that-never-ran", "03.Δ", "1913b", "2266",
+    "1977.5", "year-zero-plus", "4040", "18XX", "2029-rewind", "1461-AH",
+    "the-year-the-clocks-agreed", "late-carbon"
+  ],
+  "rooms": {
+    "unfixed_names": {"en": "Chamber of Unfixed Names", "es": "Cámara de los Nombres sin Fijar"},
+    "sodium_hall": {"en": "Sodium Hall", "es": "Sala de Sodio"},
+    "wet_archive": {"en": "The Wet Archive", "es": "El Archivo Húmedo"},
+    "gallery_0": {"en": "Gallery 0", "es": "Galería 0"},
+    "drift_annex": {"en": "Drift Annex", "es": "Anexo de la Deriva"},
+    "remembers_tomorrow": {"en": "Room That Remembers Tomorrow", "es": "Habitación que Recuerda el Mañana"},
+    "phosphor_cloister": {"en": "Phosphor Cloister", "es": "Claustro de Fósforo"},
+    "catalog_of_absences": {"en": "The Catalog of Absences", "es": "El Catálogo de Ausencias"},
+    "bruise_wing": {"en": "Bruise Wing", "es": "Ala del Moretón"},
+    "waiting_room_b": {"en": "Waiting Room B", "es": "Sala de Espera B"}
+  },
+  "services": [
+    "CEFAX-NIGHT", "ANTIOPE", "ORACLE-OFFAIR", "PRESTEL-DUSK",
+    "TELIDON", "VIDITEL", "TELEINVEST", "MINITEL-PAGE", "CEEFAX-Δ", "SAO/TELE"
+  ],
+  "labels": {
+    "en": {
+      "note": "note",
+      "reflection": "reverberation",
+      "emission": "emission",
+      "opening": "opening",
+      "pigment": "pigment",
+      "script": "script",
+      "locus": "locus",
+      "handling": "handling"
+    },
+    "es": {
+      "note": "nota",
+      "reflection": "reverberación",
+      "emission": "emisión",
+      "opening": "apertura",
+      "pigment": "pigmento",
+      "script": "escritura",
+      "locus": "locus",
+      "handling": "manejo"
+    }
+  }
+}

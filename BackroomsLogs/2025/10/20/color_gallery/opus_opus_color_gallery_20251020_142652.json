@@ -1,0 +1,38 @@
+{
+  "session_id": "opus_opus_color_gallery_20251020_142652",
+  "metadata": {
+    "start_time": "2025-10-20T14:26:52.445158",
+    "end_time": "2025-10-20T14:28:52.115865",
+    "duration_seconds": 119.670724,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "timestamp": "2025-10-20T14:28:02.843498",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude 1"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-20T14:28:41.813221",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude 1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Ejemplo: Dos instancias de Claude Opus 4.5 conversando
+#
+# Este archivo configura una sesión de backrooms con:
+# - Dos instancias idénticas de Claude Opus 4.5
+# - 20 turnos de conversación
+# - Uso de Anthropic Batch API (50% descuento)
+# - Logs compatibles con log-viewer
+#
+# Ejecutar con:
+#   python backrooms.py --batch opus45_batch_example.yaml
+#
+# O forzando explícitamente el batch API:
+#   python backrooms.py --batch opus45_batch_example.yaml --use-batch-api
+
+batch_config:
+  parallel_limit: 1
+  description: "Dos Claude Opus 4.5 en diálogo autónomo"
+  output_directory: "BackroomsLogs/opus45_sessions"
+
+conversations:
+  - id: opus45_dialogue_01
+    models: [opus45, opus45]
+    template: galleries/love_gallery
+    max_turns: 20
+    language: en
+    description: "Claude Opus 4.5 x2 - Exploración de memoria digital y conexión"

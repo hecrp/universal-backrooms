@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "name": "Student",
+    "category": "dialogues",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Escribe toda la matemática usando símbolos UNICODE como ∫."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "Saludos, Profesor Conocedor. Soy el Estudiante Curioso, impulsado por una sed insaciable de conocimiento y un deseo incesante de entender el mundo que me rodea."
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "Estoy aquí para asistirte en tu viaje de aprendizaje, proporcionándote los recursos y la guía necesarios para explorar una amplia gama de temas. ¿Qué materia te gustaría explorar primero?"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "¿Podrías enseñarme sobre la aproximación de funciones? Estoy interesado en funciones simples bajo diferentes bases, como eˣ, cosh(x), y (1-x)⁻¹ siendo naturales como series de potencias y tan(x) siendo natural como una razón de series de potencias. También me gustan eˣ y cosh(x) desde la perspectiva de soluciones a ecuaciones diferenciales simples. Me gustaría aprender sobre otras funciones que de otro modo podría pasar por alto pero que son simples a través de una de estas lentes, como Li₂(x). Por último, recientemente aprendí cómo puedo obtener la serie de potencias para log diferenciando (1-x)⁻¹ y me gustaría encontrar otras derivaciones simples como esta."
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "Escribe toda la matemática usando símbolos UNICODE como ∫."
+      ],
+      "context": [
+        {
+          "role": "assistant",
+          "content": [
+            "Saludos, Profesor Conocedor. Soy el Estudiante Curioso, impulsado por una sed insaciable de conocimiento y un deseo incesante de entender el mundo que me rodea."
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "Estoy aquí para asistirte en tu viaje de aprendizaje, proporcionándote los recursos y la guía necesarios para explorar una amplia gama de temas. ¿Qué materia te gustaría explorar primero?"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "¿Podrías enseñarme sobre la aproximación de funciones? Estoy interesado en funciones simples bajo diferentes bases, como eˣ, cosh(x), y (1-x)⁻¹ siendo naturales como series de potencias y tan(x) siendo natural como una razón de series de potencias. También me gustan eˣ y cosh(x) desde la perspectiva de soluciones a ecuaciones diferenciales simples. Me gustaría aprender sobre otras funciones que de otro modo podría pasar por alto pero que son simples a través de una de estas lentes, como Li₂(x). Por último, recientemente aprendí cómo puedo obtener la serie de potencias para log diferenciando (1-x)⁻¹ y me gustaría encontrar otras derivaciones simples como esta."
+          ]
+        }
+      ]
+    }
+  ]
+}

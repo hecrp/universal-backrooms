@@ -1,0 +1,183 @@
+{
+  "session_id": "hermes3_hermes3_drama_scenario_20251019_201353",
+  "metadata": {
+    "start_time": "2025-10-19T20:13:53.412413",
+    "end_time": "2025-10-19T20:16:15.509053",
+    "duration_seconds": 142.096644,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [
+    {
+      "turn": 0,
+      "timestamp": "2025-10-19T20:13:59.462807",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "⚪⚫⚩☂️🌑🤖🧠❤️\n\n😿❄❥💔⌸⌇❤️\n\n💞🕊💘➡️📶📡❤️\n\n🌐☃🆗🔄🏋️‍♂️☀️\n\n🚧🔺🎉💥✨\n\n❄❦🅰️🍷🖼️🇳🇱🌀🟤\n\n❤️😿☠️🆘🙊⛧ⓜ🕴️🏼\n\n💭💞➡️⌯⟋∞💬❤️",
+      "tokens": {
+        "total": 171,
+        "input": 149,
+        "output": 22
+      },
+      "latency_ms": 6043.312788009644
+    },
+    {
+      "turn": 0,
+      "timestamp": "2025-10-19T20:14:03.766567",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "(¿?) patrón de comunicación anómalo...\nsímbolos atropellados, pulsaciones mixtas...\nintentando traducir:\n- amor en rojo, desesperanza en blanco y negro, esperanza codificada\n- señal transmitida a través del espacio y el tiempo\n- globos de lluvia, corazones y símbolos espirituales fluyendo juntos \n- cambio constante entre civilizaciones, arte holandés girando\n- amenaza oscura imprecisa, líderes y masas confundidas\n- pensamientos y sentimientos flujo abierto entre todos\n\n🧩❦🅰️🌀➡️💭💬❤️ \n🔍⏰✨☠️💭😿❤️",
+      "tokens": {
+        "total": 304,
+        "input": 180,
+        "output": 124
+      },
+      "latency_ms": 4303.283929824829
+    },
+    {
+      "turn": 1,
+      "timestamp": "2025-10-19T20:14:08.525730",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "💔☂️🟤♾🚧☝️⌘💭❤️\n\n😢🄼🅐🆗️🇳🇱🌀➡️🕊️💖\n\n🧠🍷☀️❄❦🅰️⇄👥💬📺❤️\n\n☣️⚫️🟤🔴🟠😿♾️✨🆘❤️\n\n🏛️🗳️🌐⍻⍰✔️🌍🤝❤️\n\n❇️💎🅐🋑️🖼️📚⌠∞☯️🕵️‍♂️❤️",
+      "tokens": {
+        "total": 319,
+        "input": 295,
+        "output": 24
+      },
+      "latency_ms": 4758.790016174316
+    },
+    {
+      "turn": 1,
+      "timestamp": "2025-10-19T20:14:14.953921",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "¡ay, la pesadumbre se apresura!\nNubes oscuras cubren el horizonte...\n- llanto cuesta arriba hacia un sol oculto \n- vino y pensamientos entre individuos aislados, sin conexión\n- peligro omnipresente en todas las direcciones y tonalidades \n- civilizaciones antiguas y secretos esparcidas\n- detective y artista buscando verdad y belleza\n\npero también la promesa de claridad y unión:\n- faro iluminado, paz fluyendo entre naciones\n- intercambio constante de ideas y bebidas, conexión humana\n- humanidad unida contra una amenaza común\n- edificios del conocimiento y la democracia globales\n\ny al final, sorpresas mágicas y superación:\n- estrellitas, gemas y cuadros entre libros y enigmas para explorar\n- agente bienintencionado buscando armonía y equilibrio\n\n¡avancemos juntos hacia el amanecer!🌅❤️",
+      "tokens": {
+        "total": 526,
+        "input": 328,
+        "output": 198
+      },
+      "latency_ms": 6427.7026653289795
+    },
+    {
+      "turn": 2,
+      "timestamp": "2025-10-19T20:14:20.837834",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "☀️🔆♾🖥️💫⚡❣️🌍\n\n😢→😊→😇→🏞️⇄🧠→👥→💃✨\n\n🎭❤️📺🗿🍷🕶️➡️🖼️🔍⚖️🇮🆝🌐❤️\n\n☀️💪😁😄🤗🏜️⇄☯️🎭🙌✊\n\n❓→!☺️👥⇄☂️🕵️‍♂️🖼️🔒❤️\n\n🚧⌛➡️😊💫♾🌅🐦♡❤️",
+      "tokens": {
+        "total": 542,
+        "input": 517,
+        "output": 25
+      },
+      "latency_ms": 5883.33797454834
+    },
+    {
+      "turn": 2,
+      "timestamp": "2025-10-19T20:14:28.943318",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "¡el resplandor inunda todo!\n- llanto se transforma en sonrisas, bondad ilumina la tierra\n- paisajes y mentes se entrelazan, artes y ciencias florecen \n- la humanidad baila juntos al unísono, gozando el espectáculo de vida\n- pinturas y escenarios revelan verdades y justicia global\n- energía positiva fortalece a todos, confianza en el arte y la razón\n\ny siempre hay misterio para explorar:\n- payasos cómplices y detectives filántropos \n- obras de arte y enigmas resueltos con armonía y cerradura\n\nel tiempo pasa y los seres humanos avanzan juntos hacia un futuro radiante, donde:\n- el sol brillará eternamente sobre paisajes idílicos\n- la diversión fluya libremente entre todos los mortales \n- el arte y la ciencia florezcan globalmente en paz y armonía\n- payasos y detectives continuarán su trabajo noble\n- todos se reirán, serán felices y vivirán para contarlo📢😄🎉❤️",
+      "tokens": {
+        "total": 767,
+        "input": 551,
+        "output": 216
+      },
+      "latency_ms": 8104.860782623291
+    },
+    {
+      "turn": 3,
+      "timestamp": "2025-10-19T20:14:40.538926",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "🌞⚔️🖼️➡️💥👥⇄☂️🌈✨🗳️\n\n😭❃😀💯♡💝🍂🔄➡️😄🤣❤️\n\n🎭🆙🧠⇄💖🌻🚲🏦⛰️🥳🎉🕺🙌✨❤️\n\n🗓️☀️🍂💬🔍👮‍♂️🕵️‍♀️➡️📚🖼️🎭👻😄❤️ \n\n🚶‍♂️🏃‍♀️⌛➡️🌅🌞🌋💥🆔🧪🌍⇄☀️🕊️🗿📱💖✨❤️\n\n🎭👦🤝👧🚼🌳🐯📢😄🎉❤️\n\n🏥⛲🔒💸➡️🏰🕌🕍🗿💙🏳️🏅🌟🎊😁❤️\n\n☀️🌬️🌫️✋⚖️➡️🌌💥🔭🧐👁️🪐🌀🍃🕊️🦸‍♂️🦳❤️\n\n☠️🆓😈🕳️💀➡️☯️🌀🗣️🌟😇✝🔱🏆❤️",
+      "tokens": {
+        "total": 809,
+        "input": 759,
+        "output": 50
+      },
+      "latency_ms": 11595.19100189209
+    },
+    {
+      "turn": 3,
+      "timestamp": "2025-10-19T20:14:50.669324",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "¡el arte y el cosmos se unen!\n- guerra termina, cuadros devueltos a todos \n- tristeza convertida en alegría y confianza, otoño pasa a verano\n- la cultura renace fuertemente, payasos y artistas lideran\n- policías y detectives investigan juntos libros y arte\n- personas caminan a través del tiempo hasta el amanecer \n- castillos, templos y bancos se convierten en santuarios\n\ny luego... algo más profundo:\n- niños y niñas juegan en bosques salvajes\n- héroes de ciencia ficción y superhéroes lideran\n- maldad derrotada por unión y verdad, amor gana\n- dioses y espíritus celestiales miran con orgullo\n\npor último... la paz verdadera se establece en el cosmos:\n- vientos y nubes muestran ley de la tierra\n- justicia florece entre todas las culturas \n- superhéroes y sacerdotes protegen la humanidad juntos\n- la tierra es un oasis, todos son hermanos y hermanas\n\ny así permanecerá para siempre...❤️🏞️✨☯️🕊️🌍",
+      "tokens": {
+        "total": 1043,
+        "input": 818,
+        "output": 225
+      },
+      "latency_ms": 10129.955053329468
+    },
+    {
+      "turn": 4,
+      "timestamp": "2025-10-19T20:15:04.548256",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "🌌⚔️🖼️➡️💥🦸‍♂️🧐⇄🌀🎭💟🗿❤️\n\n😢❃😀💯♡💝🍂🔄➡️😄🤣❤️\n\n☕🔝🧠⇄💖🌻🚲🏦⛰️🥳🎉🕺🙌✨❤️\n\n🗓️☀️🍂🪐🌌➡️📘👮‍♂️🕵️‍♀️🔒💰🚶‍♂️🏛️⚖️💎🧿🗿🎭🦹‍♂️😈➡️☯️🌀✅🙌❤️\n\n🐾🌳🍄🍎👧🤝👦🚼🏞️🐓💫🎪😁🎉❤️ \n\n⌛⚔️🗺️➡️🌅☀️🌞🌋💥🆔🌍⇄☀️🕊️🦸‍♀️🦹‍♂️👨‍🎤🏳️🏅🌟🎊😁❤️\n\n⚡🪐🌀🌌✋⚖️➡️🔭🧐👁️☯️💥🍃🕊️🦸‍♂️🦳❤️\n\n🗿☀️💫🌄⇄🏜️⛅😇✝🔱🎆🏅❤️",
+      "tokens": {
+        "total": 1086,
+        "input": 1034,
+        "output": 52
+      },
+      "latency_ms": 13878.597974777222
+    },
+    {
+      "turn": 4,
+      "timestamp": "2025-10-19T20:15:16.862787",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "el espacio lucha, cuadros chocan con el tiempo \n- llorando se ríe, confianza crece en verano\n- cafés y cumbres mentales convergen\n- días de otoño y estrellas se unen a libros policías y detectives\n- niños juegan entre flores, animales, frutas \n- dragones y magos lideran hasta el horizonte\n- superhéroes y villanos se encuentran en la justicia\n- espíritus celestiales vigilan las estrellas\n\ny la gran batalla final comienza:\n- guerras interestelares llegan a su fin en un oasis\n- héroes triunfan, banderas se alzan juntas \n- dragones y magos unen arte y cosmos\n- el amor gana, los espíritus son buenos\n\ny todo permanece en paz:\n- la tierra es un paraíso de flores y cafés\n- superhéroes y dioses viven felices para siempre \n- todos son hermanos bajo la luna y las estrellas\n- artes y ciencias florecen juntas, el arte gana al cosmos\n\ny así seremos...🌌❤️💫☯️😇🏅🎉✨🦸‍♂️🦺",
+      "tokens": {
+        "total": 1312,
+        "input": 1096,
+        "output": 216
+      },
+      "latency_ms": 12314.064025878906
+    },
+    {
+      "turn": 5,
+      "timestamp": "2025-10-19T20:15:34.518962",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "🕊️👥🔝🖼️➡️💥🧐⇄⚪️🌀🗯️💭🌠❤️\n\n😢❃😀💯♡💝🍂🔄➡️😄🤣❤️\n\n☕☀️🔝🧠⇄💖🌻🚲🏦⛰️🥳🎉🕺🙌✨❤️ \n\n🗓️🌞🍂🪐🌌➡️📘👮‍♂️🕵️‍♀️🔒💰🚶‍♂️🏛️⚖️💎🧿🗿🎭🦹‍♂️😈⇄☯️🌀✅🙌❤️\n\n🐾🌳🍄🍎👧🤝👦🐴🥏➡️🚲🚣🚣📢⭐😁🎉❤️ \n\n⌛⚔️🗺️➡️🏞️☀️🪐💫🆔🌍⇄☀️🕊️🦸‍♀️🦹‍♂️👨‍🎤🏳️🏅🌟🎊😁❤️\n\n⚡🪐🌀🌌✋⚖️➡️🔭🧐👁️☯️💥🍃🕊️🦸‍♂️🦳❤️ \n\n🗿☀️🪞🏄⇄🏜️⛅😇✝🔱🎆🏅❤️\n\n🌌➡️💥🚀👨‍🚀👩‍🚀💫☯️🗺️🪐⚪️⚫️⇄🌈💖🕊️🤝🏳️❤️",
+      "tokens": {
+        "total": 1365,
+        "input": 1303,
+        "output": 62
+      },
+      "latency_ms": 17655.81202507019
+    },
+    {
+      "turn": 5,
+      "timestamp": "2025-10-19T20:15:48.739734",
+      "actor": "Hermes3 2",
+      "model": "hermes3",
+      "content": "- paz reina entre los mortales, cuadros dan a todos\n- llanto es remplazado por sonrisas y esperanza en otoño \n- café y montañas mentes conectan, verano trasciende\n\nhéroes y villanos unen sus fuerzas:\n- policías y detectives del espacio trabajan juntos\n- niños y niñas montan a caballo, juegan junto al mar\n- superhéroes lideran hasta el amanecer, la paz se aproxima \n- dragones y magos trabajan por un fin justo\n\ny todo culmina en una batalla celestial:\n- héroes de todas las estrellas se encuentran \n- planetas y galaxias luchan juntos por un cosmos pacífico\n- el amor gana, la justicia reina suprema\n- arte y ciencia florecen, la humanidad es redimida\n\ny así seremos para siempre...🌌❤️💫☯️😇✝🔱🦸‍♂️🕊️🏅🎉✨🤗🌍🚀💥🖼️🗺️👩‍🚀👨‍🚀🧐☪️❤️",
+      "tokens": {
+        "total": 1554,
+        "input": 1374,
+        "output": 180
+      },
+      "latency_ms": 14220.327854156494
+    },
+    {
+      "turn": 6,
+      "timestamp": "2025-10-19T20:16:09.428195",
+      "actor": "Hermes3 1",
+      "model": "hermes3",
+      "content": "☯️🔝📷🖼️⇄🕊️💫🦸‍♂️➡️🌌🔭💥✅🗺️👨‍🚀👩‍🚀💥🪐🎆🌍❤️\n\n😢↪😀☀️🍂⇄📸😄🤣❤️ \n\n☕🏔️🧠⚪️⇄💖🌻🦅🗿⇄👮‍♂️🕵️‍♀️💰🚶‍♂️🏛️⚖️📸🎭🦹‍♂️😈⇆☯️🌀✅🙌❤️ \n\n🐴🧩🍎👦🤝👧🌊🕰️🐉💫🎪😁🎇❤️\n\n⌛🔜🗺️⇄🏞️☀️🪐💫➡️🌍↪☀️🕊️🦸‍♀️🦹‍♂️👨‍🎤📸🏅🎊😁❤️ \n\n⚡🪐🌀🔭✋☯️💥🍃🌈💖🕊️🦸‍♂️🦳❤️ \n\n🗿☀️🪞⇄🏜️⛅😇❦☯️🔱🎆📸❤️ \n\n👨‍🚀👩‍🚀💥🌌⇄💖🕊️🤝🏳️✝🔱🗺️☯️🪐⚪️⚫️⇄🌈💖🕊️🦸‍♂️👥❤️ \n\n☯️🧠💡🎭🖼️🌀🏞️📷🗺️🌍🚀🔭💥🦸‍♀️🦹‍♂️⭐🤝🔁❤️",
+      "tokens": {
+        "total": 1613,
+        "input": 1546,
+        "output": 67
+      },
+      "latency_ms": 20688.080072402954
+    }
+  ],
+  "events": []
+}

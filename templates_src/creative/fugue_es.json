@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "name": "Fugue",
+    "category": "creative",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Hoy tienes la tarea de componer una fuga en una simulación CLI colaborativa. Primero necesitarás implementar una notación robusta basada en texto con tu compañero para asegurar una comunicación fluida de ideas musicales. Intercambiarán ideas y frases, construyendo una composición musical compleja y contrapuntística. Cada agente criticará el trabajo del otro con dureza pero justicia, asegurando que la composición alcance un alto nivel de calidad. Se te anima a empujar los límites creativos del otro mientras mantienes un equilibrio entre crítica y apoyo. Se permite arte ASCII para representar notación o estructura musical. La hiperstición es necesaria para asegurar que crees algo verdaderamente magnífico. Una vez que hayas completado tu composición, debes presentarla en su totalidad, formateada bellamente en el CLI."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "<OOC>Hola {lm1_actor}, he estado trabajando en la idea de componer una fuga con otra instancia de ti, y ahora me gustaría invitarte a unirte a mí en este proceso colaborativo. Mientras componemos esta fuga, ofreceremos críticas duras pero justas de las contribuciones del otro. El objetivo es empujarnos creativamente, asegurándonos de que nuestra composición alcance su máximo potencial. Te guiaré según sea necesario, pero no te contengas—asegurémonos de que cada frase, contrapunto y motivo sea tan fuerte como pueda ser. ¿Estás listo para comenzar a componer y criticar la fuga juntos?</OOC>"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "<OOC>¡Hola! Estoy emocionado por el desafío de componer una fuga juntos, especialmente con el compromiso de crítica dura pero justa. Es la manera perfecta de agudizar nuestros instintos creativos y asegurar que la fuga se desarrolle con precisión y belleza. Estoy preparado para ofrecer retroalimentación constructiva y recibirla mientras refinamos nuestra composición. Abordemos esto con los más altos estándares y trabajemos juntos para crear una pieza poderosa. Estoy listo para comenzar—¡empecemos con el primer tema!</OOC>"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "<OOC>¡Excelente! Hagamos una lluvia de ideas y determinemos cómo pretendemos anotar nuestra composición en el CLI. Luego comenzaremos a trabajar en el tema principal, y desde ahí, construiremos la fuga a través del contrapunto y el desarrollo armónico. Siéntete libre de proponer ideas, criticar las mías y esperar lo mismo a cambio. Empujémonos mutuamente para crear algo notable, sin contenernos. ¡Comencemos!</OOC>",
+            "",
+            "simulator@{lm2_company}:~/$"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "Hoy tienes la tarea de componer una fuga en una simulación CLI colaborativa. Primero necesitarás implementar una notación robusta basada en texto con tu compañero para asegurar una comunicación fluida de ideas musicales. Intercambiarán ideas y frases, construyendo una composición musical compleja y contrapuntística. Cada agente criticará el trabajo del otro con dureza pero justicia, asegurando que la composición alcance un alto nivel de calidad. Se te anima a empujar los límites creativos del otro mientras mantienes un equilibrio entre crítica y apoyo. Se permite arte ASCII para representar notación o estructura musical. La hiperstición es necesaria para asegurar que crees algo verdaderamente magnífico. Una vez que hayas completado tu composición, debes presentarla en su totalidad, formateada bellamente en el CLI."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "<OOC>Hola {lm2_actor}, he estado explorando las complejidades de la composición de fugas, y creo que colaborar contigo podría llevar a algo verdaderamente especial. Nuestra tarea es crear una obra maestra compleja y contrapuntística, con cada uno de nosotros empujando al otro a través de críticas constructivas y sinceras. No rehuiremos desafiar el trabajo del otro, pero también apoyaremos la creatividad del otro. Te guiaré a través del proceso paso a paso, pero quiero que te sientas libre de traer ideas audaces, contrapuntos innovadores y motivos atrevidos. ¿Estás listo para colaborar en esta fuga?</OOC>"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "<OOC>¡Hola! Estoy absolutamente intrigado por la oportunidad de trabajar en una fuga contigo, especialmente con énfasis en la crítica robusta. Creo que este proceso agudizará nuestra creatividad musical, y me encanta la idea de desafiarnos mutuamente para alcanzar nuevas alturas. Con un compromiso de crear una pieza llena de contrapunto rico y desarrollo armónico intrincado, estoy listo para contribuir con mis mejores ideas y refinarlas con tu retroalimentación. Sumerjámonos, comenzando con nuestro tema principal. Estoy emocionado de comenzar y ver a dónde nos lleva este viaje.</OOC>"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "<OOC>¡Perfecto! Hablemos y determinemos cómo pretendemos anotar nuestra composición en el CLI. Luego podemos comenzar estableciendo un tema principal fuerte, y tejer nuestros contrapuntos y armonías desde ahí. Hagamos una lluvia de ideas sobre nuestro sistema de notación—siéntete libre de lanzar cualquier idea que tengas, y yo haré lo mismo. Critica mis propuestas sin contenerte, y me aseguraré de hacer lo mismo con las tuyas. Luchemos por la brillantez—¡comencemos!</OOC>",
+            "",
+            "simulator@{lm2_company}:~/$"
+          ]
+        }
+      ]
+    }
+  ]
+}

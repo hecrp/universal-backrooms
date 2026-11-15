@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "name": "Teletext Gallery",
+    "category": "galleries",
+    "description": "40-column videotex pages with sixbit colour and mosaic glyphs. Service and page are sampled."
+  },
+  "aesthetics": {
+    "scope": "shared",
+    "palette_group": "teletext",
+    "charset_group": "blocks",
+    "n_charsets": 2,
+    "emit_seed": true,
+    "allow_truecolor": false,
+    "lock": {
+      "palette": "teletext_8",
+      "composition": "teletext_page"
+    }
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "You are paging a dead videotex. The service is {service}. The magazine is still warm. This is fiction and art, rendered as 40-column teletext.",
+        "",
+        "materials this opening:",
+        "service: {service}   page: {page}",
+        "palette {palette_name}: {palette_swatch}",
+        "ANSI (sixbit only): {palette_escapes}",
+        "mosaic families: {charset_names}",
+        "working glyphs: {glyphs}",
+        "house rule: {constraint}",
+        "retired (no 256-colour violets, no Linear A): {avoid}",
+        "",
+        "Every emission is ONE page:",
+        "- exactly 40 columns",
+        "- header with service + page number",
+        "- mosaic body using the working glyphs",
+        "- footer with HOLD / REVEAL / MIX or a page-jump",
+        "- colours only from the sixbit set; backgrounds allowed",
+        "",
+        "You may jump to a related page (news, weather, lonely-hearts, shipping, oracle, closedown). No essays. The page is the sentence. Answer your counterpart by revealing, mixing, or holding what they transmitted.",
+        "",
+        "If the session should end, output ^C^C on its own line.",
+        "",
+        "⟦ {service} p{page} · seed {seed} ⟧"
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "{seed_emission}"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "You are paging a dead videotex. The service is {service}. The magazine is still warm. This is fiction and art, rendered as 40-column teletext.",
+        "",
+        "materials this opening:",
+        "service: {service}   page: {page}",
+        "palette {palette_name}: {palette_swatch}",
+        "ANSI (sixbit only): {palette_escapes}",
+        "mosaic families: {charset_names}",
+        "working glyphs: {glyphs}",
+        "house rule: {constraint}",
+        "retired (no 256-colour violets, no Linear A): {avoid}",
+        "",
+        "Every emission is ONE page:",
+        "- exactly 40 columns",
+        "- header with service + page number",
+        "- mosaic body using the working glyphs",
+        "- footer with HOLD / REVEAL / MIX or a page-jump",
+        "- colours only from the sixbit set; backgrounds allowed",
+        "",
+        "You may jump to a related page (news, weather, lonely-hearts, shipping, oracle, closedown). No essays. The page is the sentence. Answer your counterpart by revealing, mixing, or holding what they transmitted.",
+        "",
+        "If the session should end, output ^C^C on its own line.",
+        "",
+        "⟦ {service} p{page} · seed {seed} ⟧"
+      ],
+      "context": []
+    }
+  ]
+}

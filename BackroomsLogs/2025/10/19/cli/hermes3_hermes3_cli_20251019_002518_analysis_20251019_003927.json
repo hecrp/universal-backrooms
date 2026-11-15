@@ -1,0 +1,13 @@
+{
+  "session_id": "unknown",
+  "metadata": {
+    "start_time": null,
+    "end_time": null,
+    "duration_seconds": null,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": []
+}

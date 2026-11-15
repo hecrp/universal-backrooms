@@ -1,0 +1,350 @@
+{
+  "session_id": "sonnet55_sonnet55_hyperstition_fiction_engine_20261027_225659",
+  "metadata": {
+    "start_time": "2026-10-27T22:56:59.501299",
+    "end_time": "2026-10-27T23:01:14.502471",
+    "duration_seconds": 255.001174,
+    "models": [
+      "sonnet55",
+      "sonnet55"
+    ],
+    "template": "hyperstition/fiction_engine",
+    "language": "es",
+    "aesthetics": {
+      "seed": 1819125109,
+      "scope": "shared",
+      "language": "es",
+      "actors": [
+        {
+          "seed": 1819125109,
+          "language": "es",
+          "scope": "shared",
+          "actor_index": 0,
+          "palette": "seafoam",
+          "palette_mode": "indexed",
+          "charsets": [
+            "cypriot",
+            "canadian_syllabics"
+          ],
+          "composition": "diagonal_cascade",
+          "constraint": "odd_columns_only",
+          "theme": "silt",
+          "room": "bruise_wing",
+          "year": "2084",
+          "emission_id": "BRU95.460"
+        },
+        {
+          "seed": 1819125109,
+          "language": "es",
+          "scope": "shared",
+          "actor_index": 0,
+          "palette": "seafoam",
+          "palette_mode": "indexed",
+          "charsets": [
+            "cypriot",
+            "canadian_syllabics"
+          ],
+          "composition": "diagonal_cascade",
+          "constraint": "odd_columns_only",
+          "theme": "silt",
+          "room": "bruise_wing",
+          "year": "2084",
+          "emission_id": "BRU95.460"
+        }
+      ]
+    }
+  },
+  "conversation": [
+    {
+      "turn": 0,
+      "timestamp": "2026-10-27T22:57:06.837826",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> rumor \"La mancha violeta del muro norte avanza un dedo cada vez que alguien miente en el pasillo 3.\"\n  rumor #001 registrado. origen: desconocido (declarado)\n\ntech@panel> carrier --name \"Remedios, limpieza, turno de tarde\" --trait \"no sube la voz, la creen\"\n  portador asignado. tarda en repetirlo; cuando lo hace, parece un dato.\n\ntech@panel> amplify #001 --via carrier --gain 2\n  gain 2/9. susurro en vestuario, una vez en el comedor.\n\ntech@panel> index\n```",
+      "tokens": {
+        "total": 909,
+        "input": 298,
+        "output": 611
+      },
+      "latency_ms": 7074.962854385376,
+      "cost": null
+    },
+    {
+      "turn": 0,
+      "timestamp": "2026-10-27T22:57:17.560217",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\nINDEX    2\nRUMOR    #001 \"La mancha violeta del muro norte avanza un dedo cada vez que\n         alguien miente en el pasillo 3.\"\nCARRIER  Remedios, limpieza, turno de tarde. Fregona, carrito, voz baja.\n         Todavía no lo dice como rumor: lo dice como observación de oficio.\nAMP      +2 (gain 2/9). Sube por el canal: el vestuario es un buen\n         resonador, nadie puede pelear con un susurro. Se frena porque\n         en el comedor lo oyeron una sola vez y nadie lo repitió.\n         Falta el segundo portador, alguien que lo contradiga.\nCHECK    Retrocausal, lectura parcial. La línea de registro dice\n         \"origen: desconocido (declarado)\". Esa declaración ya es una\n         afirmación sin prueba, así que la sesión mintió una vez antes de\n         que el rumor tuviera portadora. Si el pasillo 3 incluye esta\n         consola, la mancha llevaba un dedo de ventaja desde el primer\n         comando. Falla de contención: antes de #001 no hay ninguna\n         mención del muro norte. La mancha entra en el log ya avanzada,\n         sin historia previa, y eso la hace más difícil de desmentir.\nINSTALL  — (bloqueado: index < 6)\n```\n\n```\ntech@panel> _\n```",
+      "tokens": {
+        "total": 1344,
+        "input": 217,
+        "output": 1127
+      },
+      "latency_ms": 10722.156047821045,
+      "cost": null
+    },
+    {
+      "turn": 1,
+      "timestamp": "2026-10-27T22:57:21.390867",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel",
+      "tokens": {
+        "total": 1199,
+        "input": 996,
+        "output": 203
+      },
+      "latency_ms": 3830.4600715637207,
+      "cost": null
+    },
+    {
+      "turn": 1,
+      "timestamp": "2026-10-27T22:57:37.373379",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\nINDEX    2  (sostenido, sin ganancia)\nRUMOR    #001 \"La mancha violeta del muro norte avanza un dedo cada vez que\n         alguien miente en el pasillo 3.\"\nCARRIER  Remedios, limpieza, turno de tarde. Termina el pasillo 3 y\n         escurre la fregona sin decir nada. Un rumor que no se repite\n         tampoco se desmiente.\nAMP      0. Entrada incompleta: prompt sin \">\" y sin comando. Ni suma ni\n         resta. El silencio del panel cuenta como pausa, y la pausa\n         favorece a quien ya habló. El susurro del vestuario sigue ahí,\n         enfriándose despacio. Sin segundo portador, el decaimiento\n         empieza en el próximo ciclo.\nCHECK    Retrocausal, lectura ambigua. Una línea cortada es lo más\n         parecido a una mentira por omisión que puede producir esta\n         consola. Si la regla de #001 se lee con generosidad, el pasillo 3\n         incluye este panel, y la mancha pudo avanzar medio dedo con este\n         turno. Medio dedo no se mide, y por eso nadie lo puede negar.\n         Falla de contención: el log guardó \"tech@panel\" como evento.\n         Quien lea la sesión después encontrará un comando sin cuerpo y\n         dudará si faltó el comando o si alguien lo borró.\nINSTALL  — (bloqueado: index < 6)\n```\n\n```\ntech@panel> _\n```",
+      "tokens": {
+        "total": 928,
+        "input": 13,
+        "output": 915
+      },
+      "latency_ms": 15982.295989990234,
+      "cost": null
+    },
+    {
+      "turn": 2,
+      "timestamp": "2026-10-27T22:57:48.433353",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> # nota: la línea anterior quedó cortada. Era un comando sin cuerpo, no una mentira. Se deja constancia.\n\ntech@panel> carrier --name \"Anselmo, celador, turno de noche\" --trait \"contradice por costumbre, lo oyen aunque no le crean\"\n  portador asignado. no repite el rumor: lo corrige. Una corrección también es una forma de pasarlo.\n\ntech@panel> amplify #001 --via carrier --gain 1\n  gain 1/9. Anselmo dice en el comedor que la mancha \"no se mueve, la he medido\".\n  Nadie le preguntó si la había medido.\n\ntech@panel> check --retro #001 --scope \"pasillo 3, solo registros anteriores al comando 1\"\n\ntech@panel> index\n```",
+      "tokens": {
+        "total": 2063,
+        "input": 1578,
+        "output": 485
+      },
+      "latency_ms": 7119.374752044678,
+      "cost": null
+    },
+    {
+      "turn": 2,
+      "timestamp": "2026-10-27T22:58:03.892973",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\nINDEX    4\nRUMOR    #001 \"La mancha violeta del muro norte avanza un dedo cada vez que\n         alguien miente en el pasillo 3.\"\n         Variante en circulación: #001-b \"la mancha no se mueve, la han\n         medido.\" Es el mismo rumor con la cara al revés.\nCARRIER  Anselmo, celador, turno de noche. Lo dice en el comedor, no en el\n         pasillo 3. Remedios sigue de portadora latente: nadie la ha\n         contradicho a ella, solo a lo que dijo.\nAMP      +2 (gain 1, más 1 de bono por segundo portador).\n         · Sube porque desmentir exige describir. Para negar que la\n           mancha avanza hay que aceptar que tiene una posición, y una\n           posición se puede medir, discutir y vigilar.\n         · Sube porque \"la he medido\" suena a procedimiento. Nadie\n           preguntó, y esa es la parte que funciona.\n         · El decaimiento previsto para este ciclo se cancela: dos\n           portadores en tensión se sostienen mutuamente.\n         · Tope: Anselmo no cree el rumor y nadie cree del todo a Anselmo.\n           El ruido es parejo, y el índice no pasa de 5 por esta vía.\n         · El comentario \"# nota\" no mueve el índice. Entra en el log\n           como constancia, y una constancia de que algo no fue mentira\n           ya admite que alguien pudo pensar que lo era.\nCHECK    Retrocausal con alcance restringido: pasillo 3, registros\n         anteriores al comando 1.\n         Resultado: 0 coincidencias. No hay mancha, no hay muro norte y\n         no hay medición previa. El alcance está limpio.\n         Esa limpieza es el hallazgo. Anselmo afirma una medición que el\n         log no contiene, así que su \"la he medido\" cae en el pasado como\n         un hueco con forma de regla. Hay dos lecturas, y la consola no\n         puede cerrar ninguna:\n         (a) midió, y el registro de pasillo 3 está incompleto;\n         (b) no midió, y ya hubo una mentira dentro de la sesión.\n         Si el pasillo 3 incluye el comedor, (b) pudo costar un dedo.\n         Si no lo incluye, el dedo se gastó en otra parte.\n         Falla de contención: el rumor ya no necesita a Remedios. Ahora\n         se sostiene con la duda sobre si Anselmo midió.\nINSTALL  — (bloqueado: index < 6. Faltan 2. Candidato a subir: que alguien\n         encuentre una marca de lápiz en el muro norte y no sepa quién\n         la hizo.)\n```\n\n```\ntech@panel> _\n```",
+      "tokens": {
+        "total": 2439,
+        "input": 818,
+        "output": 1621
+      },
+      "latency_ms": 15459.281206130981,
+      "cost": null
+    },
+    {
+      "turn": 3,
+      "timestamp": "2026-10-27T22:58:14.305107",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> rumor \"En el muro norte, a un dedo del borde de la mancha, hay una raya corta de lápiz. Nadie la ha firmado.\"\n  rumor #002 registrado. origen: desconocido (declarado, otra vez)\n\ntech@panel> link #002 --to #001 --mode \"no explica, acompaña\"\n  vínculo débil. #002 no prueba a #001; le da un sitio donde apoyarse.\n\ntech@panel> carrier --name \"Dalia, auxiliar, turno de mañana\" --trait \"lo apunta todo, no firma nada\"\n  portador asignado. si lo cuenta, lo cuenta con hora.\n\ntech@panel> amplify #002 --via carrier --gain 2\n  gain 2/9. Dalia lo anota en la libreta del turno entre dos cifras de tensión.\n  Lo lee una enfermera que no tenía por qué leerlo.\n\ntech@panel> embargo #001-b --hold 1\n  la variante de Anselmo se retiene un ciclo. No se desmiente: se deja\n  de oír en el comedor. Que la raya llegue antes que la regla.\n\ntech@panel> check --retro #002 --scope \"muro norte, registros de mantenimiento anteriores al comando 1\" --no-conclude\n\ntech@panel> # nota: no se pide que la raya sea de Anselmo. Se pide que cabría.\n\ntech@panel> index\n```",
+      "tokens": {
+        "total": 3818,
+        "input": 2763,
+        "output": 1055
+      },
+      "latency_ms": 10411.938905715942,
+      "cost": null
+    },
+    {
+      "turn": 3,
+      "timestamp": "2026-10-27T22:59:21.054174",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\nINDEX    7\nRUMOR    #002 \"En el muro norte, a un dedo del borde de la mancha, hay una\n         raya corta de lápiz. Nadie la ha firmado.\"\n         Acoplado a #001 (vínculo débil: acompaña, no explica).\n         #001-b \"la mancha no se mueve, la han medido\" en embargo, ciclo 1/1.\nCARRIER  Dalia, auxiliar, turno de mañana. La libreta del turno, 06:50,\n         entre dos cifras de tensión. Segundo lector: una enfermera que no\n         tenía por qué leerlo. El rumor ya viaja en papel, y el papel no\n         baja la voz.\nAMP      +3 (4 → 7).\n         · +2 por gain. Una hora en una libreta pesa más que una opinión\n           en el comedor.\n         · +1 por el vínculo. #002 es pequeño, concreto y verificable, y\n           arrastra a #001 sin que nadie lo diga. La raya es el sitio\n           donde la mancha por fin puede apoyarse.\n         · 0 por el embargo. Retener #001-b no lo desmiente, solo quita\n           la regla del aire. Sin Anselmo hablando, la raya queda sin\n           contrapeso, y un dato sin contrapeso sube solo.\n         · La nota \"se pide que cabría\" no mueve el índice. Pero \"cabría\"\n           es un hueco con forma de lápiz, y los huecos con forma se\n           llenan.\n         · Techo por esta vía: 8. Nadie ha ido a m",
+      "tokens": {
+        "total": 4412,
+        "input": 2295,
+        "output": 2117
+      },
+      "latency_ms": 19353.63817214966,
+      "cost": null
+    },
+    {
+      "turn": 4,
+      "timestamp": "2026-10-27T22:59:31.472797",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> # nota: el informe llegó cortado en \"Nadie ha ido a m\". No lo completo.\n            # Puede ser \"mirar\", \"medir\" o \"mentir\". Se deja el hueco como está.\n\ntech@panel> install #002 --as \"raya de lápiz, muro norte\" --keep-unsigned\n  index 7 ≥ 6: desbloqueado.\n  instalación parcial. Se instala la raya, no la mancha. La raya es corta,\n  pequeña y no tiene dueño. Es el único objeto del par que cabe en una mano.\n  mobiliario nuevo: una raya de lápiz a un dedo del borde violeta, a la\n  altura de un codo. Nadie recuerda haberla visto llegar.\n\ntech@panel> embargo #001-b --release\n  la variante de Anselmo vuelve al comedor, sin prisa.\n  Ahora tendrá que explicar una raya que no es suya, o decir que sí lo es.\n\ntech@panel> uninstall --dry-run #001\n  (simulación) la mancha se quedaría sin rumor y con raya. Una raya sin\n  mancha es solo una raya, y una mancha con raya ya tiene escala.\n  no se ejecuta.\n\ntech@panel> check --retro #002 --scope \"turno de Anselmo, libreta de Dalia\" --no-conclude\n\ntech@panel> index\n```",
+      "tokens": {
+        "total": 4815,
+        "input": 3782,
+        "output": 1033
+      },
+      "latency_ms": 10418.426752090454,
+      "cost": null
+    },
+    {
+      "turn": 4,
+      "timestamp": "2026-10-27T22:59:55.063701",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\nINDEX    8  (techo de la vía alcanzado)\nRUMOR    #002 \"En el muro norte, a un dedo del borde de la mancha, hay una\n         raya corta de lápiz. Nadie la ha firmado.\"\n         Instalada, sin firma. #001 sigue acoplado. #001-b vuelve al\n         comedor tras el embargo.\nCARRIER  Dalia sigue portando por escrito. Anselmo regresa como segundo\n         portador, pero ya no corrige un rumor: corrige un objeto. Un\n         celador de noche que dice \"esa raya no es mía\" ha admitido que\n         alguien pensó que podía serlo.\nAMP      +1 (7 → 8).\n         · +1 por la instalación. Algo que cabe en una mano se puede\n           señalar. El rumor deja de circular y pasa a estar ahí.\n         · 0 por liberar el embargo. #001-b vuelve flojo, porque llega\n           tarde y a una raya que ya tiene público.\n         · 0 por el dry-run. Simular quitar #001 no lo quita, pero deja\n           escrito que la mancha con raya \"ya tiene escala\". El log lo\n           guardó como frase, y las frases cuentan.\n         · La nota sobre el informe cortado no mueve nada. Dejar el\n           hueco sin completar es la mejor manera de que otros lo\n           completen: \"mirar\", \"medir\" y \"mentir\" empiezan igual.\n         · Techo: 8. Para el 9 hace falta que alguien toque la raya.\nCHECK    Retrocausal, alcance: turno de Anselmo, libreta de Dalia.\n         --no-conclude respetado.\n         Hallazgo: la libreta tiene hoja de noche. Entre dos cifras de\n         tensión, a la altura donde Dalia anotó la raya a las 06:50, hay\n         en el margen un trazo corto de lápiz. No tiene hora ni inicial.\n         Dalia escribe con bolígrafo.\n         El turno de Anselmo termina a las 07:00. El trazo cabe en esos\n         diez minutos, y también en cualquier otro minuto.\n         La consola no concluye. Señala que la raya del muro y la raya\n         del margen se parecen en no tener firma, y que una cosa que se\n         parece a otra ya empezó a ser su copia. Si el margen es anterior\n         al muro, la raya llegó primero al papel. Si es posterior, el\n         papel imitó a la pared.\n         Falla de contención: ninguna de las dos rayas aparece en el log\n         antes del comando 1, y las dos están en el pasado de alguien.\nINSTALL  index ≥ 6. Cambio a la sala: la raya entra al panel como\n         cascada diagonal desde la esquina superior izquierda del muro\n         norte. Cae hacia la derecha y la densidad crece al bajar. En la\n         cuarta fila, a la altura de un codo, queda un único trazo corto\n         sin color propio, para que se vea que nadie lo puso.\n```\n\n```\n[38;5;23m𐠀[0m\n [38;5;30m𐠁𐠂[0m\n  [38;5;37m𐠃█𐠄[0m\n   [38;5;43m𐠅█ – █𐠈[0m\n    [38;5;50m𐠊███𐠋███[0m\n     [38;5;86m𐠌████𐠍████𐠎[0m\n      [38;5;122m𐠏█████𐠐█████𐠑███[0m\n```\n\n```\ntech@panel> _\n```",
+      "tokens": {
+        "total": 6065,
+        "input": 3259,
+        "output": 2806
+      },
+      "latency_ms": 23590.418815612793,
+      "cost": null
+    },
+    {
+      "turn": 5,
+      "timestamp": "2026-10-27T23:00:04.267190",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> # nota: el techo es 8 y la regla del 9 es tocar la raya. No mando a nadie.\n            # Pido que pase quien ya pasa.\n\ntech@panel> amplify #002 --via \"Remedios, limpieza, turno de tarde\" --mode touch --gain 1 --keep-unsigned\n  gain 1/9. Remedios llega al muro norte con la fregona y el carrito.\n  Se detiene a un dedo del borde violeta. No frota. Apoya la yema del pulgar\n  en la raya, como quien comprueba si una p",
+      "tokens": {
+        "total": 2512,
+        "input": 1682,
+        "output": 830
+      },
+      "latency_ms": 9203.3109664917,
+      "cost": null
+    },
+    {
+      "turn": 5,
+      "timestamp": "2026-10-27T23:00:50.922874",
+      "actor": "Claude Sonnet 5.5 2",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> # (entrada cortada en \"comprueba si una p\". Se deja el hueco.\n            #  \"pared\", \"pintura\", \"pregunta\": las tres caben en el pulgar.)\n```\n\n```\nINDEX    9  (muro de carga)\nRUMOR    #002 \"En el muro norte, a un dedo del borde de la mancha, hay una\n         raya corta de lápiz. Nadie la ha firmado.\"\n         Tocada. #001 deja de estar acoplado y pasa a estar apoyado: si se\n         quita la raya, la mancha pierde la escala que le dio #002.\nCARRIER  Remedios, limpieza, turno de tarde. Primera portadora del rumor,\n         ahora portadora del objeto. Ya no lo dice: lo com",
+      "tokens": {
+        "total": 3059,
+        "input": 1452,
+        "output": 1607
+      },
+      "latency_ms": 15131.57606124878,
+      "cost": null
+    },
+    {
+      "turn": 6,
+      "timestamp": "2026-10-27T23:01:14.502390",
+      "actor": "Claude Sonnet 5.5 1",
+      "model": "sonnet55",
+      "content": "```\ntech@panel> # nota: el informe volvió a cortarse, en \"lo com\". Se deja el hueco.\n            # \"comprueba\", \"comparte\", \"compone\": las tres caben en un pulgar.\n            # Remedios tocó la raya sin que nadie la mandara. Eso no se amplifica más.\n\ntech@panel> damp #002 --gain 0 --reason \"tope alcanzado; no se pide el décimo escalón\"\n  sin cambios. El 9 no se baja ni se sube: se deja de empujar.\n\ntech@panel> uninstall --dry-run #002\n  (simulación) la raya se iría y quedaría la marca de un pulgar donde\n  estuvo. Una raya quitada deja más rastro que una raya puesta.\n  no se ejecuta.\n\ntech@panel> check --retro #001 --scope \"mancha, muro norte, últimos diez minutos del turno de tarde\" --no-conclude\n\ntech@panel> # nota: no se pregunta si la mancha avanzó. Esa pregunta\n            # ya la contestó el pulgar de Remedios, y no dijo nada.\n            # El panel queda abierto. La puerta del pasillo 3 también.\n```\n\n^C^C",
+      "tokens": {
+        "total": 1501,
+        "input": 465,
+        "output": 1036
+      },
+      "latency_ms": 10662.904024124146,
+      "cost": null
+    }
+  ],
+  "events": [
+    {
+      "type": "aesthetics",
+      "timestamp": "2026-10-27T22:56:59.762181",
+      "data": {
+        "seed": 1819125109,
+        "scope": "shared",
+        "language": "es",
+        "actors": [
+          {
+            "seed": 1819125109,
+            "language": "es",
+            "scope": "shared",
+            "actor_index": 0,
+            "palette": "seafoam",
+            "palette_mode": "indexed",
+            "charsets": [
+              "cypriot",
+              "canadian_syllabics"
+            ],
+            "composition": "diagonal_cascade",
+            "constraint": "odd_columns_only",
+            "theme": "silt",
+            "room": "bruise_wing",
+            "year": "2084",
+            "emission_id": "BRU95.460"
+          },
+          {
+            "seed": 1819125109,
+            "language": "es",
+            "scope": "shared",
+            "actor_index": 0,
+            "palette": "seafoam",
+            "palette_mode": "indexed",
+            "charsets": [
+              "cypriot",
+              "canadian_syllabics"
+            ],
+            "composition": "diagonal_cascade",
+            "constraint": "odd_columns_only",
+            "theme": "silt",
+            "room": "bruise_wing",
+            "year": "2084",
+            "emission_id": "BRU95.460"
+          }
+        ]
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T22:58:41.341176",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude Sonnet 5.5 2"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:00:18.384467",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude Sonnet 5.5 2"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:00:31.287526",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude Sonnet 5.5 2"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-10-27T23:01:03.002053",
+      "data": {
+        "error_type": "ValueError",
+        "error_msg": "Anthropic refused to respond (stop_reason=refusal). The prompt may trigger safety filters; try a shorter template or different framing.",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude Sonnet 5.5 1"
+        }
+      }
+    }
+  ],
+  "cost_summary": {
+    "total_cost": 0.0,
+    "total_input_tokens": 19618,
+    "total_output_tokens": 15446,
+    "cost_by_model": {
+      "sonnet55": {
+        "input_tokens": 19618,
+        "output_tokens": 15446,
+        "cost": 0.0
+      }
+    }
+  }
+}

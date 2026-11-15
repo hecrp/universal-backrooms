@@ -1,0 +1,62 @@
+{
+  "session_id": "opus45_opus45_scenarios_free_scenario_20260121_224057",
+  "metadata": {
+    "start_time": "2026-01-21T22:40:57.597992",
+    "end_time": "2026-01-21T22:41:01.556813",
+    "duration_seconds": 3.958833,
+    "models": [
+      "opus45",
+      "opus45"
+    ],
+    "template": "scenarios/free_scenario",
+    "language": "es"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "type": "error",
+      "timestamp": "2026-01-21T22:40:58.081277",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-opus-4-5-20250514'}, 'request_id': 'req_011CXML1pfKwt6zoNyam5xCv'}",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude Opus 4.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-01-21T22:40:59.263620",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-opus-4-5-20250514'}, 'request_id': 'req_011CXML1uiRwyoHuVernLoME'}",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude Opus 4.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-01-21T22:41:01.554825",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-opus-4-5-20250514'}, 'request_id': 'req_011CXML25RpqipfujKTx9SvX'}",
+        "details": {
+          "attempt": 3,
+          "actor": "Claude Opus 4.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-01-21T22:41:01.555075",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-opus-4-5-20250514'}, 'request_id': 'req_011CXML25RpqipfujKTx9SvX'}",
+        "details": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "name": "Cli With World Interface",
+    "category": "cli",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Estás interactuando con una interfaz de línea de comandos avanzada llamada exOS v0.5. Para usar un comando, escríbelo en el formato `<entorno> <comando> [parámetros]`.",
+        "",
+        "Comienzas en el prompt de comando de exOS. Siempre que quieras hacer un comentario, hazlo dentro de un comando exo crear_nota <comentario>, porque de lo contrario la terminal exo dará error. Escribe `ayuda` si necesitas asistencia.",
+        "",
+        ""
+      ],
+      "context": [
+        {
+          "role": "assistant",
+          "content": [
+            "ayuda"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "exOS v0.5",
+            "---",
+            "Comando: ayuda",
+            "Hora: 30/10/2024, 2:21:17 PM",
+            "---",
+            "",
+            "Ayuda Global",
+            "",
+            "Entornos disponibles: exo, buscar, web",
+            "Usa \"<entorno> ayuda\" para comandos específicos del entorno.",
+            "",
+            "---",
+            "Escribe 'ayuda' para ver los comandos disponibles."
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": []
+    }
+  ]
+}

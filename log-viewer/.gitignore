@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+frontend/build/
+frontend/.svelte-kit/
+frontend/.vercel/
+
+# Generated dataset (rebuilt from BackroomsLogs on every dev/build)
+frontend/static/data/
+frontend/src/lib/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

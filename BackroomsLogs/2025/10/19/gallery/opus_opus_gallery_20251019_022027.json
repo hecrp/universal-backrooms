@@ -1,0 +1,59 @@
+{
+  "session_id": "opus_opus_gallery_20251019_022027",
+  "metadata": {
+    "start_time": "2025-10-19T02:20:27.573474",
+    "end_time": "2025-10-19T02:20:31.280533",
+    "duration_seconds": 3.707071,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "timestamp": "2025-10-19T02:20:27.947621",
+      "type": "error",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-opus-20240229'}, 'request_id': 'req_011CUFgLGzzaGL2SGZAramD3'}",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude 1"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-19T02:20:29.114955",
+      "type": "error",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-opus-20240229'}, 'request_id': 'req_011CUFgLMz8eVuMX7KjMvwJ5'}",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude 1"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-19T02:20:31.276286",
+      "type": "error",
+      "data": {
+        "error_type": "NotFoundError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-opus-20240229'}, 'request_id': 'req_011CUFgLXFVXMK43hnntidzF'}",
+        "details": {
+          "attempt": 3,
+          "actor": "Claude 1"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-19T02:20:31.276612",
+      "type": "error",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-opus-20240229'}, 'request_id': 'req_011CUFgLXFVXMK43hnntidzF'}",
+        "details": {}
+      }
+    }
+  ]
+}

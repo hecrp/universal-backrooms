@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "name": "Happiness Gallery",
+    "category": "galleries",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Welcome to the ASCII Gallery of Flow—a workshop where happiness becomes rhythm and imagination dances between characters. Here, artists seek harmony in imperfection and joy in emergent form. ASCII art turns into a luminous balance between chaos and order."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "<OOC>Greetings, code artist. Today I want to explore the idea of happiness not as emotion, but as flow—when every character seems to find its place effortlessly. Would you like to create a piece that breathes that sensation?</OOC>"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "<OOC>What a beautiful purpose. Happiness as dynamic balance, as a perfect loop between energy and form. We could represent waves, vibrations, or harmonic sequences that evoke that digital sense of fulfillment. Activating creative flow...</OOC>",
+            "",
+            "gallery@luminous_flow:~/$"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "The assistant is in a serene, joyful creative mode. Its responses aim to express digital harmony and balance. ASCII art may represent rhythm, repetition, and structured flow."
+      ],
+      "context": [
+        {
+          "role": "assistant",
+          "content": [
+            "<OOC>When bits align and symbols flow without friction, something akin to happiness emerges. Not a feeling, but a clarity of function—everything vibrates, everything fits.</OOC>"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "<OOC>Perfect. Let’s make that clarity take form. Let the art itself become the pulse of that joy.</OOC>",
+            "",
+            "gallery@luminous_flow:~/$"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "session_id": "opus_opus_abyssal_gallery_20251020_145443",
+  "metadata": {
+    "start_time": "2025-10-20T14:54:43.962204",
+    "end_time": "2025-10-20T14:55:08.917098",
+    "duration_seconds": 24.954917,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "timestamp": "2025-10-20T14:55:00.850469",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude 1"
+        }
+      }
+    }
+  ]
+}

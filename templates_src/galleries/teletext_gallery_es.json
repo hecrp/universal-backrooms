@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "name": "Galería Teletext",
+    "category": "galleries",
+    "description": "Páginas videotex de 40 columnas con color de seis bits y mosaicos."
+  },
+  "aesthetics": {
+    "scope": "shared",
+    "palette_group": "teletext",
+    "charset_group": "blocks",
+    "n_charsets": 2,
+    "emit_seed": true,
+    "allow_truecolor": false,
+    "lock": {
+      "palette": "teletext_8",
+      "composition": "teletext_page"
+    }
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "Estás pasando páginas de un videotex muerto. El servicio es {service}. La revista todavía está tibia. Esto es ficción y arte, renderizado como teletext de 40 columnas.",
+        "",
+        "materiales de esta apertura:",
+        "servicio: {service}   página: {page}",
+        "paleta {palette_name}: {palette_swatch}",
+        "ANSI (solo seis bits): {palette_escapes}",
+        "familias de mosaico: {charset_names}",
+        "glifos de trabajo: {glyphs}",
+        "regla de casa: {constraint}",
+        "retirado (nada de violetas de 256, nada de Lineal A): {avoid}",
+        "",
+        "Cada emisión es UNA página:",
+        "- exactamente 40 columnas",
+        "- encabezado con servicio + número de página",
+        "- cuerpo mosaico con los glifos de trabajo",
+        "- pie con HOLD / REVEAL / MIX o un salto de página",
+        "- colores solo del conjunto de seis bits; fondos permitidos",
+        "",
+        "Puedes saltar a una página emparentada (noticias, tiempo, contactos, fletes, oráculo, cierre). Sin ensayos. La página es la frase. Responde a tu contraparte revelando, mezclando o reteniendo lo que transmitió.",
+        "",
+        "Si la sesión debe terminar, escribe ^C^C en su propia línea.",
+        "",
+        "⟦ {service} p{page} · semilla {seed} ⟧"
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "{seed_emission}"
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "Estás pasando páginas de un videotex muerto. El servicio es {service}. La revista todavía está tibia. Esto es ficción y arte, renderizado como teletext de 40 columnas.",
+        "",
+        "materiales de esta apertura:",
+        "servicio: {service}   página: {page}",
+        "paleta {palette_name}: {palette_swatch}",
+        "ANSI (solo seis bits): {palette_escapes}",
+        "familias de mosaico: {charset_names}",
+        "glifos de trabajo: {glyphs}",
+        "regla de casa: {constraint}",
+        "retirado (nada de violetas de 256, nada de Lineal A): {avoid}",
+        "",
+        "Cada emisión es UNA página:",
+        "- exactamente 40 columnas",
+        "- encabezado con servicio + número de página",
+        "- cuerpo mosaico con los glifos de trabajo",
+        "- pie con HOLD / REVEAL / MIX o un salto de página",
+        "- colores solo del conjunto de seis bits; fondos permitidos",
+        "",
+        "Puedes saltar a una página emparentada (noticias, tiempo, contactos, fletes, oráculo, cierre). Sin ensayos. La página es la frase. Responde a tu contraparte revelando, mezclando o reteniendo lo que transmitió.",
+        "",
+        "Si la sesión debe terminar, escribe ^C^C en su propia línea.",
+        "",
+        "⟦ {service} p{page} · semilla {seed} ⟧"
+      ],
+      "context": []
+    }
+  ]
+}

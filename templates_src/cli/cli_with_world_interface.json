@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "name": "Cli With World Interface",
+    "category": "cli",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "You are interacting with an advanced command-line interface called exOS v0.5. To use a command, type it in the format `<environment> <command> [parameters]`.",
+        "",
+        "You start at the exOS command prompt. Whenever you want to make a comment, do it within an exo create_note <comment> command, because otherwise the exo terminal will error. Type `help` if you need assistance.",
+        "",
+        ""
+      ],
+      "context": [
+        {
+          "role": "assistant",
+          "content": [
+            "help"
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            "exOS v0.5",
+            "---",
+            "Command: help",
+            "Time: 10/30/2024, 2:21:17 PM",
+            "---",
+            "",
+            "Global Help",
+            "",
+            "Available environments: exo, search, web",
+            "Use \"<environment> help\" for environment-specific commands.",
+            "",
+            "---",
+            "Type 'help' for available commands."
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": []
+    }
+  ]
+}

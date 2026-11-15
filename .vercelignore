@@ -1,0 +1,11 @@
+.venv
+venv
+__pycache__
+.env
+backrooms-dashboard
+docs
+templates_src
+**/node_modules
+**/*.backup
+log-viewer/frontend/build
+log-viewer/frontend/.svelte-kit

@@ -1,0 +1,74 @@
+{
+  "session_id": "gpt55_gpt55_cli_cli_20260514_193033",
+  "metadata": {
+    "start_time": "2026-05-14T19:30:33.049710",
+    "end_time": "2026-05-14T19:30:37.070195",
+    "duration_seconds": 4.020493,
+    "models": [
+      "gpt55",
+      "gpt55"
+    ],
+    "template": "cli/cli",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "type": "error",
+      "timestamp": "2026-05-14T19:30:33.764042",
+      "data": {
+        "error_type": "AuthenticationError",
+        "error_msg": "Error code: 401 - {'error': {'message': 'Incorrect API key provided: your_ope************here. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}",
+        "details": {
+          "attempt": 1,
+          "actor": "GPT-5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-05-14T19:30:34.918869",
+      "data": {
+        "error_type": "AuthenticationError",
+        "error_msg": "Error code: 401 - {'error': {'message': 'Incorrect API key provided: your_ope************here. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}",
+        "details": {
+          "attempt": 2,
+          "actor": "GPT-5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-05-14T19:30:37.068524",
+      "data": {
+        "error_type": "AuthenticationError",
+        "error_msg": "Error code: 401 - {'error': {'message': 'Incorrect API key provided: your_ope************here. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}",
+        "details": {
+          "attempt": 3,
+          "actor": "GPT-5.5 1"
+        }
+      }
+    },
+    {
+      "type": "error",
+      "timestamp": "2026-05-14T19:30:37.068670",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "Error code: 401 - {'error': {'message': 'Incorrect API key provided: your_ope************here. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}",
+        "details": {}
+      }
+    }
+  ],
+  "cost_summary": {
+    "total_cost": 0.0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "cost_by_model": {
+      "gpt55": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      }
+    }
+  }
+}

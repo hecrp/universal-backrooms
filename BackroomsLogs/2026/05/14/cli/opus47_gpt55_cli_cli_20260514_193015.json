@@ -1,0 +1,33 @@
+{
+  "session_id": "opus47_gpt55_cli_cli_20260514_193015",
+  "metadata": {
+    "start_time": "2026-05-14T19:30:15.742333",
+    "end_time": "2026-05-14T19:30:17.514335",
+    "duration_seconds": 1.772014,
+    "models": [
+      "opus47",
+      "gpt55"
+    ],
+    "template": "cli/cli",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [],
+  "cost_summary": {
+    "total_cost": 0.0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "cost_by_model": {
+      "opus47": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      },
+      "gpt55": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost": 0.0
+      }
+    }
+  }
+}

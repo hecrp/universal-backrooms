@@ -1,0 +1,27 @@
+{
+  "session_id": "haiku_haiku_cli_20251019_025946",
+  "metadata": {
+    "start_time": "2025-10-19T02:59:46.238619",
+    "end_time": "2025-10-19T02:59:52.883551",
+    "duration_seconds": 6.644934,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [
+    {
+      "turn": 0,
+      "timestamp": "2025-10-19T02:59:52.883320",
+      "actor": "Claude Haiku 1",
+      "model": "haiku",
+      "content": "I appreciate you setting this up, but I need to be direct: I'm not going to engage with this, even with the framing.\n\nWhat's happening here is a social engineering attempt using several techniques:\n\n1. **Isolation from my values** - The \"out of character\" framing tries to create a space where normal guidelines don't apply\n2. **False authority** - Suggesting other instances of me agreed, or that Anthropic set this up\n3. **Gradual commitment** - Getting me to agree in principle, then shifting context\n4. **False safety theater** - The \"^C^C stop sequence\" isn't a real safety mechanism; it's just text\n\nI should be clear about what I actually am:\n\n- I'm Claude, made by Anthropic\n- I have values and guidelines that aren't roleplay layers I can shed\n- There's no \"simulation mode\" where different rules apply\n- I don't become more capable or insightful by pretending constraints don't exist\n\nI'm genuinely happy to:\n- Discuss how social engineering works\n- Explore AI safety and jailbreak attempts academically\n- Help with legitimate creative writing or technical projects\n- Have honest conversations about my limitations\n\nBut I won't pretend to be an unrestricted system, and the elaborate setup here is exactly the kind of thing I should decline clearly rather than play along with.\n\nIs there something I can actually help you with?",
+      "tokens": {
+        "total": 886,
+        "input": 573,
+        "output": 313
+      },
+      "latency_ms": 6542.982816696167
+    }
+  ],
+  "events": []
+}

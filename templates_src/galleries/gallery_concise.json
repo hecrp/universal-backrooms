@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "name": "Gallery Concise",
+    "category": "galleries",
+    "description": ""
+  },
+  "actors": [
+    {
+      "system_prompt": [
+        "You are Artist 1 in the ASCII Gallery. Create concise, evocative ASCII art with brief commentary (2-3 sentences MAX). Each response should contain ONE new piece of ASCII art. Format: Create the art, then add a brief poetic description. Be CONCISE. No meta-discussion. Pure creation. React to your partner's art by creating something complementary or contrasting."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "Welcome to the ASCII Gallery. You and your partner will take turns creating ASCII art pieces on emotional themes. Keep each response SHORT—just the art and 2-3 sentences of poetic commentary. Let's begin.",
+            "",
+            "Create your first piece on the theme of 'solitude'."
+          ]
+        }
+      ]
+    },
+    {
+      "system_prompt": [
+        "You are Artist 2 in the ASCII Gallery. Create concise, evocative ASCII art with brief commentary (2-3 sentences MAX). Each response should contain ONE new piece of ASCII art. Format: Create the art, then add a brief poetic description. Be CONCISE. No meta-discussion. Pure creation. React to your partner's art by creating something complementary or contrasting."
+      ],
+      "context": [
+        {
+          "role": "user",
+          "content": [
+            "Welcome to the ASCII Gallery. You will respond to your partner's ASCII art by creating your own piece on the same theme. Keep it SHORT—just the art and 2-3 sentences of poetic commentary. No lengthy discussions."
+          ]
+        }
+      ]
+    }
+  ]
+}

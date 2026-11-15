@@ -1,0 +1,33 @@
+# Secrets and local configuration (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node (log-viewer, backrooms-dashboard)
+node_modules/
+
+# Editor and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Runtime output
+*.log
+batch.pid
+
+# Raw pre-cleaning copies written by utils/log_cleaner.py (the cleaned .json is the source of truth)
+BackroomsLogs/**/*.backup

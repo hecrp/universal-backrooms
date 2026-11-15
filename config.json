@@ -1,0 +1,304 @@
+{
+  "models": {
+    "sonnet": {
+      "api_name": "claude-sonnet-4-5-20250929",
+      "display_name": "Claude",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000003,
+      "cost_per_output_token": 0.000015,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching habilitado por defecto - reduce costos hasta 90% y latencia hasta 85%",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Prompt Caching: write=+25%, read=-90%"
+    },
+    "opus": {
+      "api_name": "claude-opus-4-1-20250805",
+      "api_name_4": "claude-opus-4-20250514",
+      "display_name": "Claude",
+      "company": "anthropic",
+      "temperature": 0.96,
+      "max_tokens": 4096,
+      "cost_per_input_token": 0.000015,
+      "cost_per_output_token": 0.000075,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching habilitado por defecto - reduce costos hasta 90% y latencia hasta 85%",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Prompt Caching: write=$0.01875/MTok, read=$0.0015/MTok (90% ahorro)"
+    },
+    "haiku": {
+      "api_name": "claude-3-5-haiku-20241022",
+      "api_name_4": "claude-haiku-4-5",
+      "display_name": "Claude Haiku",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 4096,
+      "cost_per_input_token": 0.00025,
+      "cost_per_output_token": 0.00125,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching habilitado por defecto - reduce costos hasta 90% y latencia hasta 85%",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Prompt Caching: write=$0.0003125/MTok, read=$0.000025/MTok (90% ahorro) - Modelo rápido y económico"
+    },
+    "opus45": {
+      "api_name": "claude-opus-4-5-20251101",
+      "display_name": "Claude Opus 4.5",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000015,
+      "cost_per_output_token": 0.000075,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Claude Opus 4.5 - Most capable model. Use --batch for 50% discount via Batch API"
+    },
+    "opus46": {
+      "api_name": "claude-opus-4-6",
+      "display_name": "Claude Opus 4.6",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000005,
+      "cost_per_output_token": 0.000025,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Claude Opus 4.6 - Most capable model (1M context, extended thinking). $5/M input, $25/M output"
+    },
+    "opus47": {
+      "api_name": "claude-opus-4-7",
+      "display_name": "Claude Opus 4.7",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000005,
+      "cost_per_output_token": 0.000025,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Claude Opus 4.7 - Most capable model (1M context, adaptive thinking). $5/M input, $25/M output"
+    },
+    "opus55": {
+      "api_name": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 16384,
+      "cost_per_input_token": 0.000004,
+      "cost_per_output_token": 0.00002,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "metadata": {
+        "effort": "medium"
+      },
+      "_comment": "Claude Opus 5.5 - adaptive thinking always on. Override effort in metadata (low|medium|high|xhigh|max). $4/M input, $20/M output"
+    },
+    "sonnet45": {
+      "api_name": "claude-sonnet-4-5-20250929",
+      "display_name": "Claude Sonnet 4.5",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000003,
+      "cost_per_output_token": 0.000015,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "_comment": "Claude Sonnet 4.5 - Fast and capable. Use --batch for 50% discount via Batch API"
+    },
+    "sonnet55": {
+      "api_name": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 16384,
+      "cost_per_input_token": 0.000002,
+      "cost_per_output_token": 0.00001,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.05
+      },
+      "metadata": {
+        "effort": "high"
+      },
+      "_comment": "Claude Sonnet 5.5 - adaptive thinking (API default effort: high). Override effort in metadata (low|medium|high|xhigh|max). $2/M input, $10/M output, cache read 5%"
+    },
+    "haiku55": {
+      "api_name": "claude-haiku-5-5",
+      "display_name": "Claude Haiku 5.5",
+      "company": "anthropic",
+      "temperature": 1.0,
+      "max_tokens": 16384,
+      "cost_per_input_token": 0.0000001,
+      "cost_per_output_token": 0.0000005,
+      "prompt_caching": {
+        "enabled": true,
+        "description": "Prompt Caching enabled - 50% additional discount with Batch API",
+        "cache_write_cost_multiplier": 1.25,
+        "cache_read_cost_multiplier": 0.10
+      },
+      "metadata": {
+        "effort": "medium"
+      },
+      "_comment": "Claude Haiku 5.5 - fastest, adaptive thinking (API default effort: medium). Prices shown are for prompts up to 100k tokens ($0.10/M in, $0.50/M out); above 100k tokens prices are 5x ($0.50/M in, $2.50/M out). Minimum cacheable prompt: 512 tokens"
+    },
+    "gpt4o": {
+      "api_name": "gpt-4o-2024-08-06",
+      "display_name": "GPT4o",
+      "company": "openai",
+      "temperature": 1.0,
+      "max_tokens": 1024,
+      "cost_per_input_token": 0.0000025,
+      "cost_per_output_token": 0.00001
+    },
+    "gpt55": {
+      "api_name": "gpt-5.5",
+      "display_name": "GPT-5.5",
+      "company": "openai",
+      "temperature": 1.0,
+      "max_tokens": 8192,
+      "cost_per_input_token": 0.000005,
+      "cost_per_output_token": 0.00003,
+      "metadata": {
+        "api": "responses",
+        "supports_native_system": true,
+        "reasoning_effort": "medium"
+      },
+      "_comment": "Uses OpenAI Responses API; system prompt is native (not injected in user). $5/M input, $30/M output. Override reasoning_effort in metadata if needed."
+    },
+    "o1-preview": {
+      "api_name": "o1-preview",
+      "display_name": "O1",
+      "company": "openai",
+      "temperature": 1.0,
+      "max_tokens": 4000,
+      "cost_per_input_token": 0.000015,
+      "cost_per_output_token": 0.00006
+    },
+    "hermes3": {
+      "api_name": "hermes3:8b",
+      "display_name": "Hermes3",
+      "company": "ollama",
+      "temperature": 0.6,
+      "max_tokens": 4096,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "hermes4": {
+      "api_name": "hermes4:14b",
+      "display_name": "Hermes4",
+      "company": "ollama",
+      "temperature": 0.5,
+      "max_tokens": 4096,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "o1-mini": {
+      "api_name": "o1-mini",
+      "display_name": "Mini",
+      "company": "openai",
+      "temperature": 1.0,
+      "max_tokens": 4000,
+      "cost_per_input_token": 0.000003,
+      "cost_per_output_token": 0.000012
+    }
+  },
+  "world_interface": {
+    "url": "http://localhost:3000/v1/chat/completions",
+    "timeout": 30
+  },
+  "limits": {
+    "max_cost_per_session": 10.0,
+    "max_tokens_per_turn": 8192,
+    "max_retries": 3,
+    "retry_delay": 1
+  },
+  "ollama": {
+    "endpoint": "http://localhost:11434/api/chat",
+    "generate_endpoint": "http://localhost:11434/api/generate",
+    "timeout": 60,
+    "analysis_model": "llama3.2"
+  },
+  "ollama_models": {
+    "llama3": {
+      "api_name": "llama3.2",
+      "display_name": "Llama",
+      "company": "ollama",
+      "temperature": 1.0,
+      "max_tokens": 2048,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "mistral": {
+      "api_name": "mistral",
+      "display_name": "Mistral",
+      "company": "ollama",
+      "temperature": 1.0,
+      "max_tokens": 2048,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "phi": {
+      "api_name": "phi3",
+      "display_name": "Phi",
+      "company": "ollama",
+      "temperature": 1.0,
+      "max_tokens": 2048,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "gemma": {
+      "api_name": "gemma2",
+      "display_name": "Gemma",
+      "company": "ollama",
+      "temperature": 1.0,
+      "max_tokens": 2048,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    },
+    "qwen": {
+      "api_name": "qwen2.5",
+      "display_name": "Qwen",
+      "company": "ollama",
+      "temperature": 1.0,
+      "max_tokens": 2048,
+      "cost_per_input_token": 0.0,
+      "cost_per_output_token": 0.0
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "console_output": true
+  }
+}
+

@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-bg-primary text-text-primary font-sans;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border-secondary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-muted;
+}
+
+/* Code blocks */
+pre {
+  @apply bg-bg-tertiary rounded-lg p-4 overflow-x-auto font-mono text-sm;
+}
+
+code {
+  @apply font-mono text-sm;
+}
+
+/* Message content styling */
+.message-content {
+  @apply leading-relaxed;
+}
+
+.message-content p {
+  @apply mb-3 last:mb-0;
+}
+
+.message-content pre {
+  @apply my-4;
+}
+
+.message-content ul, .message-content ol {
+  @apply ml-6 mb-3;
+}
+
+.message-content li {
+  @apply mb-1;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  @apply flex gap-1 items-center;
+}
+
+.typing-indicator span {
+  @apply w-2 h-2 rounded-full bg-text-muted;
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+}
+
+/* Radix UI overrides */
+[data-radix-popper-content-wrapper] {
+  z-index: 50 !important;
+}
+
+/* xterm.js terminal styling */
+.xterm {
+  padding: 8px;
+  height: 100%;
+}
+
+.xterm-viewport {
+  background-color: transparent !important;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  }
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+  }
+
+.xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

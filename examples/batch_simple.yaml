@@ -1,0 +1,48 @@
+# 🎯 Ejemplo Simple de Batch
+# 
+# Este es un ejemplo mínimo para empezar con el modo batch.
+# Ejecuta 5 conversaciones en paralelo.
+#
+# Uso:
+#   python backrooms.py --batch examples_batch_simple.yaml
+
+batch_config:
+  parallel_limit: 5
+  description: "Mi primer batch de conversaciones"
+
+conversations:
+  - id: conv_01
+    models: [opus, opus]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "Primera conversación"
+  
+  - id: conv_02
+    models: [gpt4o, sonnet]
+    template: science
+    max_turns: 10
+    language: en
+    description: "Segunda conversación"
+  
+  - id: conv_03
+    models: [llama3, mistral]
+    template: ethics
+    max_turns: 10
+    language: es
+    description: "Tercera conversación en español"
+  
+  - id: conv_04
+    models: [opus, gpt4o]
+    template: cli
+    max_turns: 15
+    language: en
+    description: "Cuarta conversación extendida"
+  
+  - id: conv_05
+    models: [sonnet, sonnet]
+    template: galleries/love_gallery
+    max_turns: 20
+    language: en
+    description: "Quinta conversación creativa"
+

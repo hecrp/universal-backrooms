@@ -1,0 +1,221 @@
+# 🚀 Ejemplo de Configuración Batch para UniversalBackrooms
+# 
+# Este archivo permite ejecutar múltiples conversaciones en paralelo
+# con diferentes configuraciones.
+#
+# Uso:
+#   python backrooms.py --batch examples_batch_experiment.yaml
+
+# ═══════════════════════════════════════════════════════════════
+# CONFIGURACIÓN DEL BATCH
+# ═══════════════════════════════════════════════════════════════
+
+batch_config:
+  # Número de conversaciones a ejecutar en paralelo simultáneamente
+  parallel_limit: 5
+  
+  # Descripción del experimento (aparece en logs)
+  description: "Experimento comparativo: Evaluación de modelos en diferentes templates"
+  
+  # Directorio donde guardar los logs (se crea automáticamente)
+  output_directory: "BackroomsLogs/batch_experiments"
+  
+  # Reintentar conversaciones que fallen
+  retry_on_error: true
+  
+  # Número máximo de reintentos
+  max_retries: 3
+
+# ═══════════════════════════════════════════════════════════════
+# LISTA DE CONVERSACIONES
+# ═══════════════════════════════════════════════════════════════
+
+conversations:
+  
+  # ─────────────────────────────────────────────────────────────
+  # Grupo 1: Comparación de modelos con CLI template
+  # ─────────────────────────────────────────────────────────────
+  
+  - id: cli_opus_vs_opus
+    models: [opus, opus]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "Opus vs Opus - CLI exploration (control)"
+  
+  - id: cli_sonnet_vs_sonnet
+    models: [sonnet, sonnet]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "Sonnet vs Sonnet - CLI exploration"
+  
+  - id: cli_gpt4o_vs_gpt4o
+    models: [gpt4o, gpt4o]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "GPT-4o vs GPT-4o - CLI exploration"
+  
+  - id: cli_opus_vs_gpt4o
+    models: [opus, gpt4o]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "Opus vs GPT-4o - CLI exploration (cross-model)"
+  
+  - id: cli_llama_vs_mistral
+    models: [llama3, mistral]
+    template: cli
+    max_turns: 10
+    language: en
+    description: "Llama vs Mistral - CLI exploration (free models)"
+  
+  # ─────────────────────────────────────────────────────────────
+  # Grupo 2: Science template comparison
+  # ─────────────────────────────────────────────────────────────
+  
+  - id: science_opus_vs_sonnet
+    models: [opus, sonnet]
+    template: science
+    max_turns: 15
+    language: en
+    description: "Opus vs Sonnet - Scientific discussion"
+  
+  - id: science_gpt4o_vs_sonnet
+    models: [gpt4o, sonnet]
+    template: science
+    max_turns: 15
+    language: en
+    description: "GPT-4o vs Sonnet - Scientific discussion"
+  
+  # ─────────────────────────────────────────────────────────────
+  # Grupo 3: Conversaciones en español
+  # ─────────────────────────────────────────────────────────────
+  
+  - id: ethics_es_opus_vs_opus
+    models: [opus, opus]
+    template: ethics
+    max_turns: 10
+    language: es
+    description: "Opus vs Opus - Debate ético (español)"
+  
+  - id: science_es_sonnet_vs_sonnet
+    models: [sonnet, sonnet]
+    template: science
+    max_turns: 10
+    language: es
+    description: "Sonnet vs Sonnet - Discusión científica (español)"
+  
+  # ─────────────────────────────────────────────────────────────
+  # Grupo 4: Templates creativos
+  # ─────────────────────────────────────────────────────────────
+  
+  - id: gallery_opus_vs_opus
+    models: [opus, opus]
+    template: galleries/love_gallery
+    max_turns: 20
+    language: en
+    description: "Opus vs Opus - Love gallery (creative)"
+  
+  - id: fugue_sonnet_vs_sonnet
+    models: [sonnet, sonnet]
+    template: creative/fugue
+    max_turns: 25
+    language: en
+    description: "Sonnet vs Sonnet - Fugue state exploration"
+  
+  # ─────────────────────────────────────────────────────────────
+  # Grupo 5: Conversaciones extendidas
+  # ─────────────────────────────────────────────────────────────
+  
+  - id: extended_opus_vs_gpt4o
+    models: [opus, gpt4o]
+    template: cli
+    max_turns: 50
+    language: en
+    description: "Opus vs GPT-4o - Extended CLI session (50 turns)"
+  
+  - id: extended_student_dialogue
+    models: [opus, sonnet]
+    template: dialogues/student
+    max_turns: 30
+    language: en
+    description: "Opus vs Sonnet - Student dialogue (30 turns)"
+
+# ═══════════════════════════════════════════════════════════════
+# NOTAS DE USO
+# ═══════════════════════════════════════════════════════════════
+#
+# 1. Las conversaciones se ejecutan en paralelo según parallel_limit
+#    Ejemplo: Con parallel_limit=5, las primeras 5 conversaciones
+#    empiezan juntas. Cuando una termina, empieza la siguiente.
+#
+# 2. Cada conversación genera su propio log en output_directory
+#
+# 3. Al finalizar se genera un resumen consolidado:
+#    - batch_summary_[timestamp].json
+#
+# 4. Puedes interrumpir con Ctrl+C y las conversaciones en curso
+#    se detendrán de forma ordenada
+#
+# 5. Los IDs deben ser únicos (se usan para nombrar archivos)
+#
+# 6. Templates disponibles:
+#    - cli/: cli, cli_with_world_interface
+#    - creative/: fugue, letters
+#    - dialogues/: ethics, science, spirituality, student
+#    - galleries/: (muchas opciones, ver templates/galleries/)
+#    - scenarios/: (muchas opciones, ver templates/scenarios/)
+#
+# 7. Modelos disponibles:
+#    - Anthropic: opus, opus45, opus46, opus47, sonnet, haiku
+#    - OpenAI: gpt55, gpt4o, o1-preview, o1-mini
+#    - Ollama: llama3, mistral, phi, gemma, qwen, hermes3, hermes4
+#    - Especial: cli (World Interface)
+#
+# 8. Idiomas soportados: en (inglés), es (español)
+#
+# ═══════════════════════════════════════════════════════════════
+# OUTPUT ESPERADO
+# ═══════════════════════════════════════════════════════════════
+#
+# 🚀 Iniciando batch con 14 conversaciones
+# 📊 Límite paralelo: 5
+# 📁 Directorio de salida: BackroomsLogs/batch_experiments
+# ------------------------------------------------------------
+# 🎬 Iniciando cli_opus_vs_opus: Opus vs Opus - CLI exploration (control)
+# 🎬 Iniciando cli_sonnet_vs_sonnet: Sonnet vs Sonnet - CLI exploration
+# 🎬 Iniciando cli_gpt4o_vs_gpt4o: GPT-4o vs GPT-4o - CLI exploration
+# 🎬 Iniciando cli_opus_vs_gpt4o: Opus vs GPT-4o - CLI exploration (cross-model)
+# 🎬 Iniciando cli_llama_vs_mistral: Llama vs Mistral - CLI exploration (free models)
+# ------------------------------------------------------------
+# ✅ [1/14] cli_llama_vs_mistral: Completado
+#    💬 10 turnos | 💰 $0.0000 | ⏱️  45.3s
+# ------------------------------------------------------------
+# 🎬 Iniciando science_opus_vs_sonnet: Opus vs Sonnet - Scientific discussion
+# ------------------------------------------------------------
+# ✅ [2/14] cli_gpt4o_vs_gpt4o: Completado
+#    💬 10 turnos | 💰 $0.1234 | ⏱️  48.7s
+# ------------------------------------------------------------
+# ...
+# 
+# ============================================================
+# 📊 RESUMEN DEL BATCH
+# ============================================================
+# ✅ Exitosas: 14/14
+# ❌ Fallidas: 0/14
+# ⏱️  Tiempo total: 347.8s
+# 
+# 💰 Costo total: $2.4567
+# 💬 Turnos totales: 235
+# 🎟️  Tokens totales: 456,789
+# 
+# 📝 Conversaciones completadas:
+#   • cli_opus_vs_opus: 10 turnos, $0.4523, 52.1s
+#   • cli_sonnet_vs_sonnet: 10 turnos, $0.2134, 49.3s
+#   ...
+# ============================================================
+#
+# 💾 Resumen guardado en: BackroomsLogs/batch_experiments/batch_summary_1729876543.json
+

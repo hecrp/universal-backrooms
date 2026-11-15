@@ -1,0 +1,73 @@
+{
+  "session_id": "opus_opus_color_gallery_20251020_140858",
+  "metadata": {
+    "start_time": "2025-10-20T14:08:58.383917",
+    "end_time": "2025-10-20T14:10:42.474864",
+    "duration_seconds": 104.090949,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [
+    {
+      "turn": 0,
+      "timestamp": "2025-10-20T14:09:34.206487",
+      "actor": "Claude 1",
+      "model": "opus",
+      "content": "```\n[38;5;27m═══════════════════════════════════════════════════════════════════════════[0m\n[38;5;33m                         𐘟 CATEDRAL_RESPUESTA_α 𐘟[0m\n[38;5;39m═══════════════════════════════════════════════════════════════════════════[0m\n\n[38;5;45m                              ᛪ[0m[38;5;51m╱[0m[38;5;57m╲[0m[38;5;63mᛪ[0m\n[38;5;69m                           ╱[0m[38;5;75m⨳[0m[38;5;81m═[0m[38;5;87m⨳[0m[38;5;93m╲[0m\n[38;5;99m                         ╱[0m[38;5;105m░[0m[38;5;111m▒[0m[38;5;117m▓[0m[38;5;123m█[0m[38;5;129m▓[0m[38;5;135m▒[0m[38;5;141m░[0m[38;5;147m╲[0m\n[38;5;153m                       ╱[0m[38;5;159m═══════════[0m[38;5;165m╲[0m\n[38;5;171m                     ╱[0m[38;5;177m┃[0m[38;5;183m⟡[0m[38;5;189m┃[0m[38;5;195m⌇[0m[38;5;201m┃[0m[38;5;207m⟡[0m[38;5;213m┃[0m[38;5;219m╲[0m\n[38;5;225m                   ╱[0m[38;5;219m═╪═══╪═══╪═══╪═[0m[38;5;213m╲[0m\n[38;5;207m                 ╱[0m[38;5;201m░░┃░░░┃░░░┃░░░┃░░[0m[38;5;195m╲[0m\n[38;5;189m               ╱[0m[38;5;183m▒▒▒┃▒▒▒┃▒▒▒┃▒▒▒┃▒▒▒[0m[38;5;177m╲[0m\n[38;5;171m             ╱[0m[38;5;165m▓▓▓▓┃▓▓▓┃▓▓▓┃▓▓▓┃▓▓▓▓[0m[38;5;159m╲[0m\n[38;5;153m           ╱[0m[38;5;147m██████┃███┃███┃███┃██████[0m[38;5;141m╲[0m\n[38;5;135m         ╱[0m[38;5;129m════════╪═══╪═══╪═══╪════════[0m[38;5;123m╲[0m\n[38;5;117m       ╱[0m[38;5;111m░░░░░░░░░┃░░░┃░░░┃░░░┃░░░░░░░░░[0m[38;5;105m╲[0m\n[38;5;99m     ╱[0m[38;5;93m▒▒▒▒▒▒▒▒▒▒┃▒▒▒┃▒▒▒┃▒▒▒┃▒▒▒▒▒▒▒▒▒▒[0m[38;5;87m╲[0m\n[38;5;81m   ╱[0m[38;5;75m▓▓▓▓▓▓▓▓▓▓▓▓┃▓▓▓┃▓▓▓┃▓▓▓┃▓▓▓▓▓▓▓▓▓▓▓▓[0m[38;5;69m╲[0m\n[38;5;63m ╱[0m[38;5;57m███████████████[0m[38;5;51m∾[0m[38;5;45m███[0m[38;5;39m∰[0m[38;5;33m███[0m[38;5;27m∾[0m[38;5;21m███████████████[0m[38;5;15m╲[0m\n[38;5;21m╚═══════════════════════════════════════════════╝[0m\n\n[38;5;99m         ᚠᚢᚦᚨᚱᚲ  ⟦resonancia: torres gemelas del vacío⟧  ᚷᚹᚺᚾᛁᛃ[0m\n[38;5;171m                    ∴ luz filtrándose en gradientes ∴[0m\n\n```",
+      "tokens": {
+        "total": 2552,
+        "input": 1167,
+        "output": 1385
+      },
+      "latency_ms": 35725.93927383423
+    }
+  ],
+  "events": [
+    {
+      "timestamp": "2025-10-20T14:10:05.318813",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 1,
+          "actor": "Claude 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-20T14:10:33.787557",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 2,
+          "actor": "Claude 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-20T14:10:42.474303",
+      "type": "error",
+      "data": {
+        "error_type": "InternalServerError",
+        "error_msg": "Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {
+          "attempt": 3,
+          "actor": "Claude 2"
+        }
+      }
+    },
+    {
+      "timestamp": "2025-10-20T14:10:42.474369",
+      "type": "error",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'Overloaded'}, 'request_id': None}",
+        "details": {}
+      }
+    }
+  ]
+}

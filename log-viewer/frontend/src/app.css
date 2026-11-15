@@ -1,0 +1,246 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/400-italic.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--bg: #0b0b0a;
+		--bg-raised: #0f0f0e;
+		--surface: #131312;
+		--surface-hover: #181817;
+		--line: #1f1f1d;
+		--line-strong: #2a2a27;
+		--ink: #d6d4cc;
+		--dim: #8a887f;
+		--faint: #55544e;
+		--lamp: #c9c39a;
+		--lamp-soft: rgba(201, 195, 154, 0.08);
+		--actor-a: #c9c39a;
+		--actor-b: #8fa3ad;
+		--danger: #b0675c;
+
+		--term-font-size: 13px;
+		--topbar-h: 44px;
+		--sidebar-w: 360px;
+
+		color-scheme: dark;
+	}
+
+	html,
+	body {
+		height: 100%;
+		margin: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: Inter, system-ui, sans-serif;
+		font-size: 14px;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: rgba(201, 195, 154, 0.25);
+		color: #f3f1e8;
+	}
+
+	:focus-visible {
+		outline: 1px solid var(--lamp);
+		outline-offset: 2px;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--line-strong) transparent;
+	}
+
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--line-strong);
+		border: 2px solid var(--bg);
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--faint);
+	}
+	::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+}
+
+@layer components {
+	.mono {
+		font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+		font-feature-settings: 'calt' 0;
+	}
+
+	.label {
+		font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+		font-size: 10.5px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--faint);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 28px;
+		padding: 0 10px;
+		border: 1px solid var(--line-strong);
+		background: transparent;
+		color: var(--dim);
+		font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+		font-size: 11.5px;
+		cursor: pointer;
+		transition:
+			color 0.15s,
+			border-color 0.15s,
+			background-color 0.15s;
+		white-space: nowrap;
+	}
+	.btn:hover {
+		color: var(--ink);
+		border-color: var(--faint);
+	}
+	.btn[aria-pressed='true'] {
+		color: var(--lamp);
+		border-color: rgba(201, 195, 154, 0.4);
+		background: var(--lamp-soft);
+	}
+	.btn:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.icon-btn {
+		display: inline-grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--dim);
+		cursor: pointer;
+		transition:
+			color 0.15s,
+			border-color 0.15s;
+	}
+	.icon-btn:hover {
+		color: var(--ink);
+		border-color: var(--line-strong);
+	}
+	.icon-btn[aria-pressed='true'] {
+		color: var(--lamp);
+	}
+	.icon-btn:disabled {
+		opacity: 0.3;
+		cursor: default;
+	}
+
+	kbd,
+	.kbd {
+		display: inline-grid;
+		place-items: center;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 4px;
+		border: 1px solid var(--line-strong);
+		color: var(--dim);
+		font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+		font-size: 10px;
+		line-height: 1;
+	}
+}
+
+/* ANSI 16-color palette: muted, cold, still readable on near-black. */
+.ansi {
+	--a-black: #2b2b29;
+	--a-red: #b0675c;
+	--a-green: #7f9a6e;
+	--a-yellow: #c2ab6a;
+	--a-blue: #6c87a3;
+	--a-magenta: #9c7a9a;
+	--a-cyan: #6f9e9e;
+	--a-white: #c9c7bf;
+	--a-bright-black: #6b6a63;
+	--a-bright-red: #d08a7e;
+	--a-bright-green: #a3bf91;
+	--a-bright-yellow: #e0cf98;
+	--a-bright-blue: #93abc6;
+	--a-bright-magenta: #c3a1c1;
+	--a-bright-cyan: #98c4c4;
+	--a-bright-white: #eeece4;
+}
+.ansi .ansi-black-fg { color: var(--a-black); }
+.ansi .ansi-red-fg { color: var(--a-red); }
+.ansi .ansi-green-fg { color: var(--a-green); }
+.ansi .ansi-yellow-fg { color: var(--a-yellow); }
+.ansi .ansi-blue-fg { color: var(--a-blue); }
+.ansi .ansi-magenta-fg { color: var(--a-magenta); }
+.ansi .ansi-cyan-fg { color: var(--a-cyan); }
+.ansi .ansi-white-fg { color: var(--a-white); }
+.ansi .ansi-bright-black-fg { color: var(--a-bright-black); }
+.ansi .ansi-bright-red-fg { color: var(--a-bright-red); }
+.ansi .ansi-bright-green-fg { color: var(--a-bright-green); }
+.ansi .ansi-bright-yellow-fg { color: var(--a-bright-yellow); }
+.ansi .ansi-bright-blue-fg { color: var(--a-bright-blue); }
+.ansi .ansi-bright-magenta-fg { color: var(--a-bright-magenta); }
+.ansi .ansi-bright-cyan-fg { color: var(--a-bright-cyan); }
+.ansi .ansi-bright-white-fg { color: var(--a-bright-white); }
+.ansi .ansi-black-bg { background-color: var(--a-black); }
+.ansi .ansi-red-bg { background-color: var(--a-red); }
+.ansi .ansi-green-bg { background-color: var(--a-green); }
+.ansi .ansi-yellow-bg { background-color: var(--a-yellow); }
+.ansi .ansi-blue-bg { background-color: var(--a-blue); }
+.ansi .ansi-magenta-bg { background-color: var(--a-magenta); }
+.ansi .ansi-cyan-bg { background-color: var(--a-cyan); }
+.ansi .ansi-white-bg { background-color: var(--a-white); }
+.ansi .ansi-bright-black-bg { background-color: var(--a-bright-black); }
+.ansi .ansi-bright-red-bg { background-color: var(--a-bright-red); }
+.ansi .ansi-bright-green-bg { background-color: var(--a-bright-green); }
+.ansi .ansi-bright-yellow-bg { background-color: var(--a-bright-yellow); }
+.ansi .ansi-bright-blue-bg { background-color: var(--a-bright-blue); }
+.ansi .ansi-bright-magenta-bg { background-color: var(--a-bright-magenta); }
+.ansi .ansi-bright-cyan-bg { background-color: var(--a-bright-cyan); }
+.ansi .ansi-bright-white-bg { background-color: var(--a-bright-white); }
+
+@keyframes flicker {
+	0%, 100% { opacity: 1; }
+	4% { opacity: 0.35; }
+	6% { opacity: 1; }
+	9% { opacity: 0.55; }
+	11% { opacity: 1; }
+}
+
+@keyframes blink {
+	50% { opacity: 0; }
+}
+
+.fx-flicker {
+	animation: flicker 2.4s steps(1, end) 0.2s 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}

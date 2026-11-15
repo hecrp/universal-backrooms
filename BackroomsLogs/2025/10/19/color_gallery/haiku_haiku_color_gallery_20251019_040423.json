@@ -1,0 +1,23 @@
+{
+  "session_id": "haiku_haiku_color_gallery_20251019_040423",
+  "metadata": {
+    "start_time": "2025-10-19T04:04:23.398150",
+    "end_time": "2025-10-19T04:04:30.472753",
+    "duration_seconds": 7.074606,
+    "models": [],
+    "template": "unknown",
+    "language": "en"
+  },
+  "conversation": [],
+  "events": [
+    {
+      "timestamp": "2025-10-19T04:04:30.472229",
+      "type": "error",
+      "data": {
+        "error_type": "SessionError",
+        "error_msg": "bad escape \\x at position 0",
+        "details": {}
+      }
+    }
+  ]
+}
