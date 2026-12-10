@@ -9,6 +9,7 @@ frontend/.vercel/
 # Generated dataset (rebuilt from BackroomsLogs on every dev/build)
 frontend/static/data/
 frontend/src/lib/data/
+frontend/static/og/
 
 # OS
 .DS_Store

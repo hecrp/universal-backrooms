@@ -59,6 +59,25 @@
 	}
 
 	let hashTimer;
+
+	// Narrow portrait screens cut wide ASCII art: suggest rotating, smaller text or wrapping.
+	const NOTICE_KEY = 'backrooms:rotate-notice';
+	let portrait = $state(false);
+	let noticeDismissed = $state(false);
+	$effect(() => {
+		noticeDismissed = localStorage.getItem(NOTICE_KEY) === '1';
+		const mq = window.matchMedia('(max-width: 700px) and (orientation: portrait)');
+		portrait = mq.matches;
+		const on = () => (portrait = mq.matches);
+		mq.addEventListener('change', on);
+		return () => mq.removeEventListener('change', on);
+	});
+	function dismissNotice() {
+		noticeDismissed = true;
+		try {
+			localStorage.setItem(NOTICE_KEY, '1');
+		} catch {}
+	}
 	function syncHash(i) {
 		if (!mounted) return;
 		clearTimeout(hashTimer);
@@ -293,6 +312,18 @@
 			</div>
 		</div>
 	</header>
+
+	{#if portrait && !noticeDismissed}
+		<div class="rotate-notice ui" role="note">
+			<span class="rn-icon" aria-hidden="true">⟲</span>
+			<span class="rn-text">{tr('term.rotateNotice')}</span>
+			<span class="rn-actions">
+				<button class="btn" onclick={() => setFontSize(Math.min(prefs.fontSize, 10))}>{tr('term.rotateSmaller')}</button>
+				<button class="btn" aria-pressed={prefs.wrap} onclick={() => (prefs.wrap = true)}>{tr('term.wrap')}</button>
+				<button class="btn" onclick={dismissNotice}>{tr('term.rotateOk')}</button>
+			</span>
+		</div>
+	{/if}
 
 	<div class="viewport screen">
 		<div
@@ -852,5 +883,27 @@
 		.rule {
 			min-width: 8px;
 		}
+	}
+	.rotate-notice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 10px;
+		padding: 10px 12px;
+		border-bottom: 1px solid var(--lamp-line);
+		background: var(--lamp-soft);
+		color: var(--ink);
+	}
+	.rn-icon {
+		color: var(--lamp-fg);
+		font-size: 14px;
+	}
+	.rn-text {
+		flex: 1 1 200px;
+		line-height: 1.5;
+	}
+	.rn-actions {
+		display: flex;
+		gap: 6px;
 	}
 </style>

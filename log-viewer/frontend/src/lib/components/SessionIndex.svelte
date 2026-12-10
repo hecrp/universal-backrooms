@@ -2,6 +2,7 @@
 	import { tick } from 'svelte';
 	import { ui } from '$lib/ui.svelte.js';
 	import { t } from '$lib/i18n.svelte.js';
+	import { loadIndex, searchText, textTerms } from '$lib/search.js';
 	import {
 		sessions,
 		stats,
@@ -42,6 +43,29 @@
 		facets.categories.filter((c) => !ui.group || sessions.some((s) => s.category === c.value && s.group === ui.group))
 	);
 
+	// Full-text search: the transcript index is fetched the first time a query has a 3+ letter word.
+	let textIndex = $state(null);
+	let textStatus = $state('idle'); // idle | loading | ready | error
+	const queryTerms = $derived(textTerms(ui.query));
+	const textHits = $derived(textIndex && queryTerms.length ? searchText(textIndex, queryTerms) : new Map());
+
+	$effect(() => {
+		if (!queryTerms.length || textStatus !== 'idle') return;
+		textStatus = 'loading';
+		loadIndex()
+			.then((index) => {
+				textIndex = index;
+				textStatus = 'ready';
+			})
+			.catch(() => (textStatus = 'error'));
+	});
+
+	/** Where a row links to: the first matching turn when the match came from the transcript. */
+	function href(s) {
+		const turn = textHits.get(s.id);
+		return turn ? `/s/${s.id}#t-${turn + 1}` : `/s/${s.id}`;
+	}
+
 	const filtered = $derived.by(() => {
 		const terms = ui.query.toLowerCase().split(/\s+/).filter(Boolean);
 		return sessions
@@ -52,7 +76,7 @@
 				if (ui.featured && !s.featured) return false;
 				if (terms.length) {
 					const hay = haystacks.get(s.id);
-					return terms.every((t) => hay.includes(t));
+					return terms.every((t) => hay.includes(t)) || textHits.has(s.id);
 				}
 				return true;
 			})
@@ -130,6 +154,11 @@
 
 		<div class="meta-row ui">
 			<span class="count">{t('index.records', filtered.length)}</span>
+			{#if queryTerms.length && textStatus === 'loading'}
+				<span class="faint">{t('index.searchingText')}</span>
+			{:else if queryTerms.length && textStatus === 'error'}
+				<span class="err">{t('index.textUnavailable')}</span>
+			{/if}
 			{#if hasFilters}
 				<button class="link" onclick={clearFilters}>{t('index.clear')}</button>
 			{/if}
@@ -146,7 +175,7 @@
 		{#each filtered as s (s.id)}
 			<li>
 				<a
-					href="/s/{s.id}"
+					href={href(s)}
 					data-id={s.id}
 					class="row"
 					class:active={s.id === activeId}
@@ -155,7 +184,11 @@
 					<span class="no ui">{numbers.get(s.id)}</span>
 					<span class="cat">{#if s.featured}<span class="star" title={t('index.featuredOne')}>★</span> {/if}{recordLabel(s)}</span>
 					<span class="date ui">{formatDate(s.start)}</span>
-					<span class="models ui">{modelPair(s.models)}</span>
+					<span class="models ui"
+						>{#if textHits.has(s.id)}<span class="in-text" title={t('index.inTextTitle')}
+								>{t('index.inText', textHits.get(s.id) + 1)}</span
+							>{/if}{modelPair(s.models)}</span
+					>
 					<span class="nums ui">
 						{#if faultSummary(s)}<span class="err">{faultSummary(s)}</span>{/if}
 						{s.turns}t · {formatTokens(s.tokens)}
@@ -425,6 +458,12 @@
 	}
 	.star {
 		color: var(--lamp-fg);
+	}
+	.in-text {
+		margin-right: 8px;
+		padding: 0 4px;
+		color: var(--lamp-fg);
+		border: 1px solid var(--lamp-line);
 	}
 
 	.empty {

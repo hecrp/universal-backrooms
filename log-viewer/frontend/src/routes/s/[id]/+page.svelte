@@ -2,6 +2,7 @@
 	import Terminal from '$lib/components/Terminal.svelte';
 	import { stripAnsi } from '$lib/ansi.js';
 	import { recordLabel, modelPair, formatDate } from '$lib/sessions.js';
+	import { ogImage, pageUrl } from '$lib/site.js';
 
 	let { data } = $props();
 
@@ -23,7 +24,14 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:type" content="article" />
-	<meta name="twitter:card" content="summary" />
+	<meta property="og:site_name" content="The Universal Backrooms" />
+	<meta property="og:url" content={pageUrl(`/s/${s.id}`)} />
+	<meta property="og:image" content={ogImage(s.id)} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="{recordLabel(s, 'en')} · {modelPair(s.models)}" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={ogImage(s.id)} />
 </svelte:head>
 
 <Terminal session={s} />

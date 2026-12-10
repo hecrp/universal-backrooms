@@ -1,5 +1,6 @@
 import index from '$lib/data/index.json';
 import { locale, t, localizeGroup, localizeCategory } from '$lib/i18n.svelte.js';
+import { GROUP_LABELS, categoryName, formatModelPair } from '$lib/labels.js';
 
 /** @typedef {typeof index.sessions[number]} SessionSummary */
 
@@ -28,45 +29,7 @@ export function randomSession(excludeId) {
 	return pick;
 }
 
-export const GROUP_LABELS = {
-	cli: 'cli',
-	galleries: 'gallery',
-	scenarios: 'scenario',
-	creative: 'letters',
-	other: 'other'
-};
-
-const CATEGORY_NAMES = {
-	loveconver_scenario: 'love',
-	scenario_charexpanded: 'character',
-	scenario_charexpanded_love: 'love, expanded',
-	gallery_concise: 'concise',
-	scenario: 'unspecified',
-	gallery: 'unspecified'
-};
-
-const MODEL_NAMES = {
-	opus45: 'opus 4.5',
-	opus46: 'opus 4.6',
-	opus47: 'opus 4.7',
-	opus55: 'opus 5.5',
-	sonnet45: 'sonnet 4.5',
-	sonnet55: 'sonnet 5.5',
-	haiku55: 'haiku 5.5',
-	gpt55: 'gpt-5.5',
-	gpt4o: 'gpt-4o',
-	hermes3: 'hermes 3',
-	hermes4: 'hermes 4'
-};
-
-export function modelName(model) {
-	return MODEL_NAMES[model] || model;
-}
-
-export function categoryName(category) {
-	if (CATEGORY_NAMES[category]) return CATEGORY_NAMES[category];
-	return category.replace(/_(gallery|scenario)$/, '').replace(/_/g, ' ');
-}
+export { GROUP_LABELS, modelName, categoryName } from '$lib/labels.js';
 
 export function groupLabel(group, lang = locale.current) {
 	return localizeGroup(GROUP_LABELS[group] ?? group, lang);
@@ -118,8 +81,5 @@ export function formatTime(iso) {
 }
 
 export function modelPair(models) {
-	if (!models?.length) return t('model.unknown');
-	const names = models.map(modelName);
-	if (names.length === 1 || names[0] === names[1]) return names.length > 1 ? `${names[0]} ×2` : names[0];
-	return names.join(' ↔ ');
+	return formatModelPair(models, t('model.unknown'));
 }

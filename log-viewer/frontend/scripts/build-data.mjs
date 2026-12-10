@@ -2,6 +2,7 @@
 // Reads BackroomsLogs/**/*.json and emits the static dataset consumed by the site:
 //   src/lib/data/index.json     session list, stats and facets (bundled once)
 //   static/data/s/<id>.json     one file per session (turns + events)
+//   static/data/search.json     word → [session.turn] index for full-text search, loaded on demand
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +19,19 @@ const EXCLUDE_PATH = path.join(root, 'exclude.json');
 // The site's `npm run data` always sets it, so the public build never ships a discarded session.
 // Unset (as in the curation tool's own copy of this script), every session is kept.
 const CURATION_PATH = process.env.CURATION_FILE ? path.resolve(root, process.env.CURATION_FILE) : null;
+
+// Sessions from October 2025 recorded only the engine's bare alias. Resolved with the repo's config.json,
+// which maps opus → claude-opus-4-1, sonnet → claude-sonnet-4-5 and haiku → claude-3-5-haiku.
+const MODEL_ALIASES = { opus: 'opus41', sonnet: 'sonnet45', haiku: 'haiku35' };
+const canonicalModel = (m) => (m && MODEL_ALIASES[m]) || m;
+
+// Search tokens: lowercase, accents folded, ASCII letters and digits, 3 to 24 characters.
+// The client (src/lib/search.js) normalises queries the same way.
+const ANSI_ALL = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*(?:\x07|\x1b\\)/g;
+function searchTokens(text) {
+	const plain = text.replace(ANSI_ALL, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+	return new Set(plain.match(/[a-z0-9]{3,24}/g) || []);
+}
 
 const SECRET_PATTERNS = [
 	/sk-ant-[A-Za-z0-9_-]{20,}/,
@@ -168,9 +182,14 @@ function resolveModels(content) {
 	const declared = Array.isArray(content.metadata?.models) ? content.metadata.models.filter(Boolean) : [];
 	if (declared.length) return declared;
 	const fromTurns = [];
+	const actors = new Set();
 	for (const turn of content.conversation || []) {
-		if (turn?.model && !fromTurns.includes(turn.model)) fromTurns.push(turn.model);
+		if (!turn?.model) continue;
+		actors.add(turn.actor);
+		if (!fromTurns.includes(turn.model)) fromTurns.push(turn.model);
 	}
+	// Same model on both sides: keep one entry per actor, so it reads "sonnet 4.5 ×2" like newer logs.
+	if (fromTurns.length === 1 && actors.size > 1) return [fromTurns[0], fromTurns[0]];
 	return fromTurns;
 }
 
@@ -212,6 +231,7 @@ function main() {
 	fs.mkdirSync(path.join(OUT_DIR, 's'), { recursive: true });
 
 	const sessions = [];
+	const turnTokens = new Map();
 	const seen = new Set();
 	let skipped = 0;
 
@@ -241,7 +261,7 @@ function main() {
 		const turns = content.conversation.map((t, i) => ({
 			n: toNumber(t.turn) ?? i,
 			actor: t.actor || 'unknown',
-			model: t.model || null,
+			model: canonicalModel(t.model) || null,
 			ts: t.timestamp || null,
 			tokens: parseTokens(t.tokens),
 			latency: toNumber(t.latency_ms),
@@ -252,7 +272,7 @@ function main() {
 		const text = turns.map((t) => t.content).join('\n') + events.map((e) => e.reason).join('\n');
 		assertNoSecrets(id, text);
 
-		const models = resolveModels(content);
+		const models = resolveModels(content).map(canonicalModel);
 		const template = meta.template && meta.template !== 'unknown' ? meta.template : null;
 		const category = deriveCategory(file, template);
 		const totalTokens = turns.reduce((sum, t) => sum + (t.tokens?.total || 0), 0);
@@ -274,6 +294,7 @@ function main() {
 			featured: curation.featured.has(id)
 		};
 		sessions.push(summary);
+		turnTokens.set(id, turns.map((t) => searchTokens(t.content)));
 
 		fs.writeFileSync(path.join(OUT_DIR, 's', `${id}.json`), JSON.stringify({ ...summary, turns, events }));
 	}
@@ -308,6 +329,19 @@ function main() {
 	fs.mkdirSync(path.dirname(INDEX_PATH), { recursive: true });
 	fs.writeFileSync(INDEX_PATH, JSON.stringify(index));
 
+	// Postings are "<session>.<turn>" in base 36, session being its position in `ids`.
+	const words = new Map();
+	sessions.forEach((s, si) => {
+		turnTokens.get(s.id).forEach((tokens, ti) => {
+			for (const w of tokens) {
+				if (!words.has(w)) words.set(w, []);
+				words.get(w).push(`${si.toString(36)}.${ti.toString(36)}`);
+			}
+		});
+	});
+	const search = { v: 1, ids: sessions.map((s) => s.id), w: Object.fromEntries([...words].map(([w, p]) => [w, p.join(',')])) };
+	fs.writeFileSync(path.join(OUT_DIR, 'search.json'), JSON.stringify(search));
+
 	if (CURATION_PATH) {
 		const missing = [...curation.featured].filter((id) => !seen.has(id));
 		console.log(
@@ -316,7 +350,7 @@ function main() {
 		);
 	}
 	console.log(
-		`[build-data] ${sessions.length} sessions, ${index.stats.turns} turns, ${index.stats.categories} categories (${skipped} empty/invalid skipped)`
+		`[build-data] ${sessions.length} sessions, ${index.stats.turns} turns, ${index.stats.categories} categories (${skipped} empty/invalid skipped), ${words.size} search words`
 	);
 }
 

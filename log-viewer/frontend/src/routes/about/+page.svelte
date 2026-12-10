@@ -1,5 +1,6 @@
 <script>
 	import { pick } from '$lib/i18n.svelte.js';
+	import { ogImage, pageUrl } from '$lib/site.js';
 
 	const categories = [
 		{
@@ -138,6 +139,12 @@
 <svelte:head>
 	<title>{copy.title}</title>
 	<meta name="description" content={copy.description} />
+	<meta property="og:title" content={copy.title} />
+	<meta property="og:description" content={copy.description} />
+	<meta property="og:site_name" content="The Universal Backrooms" />
+	<meta property="og:url" content={pageUrl('/about')} />
+	<meta property="og:image" content={ogImage('home')} />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <!-- Every {@html} below renders fixed strings from this file, never data. -->

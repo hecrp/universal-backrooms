@@ -1,8 +1,19 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { ui, prefs } from '$lib/ui.svelte.js';
-	import { stats, facets, sessions, randomSession, groupLabel, formatTokens } from '$lib/sessions.js';
+	import {
+		stats,
+		facets,
+		sessions,
+		randomSession,
+		groupLabel,
+		formatTokens,
+		formatDate,
+		recordLabel,
+		modelPair
+	} from '$lib/sessions.js';
 	import { pick } from '$lib/i18n.svelte.js';
+	import { ogImage, pageUrl } from '$lib/site.js';
 
 	const COPY = {
 		en: {
@@ -19,6 +30,10 @@
 			tokens: 'tokens',
 			models: 'models',
 			browse: 'Browse by group',
+			featured: 'Featured',
+			featuredNote: 'Picked by hand from the archive. A place to start.',
+			turnsN: (n) => `${n} turns`,
+			allFeatured: 'all featured in the index →',
 			search: 'search',
 			theme: 'day / night',
 			keys: 'all keys',
@@ -45,6 +60,10 @@
 			tokens: 'tokens',
 			models: 'modelos',
 			browse: 'Explorar por grupo',
+			featured: 'Destacadas',
+			featuredNote: 'Elegidas a mano del archivo. Un buen sitio por donde empezar.',
+			turnsN: (n) => `${n} turnos`,
+			allFeatured: 'ver destacadas en el índice →',
 			search: 'buscar',
 			theme: 'día / noche',
 			keys: 'todos los atajos',
@@ -66,6 +85,23 @@
 		return dates.length ? `${dates[0].slice(0, 7)} — ${dates.at(-1).slice(0, 7)}` : '';
 	})();
 
+	// Catalogue number as in the index: oldest record is 1.
+	const pad = String(sessions.length).length;
+	const featured = sessions
+		.map((s, i) => ({ s, no: String(sessions.length - i).padStart(pad, '0') }))
+		.filter(({ s }) => s.featured);
+
+	function showFeatured() {
+		ui.featured = true;
+		ui.group = null;
+		ui.category = null;
+		ui.model = null;
+		ui.query = '';
+		if (window.matchMedia('(max-width: 900px)').matches) {
+			document.querySelector('.sidebar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+	}
+
 	function enter() {
 		const pick = randomSession();
 		if (pick) goto(`/s/${pick.id}`);
@@ -85,6 +121,14 @@
 	<meta name="description" content={c.description} />
 	<meta property="og:title" content="The Universal Backrooms" />
 	<meta property="og:description" content={c.description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="The Universal Backrooms" />
+	<meta property="og:url" content={pageUrl('/')} />
+	<meta property="og:image" content={ogImage('home')} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={ogImage('home')} />
 </svelte:head>
 
 <div class="home">
@@ -114,6 +158,32 @@
 			<div><dt class="ui">{c.tokens}</dt><dd>{formatTokens(stats.tokens)}</dd></div>
 			<div><dt class="ui">{c.models}</dt><dd>{models}</dd></div>
 		</dl>
+
+		{#if featured.length}
+			<section class="featured" aria-labelledby="featured-h">
+				<header class="f-head">
+					<h2 id="featured-h"><span class="f-star" aria-hidden="true">★</span> {c.featured}</h2>
+					<p class="f-note">{c.featuredNote}</p>
+				</header>
+				<ol class="f-list">
+					{#each featured as { s, no } (s.id)}
+						<li>
+							<a class="f-card" href="/s/{s.id}">
+								<span class="f-no ui">№ {no}</span>
+								<span class="f-name">{recordLabel(s)}</span>
+								<span class="f-meta ui">
+									<span>{modelPair(s.models)}</span>
+									<span>{formatDate(s.start)}</span>
+									<span>{c.turnsN(s.turns)}</span>
+								</span>
+								<span class="f-go ui" aria-hidden="true">→</span>
+							</a>
+						</li>
+					{/each}
+				</ol>
+				<button class="more ui f-all" onclick={showFeatured}>{c.allFeatured}</button>
+			</section>
+		{/if}
 
 		<section class="groups" aria-label={c.browse}>
 			{#each facets.groups as g, i (g.value)}
@@ -251,6 +321,100 @@
 		color: var(--ink);
 	}
 
+	.featured {
+		margin-top: 56px;
+	}
+	.f-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 18px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--ink);
+	}
+	.f-head h2 {
+		margin: 0;
+		font-family: var(--f-serif);
+		font-size: 30px;
+		font-weight: 350;
+		font-style: italic;
+		font-variation-settings: 'opsz' 36;
+		letter-spacing: -0.01em;
+		color: var(--ink);
+	}
+	.f-star {
+		font-style: normal;
+		font-size: 0.7em;
+		vertical-align: 0.15em;
+		color: var(--lamp-fg);
+	}
+	.f-note {
+		margin: 0;
+		font-size: 15px;
+		color: var(--dim);
+	}
+	.f-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-left: 1px solid var(--line);
+	}
+	.f-list li {
+		border-right: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+	.f-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		height: 100%;
+		padding: 14px 36px 16px 16px;
+		color: inherit;
+		text-decoration: none;
+		background: var(--glass);
+		transition: background-color 0.12s;
+	}
+	.f-card:hover {
+		background: var(--lamp-soft);
+	}
+	.f-no {
+		color: var(--faint);
+	}
+	.f-name {
+		font-size: 21px;
+		line-height: 1.2;
+		font-style: italic;
+		font-variation-settings: 'opsz' 24;
+		color: var(--ink);
+	}
+	.f-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 14px;
+		color: var(--dim);
+	}
+	.f-go {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		color: var(--faint);
+		transition: color 0.12s, transform 0.15s;
+	}
+	.f-card:hover .f-go {
+		color: var(--lamp-fg);
+		transform: translateX(3px);
+	}
+	.f-all {
+		margin-top: 14px;
+		background: none;
+		border-width: 0 0 1px;
+		cursor: pointer;
+		padding: 0 0 2px;
+	}
+
 	.groups {
 		margin-top: 48px;
 		border-top: 1px solid var(--line-strong);
@@ -313,6 +477,12 @@
 	}
 	.faint {
 		color: var(--faint);
+	}
+
+	@media (max-width: 640px) {
+		.f-list {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	@media (max-width: 900px) {
