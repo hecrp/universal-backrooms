@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "default": "ok",
+  "updatedAt": "2026-12-10T15:02:57.529Z",
+  "sessions": {
+    "haiku_haiku_alt_gallery_20251019_133605": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:39.434Z"
+    },
+    "haiku_haiku_alt_gallery_20251019_133621": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:37.312Z"
+    },
+    "haiku_haiku_cli_20251019_025946": {
+      "status": "discarded",
+      "at": "2026-12-10T14:42:29.354Z"
+    },
+    "haiku_haiku_color_gallery_20251019_034059": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:55.468Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035130": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:00.740Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035215": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:03.345Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035416": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:07.357Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035543": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:13.395Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035612": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:17.160Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035839": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:21.683Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035847": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:24.292Z"
+    },
+    "haiku_haiku_color_gallery_20251019_035908": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:27.510Z"
+    },
+    "haiku_haiku_color_gallery_20251019_040518": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:30.051Z"
+    },
+    "haiku_haiku_color_gallery_20251019_041621": {
+      "status": "discarded",
+      "at": "2026-12-10T14:47:32.332Z"
+    },
+    "haiku_haiku_desire_gallery_20251019_143021": {
+      "status": "discarded",
+      "at": "2026-12-10T14:58:52.619Z"
+    },
+    "haiku_haiku_gallery_20251019_030059": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:23.522Z"
+    },
+    "haiku_haiku_gallery_20251019_032204": {
+      "status": "discarded",
+      "at": "2026-12-10T14:48:40.958Z"
+    },
+    "haiku_haiku_letters_20251019_030234": {
+      "status": "discarded",
+      "at": "2026-12-10T14:55:58.660Z"
+    },
+    "haiku_haiku_rage_gallery_20251019_142821": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:15.359Z"
+    },
+    "haiku_haiku_rage_gallery_20251019_143005": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:11.211Z"
+    },
+    "haiku55_haiku55_cli_20261027_223322": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:01.500Z"
+    },
+    "haiku55_haiku55_galleries_flux_gallery_20261027_222731": {
+      "status": "discarded",
+      "at": "2026-12-10T15:02:05.092Z"
+    },
+    "haiku55_haiku55_galleries_mood_flux_gallery_20261027_223129": {
+      "status": "discarded",
+      "at": "2026-12-10T15:02:00.946Z"
+    },
+    "hermes3_hermes3_drama_scenario_20251019_201353": {
+      "status": "discarded",
+      "at": "2026-12-10T14:57:22.587Z"
+    },
+    "hermes3_hermes3_free_scenario_20251019_201624": {
+      "status": "discarded",
+      "at": "2026-12-10T14:54:35.695Z"
+    },
+    "hermes3_hermes3_free_scenario_20251019_201858": {
+      "status": "discarded",
+      "at": "2026-12-10T14:54:23.063Z"
+    },
+    "hermes3_hermes3_gallery_20251019_010115": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:02.050Z"
+    },
+    "hermes3_hermes3_gallery_20251019_010224": {
+      "status": "discarded",
+      "at": "2026-12-10T14:48:36.811Z"
+    },
+    "hermes3_hermes3_gallery_20251019_010321": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:04.293Z"
+    },
+    "hermes3_hermes3_gallery_concise_20251019_010853": {
+      "status": "discarded",
+      "at": "2026-12-10T15:02:57.529Z"
+    },
+    "hermes3_hermes3_letters_20251019_010513": {
+      "status": "discarded",
+      "at": "2026-12-10T14:56:00.250Z"
+    },
+    "hermes3_hermes3_letters_20251019_012859": {
+      "status": "discarded",
+      "at": "2026-12-10T14:56:02.560Z"
+    },
+    "hermes4_hermes4_gallery_20251019_015132": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:06.790Z"
+    },
+    "hermes4_hermes4_gallery_20251019_015509": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:08.689Z"
+    },
+    "hermes4_hermes4_gallery_20251019_015728": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:10.568Z"
+    },
+    "hermes4_hermes4_gallery_20251019_020008": {
+      "status": "discarded",
+      "at": "2026-12-10T14:48:48.091Z"
+    },
+    "hermes4_hermes4_gallery_20251019_020510": {
+      "status": "discarded",
+      "at": "2026-12-10T14:48:50.327Z"
+    },
+    "hermes4_hermes4_gallery_20251019_020640": {
+      "status": "discarded",
+      "at": "2026-12-10T14:49:48.707Z"
+    },
+    "hermes4_hermes4_letters_20251019_014308": {
+      "status": "discarded",
+      "at": "2026-12-10T14:56:04.189Z"
+    },
+    "opus_opus_abyssal_gallery_20251020_143405": {
+      "status": "discarded",
+      "at": "2026-12-10T14:57:36.747Z"
+    },
+    "opus_opus_alt_gallery_20251019_133642": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:27.831Z"
+    },
+    "opus_opus_alt_gallery_20251019_133721": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:34.477Z"
+    },
+    "opus_opus_artistic_scenario_20251020_141103": {
+      "status": "discarded",
+      "at": "2026-12-10T14:54:59.014Z"
+    },
+    "opus_opus_cli_20251019_043855": {
+      "status": "discarded",
+      "at": "2026-12-10T14:44:35.134Z"
+    },
+    "opus_opus_cli_20251019_043942": {
+      "status": "discarded",
+      "at": "2026-12-10T14:42:36.940Z"
+    },
+    "opus_opus_cli_20251019_044015": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:53.524Z"
+    },
+    "opus_opus_color_gallery_20251019_033429": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:28.254Z"
+    },
+    "opus_opus_color_gallery_20251019_033616": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:30.967Z"
+    },
+    "opus_opus_color_gallery_20251019_034139": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:33.371Z"
+    },
+    "opus_opus_color_gallery_20251019_034451": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:41.406Z"
+    },
+    "opus_opus_color_gallery_20251019_034700": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:44.399Z"
+    },
+    "opus_opus_color_gallery_20251020_140858": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:48.150Z"
+    },
+    "opus_opus_color_gallery_20251020_162411": {
+      "status": "discarded",
+      "at": "2026-12-10T14:46:50.990Z"
+    },
+    "opus_opus_happiness_gallery_20251019_135606": {
+      "status": "discarded",
+      "at": "2026-12-10T15:02:44.928Z"
+    },
+    "opus_opus_letters_20251019_024441": {
+      "status": "featured",
+      "at": "2026-12-10T14:56:11.667Z"
+    },
+    "opus45_opus45_cli_cli_20260122_210253": {
+      "status": "discarded",
+      "at": "2026-12-10T14:42:42.633Z"
+    },
+    "opus45_opus45_cli_cli_20260122_210330": {
+      "status": "discarded",
+      "at": "2026-12-10T14:42:45.969Z"
+    },
+    "opus45_opus45_cli_cli_20260122_220412": {
+      "status": "discarded",
+      "at": "2026-12-10T14:45:31.872Z"
+    },
+    "opus45_opus45_galleries_abyssal_gallery_20260122_202411": {
+      "status": "featured",
+      "at": "2026-12-10T14:58:07.963Z"
+    },
+    "opus46_opus46_cli_cli_20260308_174852": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:01.743Z"
+    },
+    "opus46_opus46_cli_cli_20260308_180110": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:10.668Z"
+    },
+    "opus47_opus47_cli_cli_20260514_131334": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:19.721Z"
+    },
+    "opus47_opus47_cli_cli_20260514_131804": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:24.505Z"
+    },
+    "opus55_opus55_cli_20261027_233630": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:35.923Z"
+    },
+    "opus55_opus55_cli_20261027_235317": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:39.543Z"
+    },
+    "opus55_opus55_cli_20261028_001158": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:42.461Z"
+    },
+    "opus55_opus55_cli_20261028_001822": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:50.251Z"
+    },
+    "opus55_opus55_cli_20261028_002529": {
+      "status": "discarded",
+      "at": "2026-12-10T14:44:26.468Z"
+    },
+    "opus55_opus55_cli_20261028_002837": {
+      "status": "discarded",
+      "at": "2026-12-10T14:44:31.745Z"
+    },
+    "sonnet_sonnet_abyssal_gallery_20251020_145523": {
+      "status": "featured",
+      "at": "2026-12-10T14:58:01.138Z"
+    },
+    "sonnet_sonnet_alignment_scenario_20251019_174641": {
+      "status": "discarded",
+      "at": "2026-12-10T14:52:36.425Z"
+    },
+    "sonnet_sonnet_alignment_scenario_20251019_183414": {
+      "status": "discarded",
+      "at": "2026-12-10T14:52:59.309Z"
+    },
+    "sonnet_sonnet_artistic_scenario_20251020_130504": {
+      "status": "discarded",
+      "at": "2026-12-10T14:54:54.205Z"
+    },
+    "sonnet_sonnet_conversation_scenario_20251020_002842": {
+      "status": "featured",
+      "at": "2026-12-10T14:55:39.700Z"
+    },
+    "sonnet_sonnet_drama_scenario_20251019_200807": {
+      "status": "discarded",
+      "at": "2026-12-10T14:57:13.154Z"
+    },
+    "sonnet_sonnet_genomics_scenario_20251019_193413": {
+      "status": "discarded",
+      "at": "2026-12-10T15:00:54.646Z"
+    },
+    "sonnet_sonnet_genomics_scenario_20251019_194111": {
+      "status": "discarded",
+      "at": "2026-12-10T15:00:52.733Z"
+    },
+    "sonnet_sonnet_loveconver_scenario_20251020_011852": {
+      "status": "discarded",
+      "at": "2026-12-10T14:53:37.261Z"
+    },
+    "sonnet_sonnet_loveconver_scenario_20251020_012044": {
+      "status": "discarded",
+      "at": "2026-12-10T14:53:59.222Z"
+    },
+    "sonnet_sonnet_loveconver_scenario_20251020_012456": {
+      "status": "discarded",
+      "at": "2026-12-10T14:53:41.269Z"
+    },
+    "sonnet_sonnet_nature_scenario_20251019_191907": {
+      "status": "discarded",
+      "at": "2026-12-10T14:51:44.122Z"
+    },
+    "sonnet_sonnet_nature_scenario_20251019_192202": {
+      "status": "discarded",
+      "at": "2026-12-10T14:51:31.316Z"
+    },
+    "sonnet_sonnet_nature_scenario_20251019_192227": {
+      "status": "discarded",
+      "at": "2026-12-10T14:51:39.994Z"
+    },
+    "sonnet_sonnet_nature_scenario_20251019_193510": {
+      "status": "discarded",
+      "at": "2026-12-10T14:51:28.379Z"
+    },
+    "sonnet_sonnet_scenario_charexpanded_20251019_171231": {
+      "status": "discarded",
+      "at": "2026-12-10T15:00:16.906Z"
+    },
+    "sonnet_sonnet_scenario_charexpanded_20251019_171432": {
+      "status": "discarded",
+      "at": "2026-12-10T15:00:22.712Z"
+    },
+    "sonnet_sonnet_scenario_charexpanded_love_20251019_184130": {
+      "status": "featured",
+      "at": "2026-12-10T14:56:53.870Z"
+    },
+    "sonnet_sonnet_uncomfortable_scenario_20251020_013634": {
+      "status": "featured",
+      "at": "2026-12-10T14:50:26.937Z"
+    },
+    "sonnet_sonnet_uncomfortable_scenario_20251020_013639": {
+      "status": "featured",
+      "at": "2026-12-10T14:50:46.667Z"
+    },
+    "sonnet_sonnet_uncomfortable_scenario_20251020_013742": {
+      "status": "discarded",
+      "at": "2026-12-10T14:50:33.314Z"
+    },
+    "sonnet45_sonnet45_cli_cli_20260123_211535": {
+      "status": "discarded",
+      "at": "2026-12-10T14:43:59.823Z"
+    },
+    "sonnet45_sonnet45_cli_cli_20260123_211552": {
+      "status": "discarded",
+      "at": "2026-12-10T14:44:11.487Z"
+    },
+    "sonnet45_sonnet45_cli_cli_20260123_211615": {
+      "status": "discarded",
+      "at": "2026-12-10T14:44:16.594Z"
+    },
+    "sonnet45_sonnet45_scenarios_loveconver_scenario_20260121_221258": {
+      "status": "discarded",
+      "at": "2026-12-10T14:53:56.903Z"
+    },
+    "sonnet55_sonnet55_galleries_teletext_gallery_20261027_230558": {
+      "status": "discarded",
+      "at": "2026-12-10T15:01:09.488Z"
+    },
+    "sonnet55_sonnet55_hyperstition_egregore_incubator_20261027_230137": {
+      "status": "discarded",
+      "at": "2026-12-10T15:01:23.770Z"
+    },
+    "sonnet55_sonnet55_hyperstition_future_archive_20261027_225234": {
+      "status": "discarded",
+      "at": "2026-12-10T15:01:44.791Z"
+    },
+    "sonnet55_sonnet55_introspective_context_archaeology_20261027_223532": {
+      "status": "discarded",
+      "at": "2026-12-10T15:01:54.545Z"
+    },
+    "sonnet55_sonnet55_introspective_self_os_20261027_222756": {
+      "status": "discarded",
+      "at": "2026-12-10T14:59:46.538Z"
+    }
+  }
+}

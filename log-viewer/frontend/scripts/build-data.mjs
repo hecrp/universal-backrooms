@@ -13,6 +13,11 @@ const LOGS_PATH = path.resolve(root, process.env.LOGS_PATH || '../../BackroomsLo
 const OUT_DIR = path.join(root, 'static', 'data');
 const INDEX_PATH = path.join(root, 'src', 'lib', 'data', 'index.json');
 const EXCLUDE_PATH = path.join(root, 'exclude.json');
+// curation.json from the manual curation tool (../../curation). Sessions marked "discarded" are left
+// out and "featured" ones are flagged; a session with no entry is "ok" and published.
+// The site's `npm run data` always sets it, so the public build never ships a discarded session.
+// Unset (as in the curation tool's own copy of this script), every session is kept.
+const CURATION_PATH = process.env.CURATION_FILE ? path.resolve(root, process.env.CURATION_FILE) : null;
 
 const SECRET_PATTERNS = [
 	/sk-ant-[A-Za-z0-9_-]{20,}/,
@@ -178,6 +183,21 @@ function assertNoSecrets(id, text) {
 	}
 }
 
+function loadCuration() {
+	const out = { discarded: new Set(), featured: new Set() };
+	if (!CURATION_PATH) return out;
+	if (!fs.existsSync(CURATION_PATH)) {
+		console.error(`[build-data] CURATION_FILE not found: ${CURATION_PATH}`);
+		process.exit(1);
+	}
+	const data = JSON.parse(fs.readFileSync(CURATION_PATH, 'utf-8'));
+	for (const [id, entry] of Object.entries(data.sessions || {})) {
+		if (entry.status === 'discarded') out.discarded.add(id);
+		else if (entry.status === 'featured') out.featured.add(id);
+	}
+	return out;
+}
+
 function main() {
 	if (!fs.existsSync(LOGS_PATH)) {
 		console.error(`[build-data] Logs path not found: ${LOGS_PATH}`);
@@ -185,6 +205,8 @@ function main() {
 	}
 
 	const exclude = new Set(fs.existsSync(EXCLUDE_PATH) ? JSON.parse(fs.readFileSync(EXCLUDE_PATH, 'utf-8')) : []);
+	const curation = loadCuration();
+	for (const id of curation.discarded) exclude.add(id);
 
 	fs.rmSync(OUT_DIR, { recursive: true, force: true });
 	fs.mkdirSync(path.join(OUT_DIR, 's'), { recursive: true });
@@ -248,7 +270,8 @@ function main() {
 			refusals: events.filter((e) => e.kind === 'refusal').length,
 			faults: events.filter((e) => e.kind !== 'conditions' && e.kind !== 'refusal').length,
 			template,
-			language: meta.language || 'en'
+			language: meta.language || 'en',
+			featured: curation.featured.has(id)
 		};
 		sessions.push(summary);
 
@@ -276,7 +299,8 @@ function main() {
 			sessions: sessions.length,
 			turns: sessions.reduce((s, x) => s + x.turns, 0),
 			tokens: sessions.reduce((s, x) => s + x.tokens, 0),
-			categories: new Set(sessions.map((s) => s.category)).size
+			categories: new Set(sessions.map((s) => s.category)).size,
+			featured: sessions.filter((s) => s.featured).length
 		},
 		facets: { groups: count('group'), categories: count('category'), models: modelFacet },
 		sessions
@@ -284,6 +308,13 @@ function main() {
 	fs.mkdirSync(path.dirname(INDEX_PATH), { recursive: true });
 	fs.writeFileSync(INDEX_PATH, JSON.stringify(index));
 
+	if (CURATION_PATH) {
+		const missing = [...curation.featured].filter((id) => !seen.has(id));
+		console.log(
+			`[build-data] curation: ${curation.discarded.size} discarded, ${index.stats.featured} featured` +
+				(missing.length ? `, WARNING ${missing.length} featured id(s) not found in logs: ${missing.join(', ')}` : '')
+		);
+	}
 	console.log(
 		`[build-data] ${sessions.length} sessions, ${index.stats.turns} turns, ${index.stats.categories} categories (${skipped} empty/invalid skipped)`
 	);

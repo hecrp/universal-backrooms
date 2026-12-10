@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data": "node scripts/build-data.mjs",
+    "data": "CURATION_FILE=${CURATION_FILE:-../../curation/curation.json} node scripts/build-data.mjs",
     "predev": "npm run data",
     "dev": "vite dev",
     "prebuild": "npm run data",
@@ -24,7 +24,8 @@
     "vite": "^7.0.0"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/departure-mono": "^5.2.2",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "ansi_up": "^6.0.6"
   }

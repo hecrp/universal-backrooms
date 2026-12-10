@@ -2,7 +2,6 @@ import { AnsiUp } from 'ansi_up';
 
 const ANSI_SOURCE = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*(?:\x07|\x1b\\)/.source;
 const ANSI_PATTERN = new RegExp(ANSI_SOURCE, 'g');
-const ANSI_AT = new RegExp(ANSI_SOURCE, 'y');
 
 export function ansiToHtml(text) {
 	const converter = new AnsiUp();
@@ -99,31 +98,4 @@ export function renderTurn(text) {
 
 export function stripAnsi(text) {
 	return (text ?? '').replace(ANSI_PATTERN, '');
-}
-
-/**
- * Index just past the `visible`-th printable character, never splitting an escape sequence.
- * Used by replay to type content out progressively.
- */
-export function sliceVisible(text, visible) {
-	let shown = 0;
-	let i = 0;
-	while (i < text.length && shown < visible) {
-		if (text[i] === '\x1b') {
-			ANSI_AT.lastIndex = i;
-			const m = ANSI_AT.exec(text);
-			if (m) {
-				i += m[0].length;
-				continue;
-			}
-		}
-		const code = text.codePointAt(i);
-		i += code > 0xffff ? 2 : 1;
-		shown++;
-	}
-	return i;
-}
-
-export function visibleLength(text) {
-	return [...stripAnsi(text)].length;
 }

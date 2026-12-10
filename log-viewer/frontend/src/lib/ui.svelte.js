@@ -1,7 +1,8 @@
 import { browser } from '$app/environment';
 
 const PREFS_KEY = 'backrooms:prefs';
-const DEFAULT_PREFS = { wrap: false, fontSize: 13, fx: true };
+// theme: null follows the system until the reader picks one.
+const DEFAULT_PREFS = { wrap: false, fontSize: 13, fx: true, theme: null };
 
 function loadPrefs() {
 	if (!browser) return { ...DEFAULT_PREFS };
@@ -22,6 +23,7 @@ export const ui = $state({
 	group: null,
 	category: null,
 	model: null,
+	featured: false,
 	sort: 'date'
 });
 
@@ -30,6 +32,19 @@ export const FONT_MAX = 20;
 
 export function setFontSize(size) {
 	prefs.fontSize = Math.min(FONT_MAX, Math.max(FONT_MIN, size));
+}
+
+const systemQuery = browser ? window.matchMedia('(prefers-color-scheme: light)') : null;
+const system = $state({ theme: systemQuery?.matches ? 'day' : 'night' });
+systemQuery?.addEventListener('change', (e) => (system.theme = e.matches ? 'day' : 'night'));
+
+/** @returns {'day' | 'night'} */
+export function currentTheme() {
+	return prefs.theme ?? system.theme;
+}
+
+export function toggleTheme() {
+	prefs.theme = currentTheme() === 'day' ? 'night' : 'day';
 }
 
 export function persistPrefs() {

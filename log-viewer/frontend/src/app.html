@@ -3,8 +3,18 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="theme-color" content="#0b0b0a" />
-		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#0d0c09" />
+		<meta name="color-scheme" content="dark light" />
+		<script>
+			(function () {
+				var t;
+				try {
+					t = JSON.parse(localStorage.getItem('backrooms:prefs') || '{}').theme;
+				} catch (e) {}
+				if (t !== 'day' && t !== 'night') t = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
 	</head>

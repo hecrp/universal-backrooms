@@ -3,6 +3,7 @@
 	import { ui } from '$lib/ui.svelte.js';
 	import {
 		sessions,
+		stats,
 		facets,
 		GROUP_LABELS,
 		formatTokens,
@@ -24,6 +25,10 @@
 		tokens: (a, b) => b.tokens - a.tokens
 	};
 
+	// Catalogue number: stable, oldest record is 1.
+	const pad = String(sessions.length).length;
+	const numbers = new Map(sessions.map((s, i) => [s.id, String(sessions.length - i).padStart(pad, '0')]));
+
 	const haystacks = new Map(
 		sessions.map((s) => [s.id, `${s.id} ${s.category} ${s.group} ${s.models.join(' ')} ${s.start ?? ''}`.toLowerCase()])
 	);
@@ -39,6 +44,7 @@
 				if (ui.group && s.group !== ui.group) return false;
 				if (ui.category && s.category !== ui.category) return false;
 				if (ui.model && !s.models.includes(ui.model)) return false;
+				if (ui.featured && !s.featured) return false;
 				if (terms.length) {
 					const hay = haystacks.get(s.id);
 					return terms.every((t) => hay.includes(t));
@@ -48,7 +54,7 @@
 			.sort(SORTS[ui.sort]);
 	});
 
-	const hasFilters = $derived(!!(ui.query || ui.group || ui.category || ui.model));
+	const hasFilters = $derived(!!(ui.query || ui.group || ui.category || ui.model || ui.featured));
 
 	function setGroup(group) {
 		ui.group = ui.group === group ? null : group;
@@ -60,6 +66,7 @@
 		ui.group = null;
 		ui.category = null;
 		ui.model = null;
+		ui.featured = false;
 	}
 
 	$effect(() => {
@@ -73,14 +80,11 @@
 <div class="index">
 	<div class="controls">
 		<label class="search">
-			<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-				<circle cx="7" cy="7" r="4.5" />
-				<path d="m10.5 10.5 3.5 3.5" />
-			</svg>
+			<span class="prompt ui" aria-hidden="true">find</span>
 			<input
 				id="session-search"
 				type="search"
-				placeholder="Search sessions"
+				placeholder="model, category, date…"
 				autocomplete="off"
 				spellcheck="false"
 				bind:value={ui.query}
@@ -88,18 +92,23 @@
 			<kbd>/</kbd>
 		</label>
 
-		<div class="groups" role="group" aria-label="Category group">
-			<button class="chip" aria-pressed={!ui.group} onclick={() => setGroup(null)}>
-				all <span>{sessions.length}</span>
+		<div class="tabs ui" role="group" aria-label="Category group">
+			<button class="tab" aria-pressed={!ui.group} onclick={() => setGroup(null)}>
+				all<sup>{sessions.length}</sup>
 			</button>
 			{#each facets.groups as g (g.value)}
-				<button class="chip" aria-pressed={ui.group === g.value} onclick={() => setGroup(g.value)}>
-					{GROUP_LABELS[g.value] ?? g.value} <span>{g.n}</span>
+				<button class="tab" aria-pressed={ui.group === g.value} onclick={() => setGroup(g.value)}>
+					{GROUP_LABELS[g.value] ?? g.value}<sup>{g.n}</sup>
 				</button>
 			{/each}
+			{#if stats.featured}
+				<button class="tab star" aria-pressed={ui.featured} onclick={() => (ui.featured = !ui.featured)}>
+					★ featured<sup>{stats.featured}</sup>
+				</button>
+			{/if}
 		</div>
 
-		<div class="selects">
+		<div class="selects ui">
 			<select bind:value={ui.category} aria-label="Category">
 				<option value={null}>any category</option>
 				{#each categoryOptions as c (c.value)}
@@ -114,12 +123,13 @@
 			</select>
 		</div>
 
-		<div class="meta-row">
-			<span class="label">{filtered.length} {filtered.length === 1 ? 'session' : 'sessions'}</span>
+		<div class="meta-row ui">
+			<span class="count"><b>{filtered.length}</b> {filtered.length === 1 ? 'record' : 'records'}</span>
 			{#if hasFilters}
 				<button class="link" onclick={clearFilters}>clear</button>
 			{/if}
 			<div class="sort" role="group" aria-label="Sort">
+				<span class="faint">by</span>
 				{#each Object.keys(SORTS) as key (key)}
 					<button class="sort-btn" aria-pressed={ui.sort === key} onclick={() => (ui.sort = key)}>{key}</button>
 				{/each}
@@ -137,22 +147,19 @@
 					class:active={s.id === activeId}
 					aria-current={s.id === activeId ? 'page' : undefined}
 				>
-					<span class="row-top">
-						<span class="cat">{recordLabel(s)}</span>
-						<span class="date">{formatDate(s.start)}</span>
-					</span>
-					<span class="row-bottom">
-						<span class="models">{modelPair(s.models)}</span>
-						<span class="nums">
-							{s.turns}t · {formatTokens(s.tokens)}
-							{#if faultSummary(s)}<span class="err">{faultSummary(s)}</span>{/if}
-						</span>
+					<span class="no ui">{numbers.get(s.id)}</span>
+					<span class="cat">{#if s.featured}<span class="star" title="Featured">★</span> {/if}{recordLabel(s)}</span>
+					<span class="date ui">{formatDate(s.start)}</span>
+					<span class="models ui">{modelPair(s.models)}</span>
+					<span class="nums ui">
+						{#if faultSummary(s)}<span class="err">{faultSummary(s)}</span>{/if}
+						{s.turns}t · {formatTokens(s.tokens)}
 					</span>
 				</a>
 			</li>
 		{:else}
-			<li class="empty mono">
-				no sessions match.
+			<li class="empty ui">
+				nothing on record matches.
 				<button class="link" onclick={clearFilters}>clear filters</button>
 			</li>
 		{/each}
@@ -171,25 +178,29 @@
 		flex: none;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
-		padding: 14px 14px 10px;
+		gap: 12px;
+		padding: 16px 16px 12px;
 		border-bottom: 1px solid var(--line);
 	}
 
 	.search {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		height: 34px;
-		padding: 0 10px;
-		border: 1px solid var(--line-strong);
-		background: var(--bg-raised);
+		gap: 10px;
+		height: 36px;
+		padding: 0 2px;
+		border-bottom: 1px solid var(--line-strong);
 		color: var(--faint);
-		transition: border-color 0.15s;
+		transition: border-color 0.12s;
 	}
 	.search:focus-within {
-		border-color: var(--faint);
-		color: var(--dim);
+		border-color: var(--lamp-fg);
+	}
+	.prompt {
+		color: var(--faint);
+	}
+	.search:focus-within .prompt {
+		color: var(--lamp-fg);
 	}
 	.search input {
 		flex: 1;
@@ -198,8 +209,9 @@
 		border: 0;
 		outline: none;
 		color: var(--ink);
-		font: inherit;
-		font-size: 13px;
+		font-family: var(--f-serif);
+		font-size: 16px;
+		font-style: italic;
 	}
 	.search input::placeholder {
 		color: var(--faint);
@@ -208,39 +220,43 @@
 		display: none;
 	}
 
-	.groups {
+	.tabs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px;
+		gap: 2px 2px;
+		margin: 0 -6px;
 	}
-
-	.chip {
+	.tab {
 		display: inline-flex;
-		align-items: center;
-		gap: 6px;
+		align-items: baseline;
 		height: 24px;
-		padding: 0 8px;
-		border: 1px solid var(--line);
+		padding: 0 6px;
+		border: 0;
 		background: none;
 		color: var(--dim);
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 11px;
+		font: inherit;
+		line-height: 24px;
 		cursor: pointer;
-		transition:
-			color 0.15s,
-			border-color 0.15s;
+		transition: color 0.12s, background-color 0.12s;
 	}
-	.chip span {
+	.tab sup {
+		top: 0;
+		margin-left: 4px;
+		font-size: 11px;
+		line-height: 1;
+		vertical-align: baseline;
 		color: var(--faint);
 	}
-	.chip:hover {
+	.tab:hover {
 		color: var(--ink);
-		border-color: var(--line-strong);
 	}
-	.chip[aria-pressed='true'] {
-		color: var(--lamp);
-		border-color: rgba(201, 195, 154, 0.35);
-		background: var(--lamp-soft);
+	.tab[aria-pressed='true'] {
+		color: var(--on-lamp);
+		background: var(--lamp);
+	}
+	.tab[aria-pressed='true'] sup {
+		color: var(--on-lamp);
+		opacity: 0.6;
 	}
 
 	.selects {
@@ -251,49 +267,64 @@
 	select {
 		height: 28px;
 		min-width: 0;
-		padding: 0 24px 0 8px;
+		padding: 0 22px 0 8px;
 		border: 1px solid var(--line);
-		background: var(--bg)
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' fill='none' stroke='%2355544e'%3E%3Cpath d='m.5.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E")
-			no-repeat right 8px center;
+		background: transparent;
 		appearance: none;
 		color: var(--dim);
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 11px;
+		font: inherit;
 		cursor: pointer;
+		background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%),
+			linear-gradient(135deg, var(--faint) 50%, transparent 50%);
+		background-position:
+			right 12px center,
+			right 8px center;
+		background-size: 4px 4px;
+		background-repeat: no-repeat;
 	}
 	select:hover {
 		border-color: var(--line-strong);
+		color: var(--ink);
+	}
+	select option {
+		background: var(--bg);
+		color: var(--ink);
 	}
 
 	.meta-row {
 		display: flex;
 		align-items: center;
 		gap: 10px;
+		color: var(--faint);
+	}
+	.count b {
+		font-weight: 400;
+		color: var(--ink);
+	}
+	.faint {
+		color: var(--faint);
 	}
 
 	.sort {
 		margin-left: auto;
 		display: flex;
+		align-items: center;
+		gap: 2px;
 	}
 	.sort-btn {
-		padding: 2px 6px;
+		padding: 2px 5px;
 		background: none;
 		border: 0;
 		color: var(--faint);
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 10.5px;
-		letter-spacing: 0.04em;
+		font: inherit;
 		cursor: pointer;
 	}
 	.sort-btn:hover {
-		color: var(--dim);
+		color: var(--ink);
 	}
 	.sort-btn[aria-pressed='true'] {
 		color: var(--ink);
-		text-decoration: underline;
-		text-underline-offset: 4px;
-		text-decoration-color: var(--lamp);
+		box-shadow: inset 0 -2px 0 var(--lamp);
 	}
 
 	.link {
@@ -301,8 +332,7 @@
 		background: none;
 		border: 0;
 		color: var(--dim);
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 10.5px;
+		font: inherit;
 		text-decoration: underline;
 		text-underline-offset: 3px;
 		cursor: pointer;
@@ -316,82 +346,86 @@
 		min-height: 0;
 		overflow-y: auto;
 		margin: 0;
-		padding: 4px 0 24px;
+		padding: 0 0 24px;
 		list-style: none;
 	}
 
 	.row {
 		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-		padding: 9px 14px 9px 16px;
+		display: grid;
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		grid-template-areas:
+			'no cat date'
+			'no models nums';
+		align-items: baseline;
+		column-gap: 10px;
+		row-gap: 2px;
+		padding: 10px 16px 11px 10px;
 		color: inherit;
 		text-decoration: none;
-		border-bottom: 1px solid rgba(31, 31, 29, 0.6);
-		transition: background-color 0.12s;
+		border-bottom: 1px solid var(--line);
+		transition: background-color 0.1s;
 	}
 	.row:hover {
 		background: var(--surface);
 	}
 	.row.active {
 		background: var(--surface);
-	}
-	.row.active::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		width: 2px;
-		background: var(--lamp);
+		box-shadow: inset 3px 0 0 var(--lamp);
 	}
 
-	.row-top,
-	.row-bottom {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 12px;
-		min-width: 0;
+	.no {
+		grid-area: no;
+		justify-self: end;
+		color: var(--faint);
+		padding: 0 3px;
+	}
+	.row.active .no {
+		background: var(--lamp);
+		color: var(--on-lamp);
 	}
 
 	.cat {
-		font-size: 13px;
+		grid-area: cat;
+		font-size: 16px;
+		line-height: 1.25;
+		font-variation-settings: 'opsz' 16;
 		color: var(--ink);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
-	.row.active .cat {
-		color: var(--lamp);
-	}
 
-	.date,
-	.models,
-	.nums {
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 10.5px;
+	.date {
+		grid-area: date;
+		justify-self: end;
+		color: var(--faint);
 		white-space: nowrap;
 	}
-	.date,
-	.nums {
-		color: var(--faint);
-		flex: none;
-	}
 	.models {
+		grid-area: models;
 		color: var(--dim);
+		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+	.nums {
+		grid-area: nums;
+		justify-self: end;
+		color: var(--faint);
+		white-space: nowrap;
+	}
 	.err {
 		color: var(--danger);
+		margin-right: 4px;
+	}
+	.star {
+		color: var(--lamp-fg);
 	}
 
 	.empty {
 		padding: 32px 16px;
 		color: var(--faint);
-		font-size: 12px;
 		display: flex;
 		gap: 8px;
 	}

@@ -9,3 +9,6 @@ templates_src
 **/*.backup
 log-viewer/frontend/build
 log-viewer/frontend/.svelte-kit
+# The curation tool is local-only; just its decisions ship, because the site build reads them.
+curation/*
+!curation/curation.json

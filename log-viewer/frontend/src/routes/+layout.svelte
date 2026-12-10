@@ -1,26 +1,48 @@
 <script>
 	import '../app.css';
-	import { goto, afterNavigate } from '$app/navigation';
+	import { goto, afterNavigate, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import SessionIndex from '$lib/components/SessionIndex.svelte';
 	import Shortcuts from '$lib/components/Shortcuts.svelte';
-	import { ui, prefs, persistPrefs, isTypingTarget } from '$lib/ui.svelte.js';
+	import AsciiField from '$lib/components/AsciiField.svelte';
+	import { ui, prefs, persistPrefs, isTypingTarget, currentTheme, toggleTheme } from '$lib/ui.svelte.js';
 	import { randomSession } from '$lib/sessions.js';
 
 	let { children } = $props();
 
 	const isHome = $derived(page.url.pathname === '/');
 	const currentId = $derived(page.params.id ?? null);
+	const theme = $derived(currentTheme());
 
 	$effect(() => {
 		prefs.wrap;
 		prefs.fontSize;
 		prefs.fx;
+		prefs.theme;
 		persistPrefs();
+	});
+
+	$effect(() => {
+		document.documentElement.dataset.theme = theme;
+		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'day' ? '#ebe3c4' : '#0d0c09');
 	});
 
 	afterNavigate(() => {
 		ui.drawer = false;
+	});
+
+	// Fade the main area out and the next page in. The topbar, the index and the nebula are left alone
+	// (see the view-transition rules in app.css). Browsers without the API just swap the page.
+	onNavigate((nav) => {
+		if (!document.startViewTransition) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (nav.from?.url.pathname === nav.to?.url.pathname) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await nav.complete;
+			});
+		});
 	});
 
 	function enterRandom() {
@@ -54,32 +76,39 @@
 			ui.shortcuts = !ui.shortcuts;
 		} else if (e.key === 'R') {
 			enterRandom();
+		} else if (e.key === 't') {
+			toggleTheme();
 		}
 	}
 </script>
 
 <svelte:window onkeydown={onKeydown} />
 
+<AsciiField {theme} animate={prefs.fx} />
+
 <div class="shell" class:focus={ui.focus} class:home={isHome}>
 	<header class="topbar">
-		<button
-			class="icon-btn menu"
-			aria-label="Open index"
-			onclick={() => (ui.drawer = !ui.drawer)}
-		>
+		<button class="icon-btn menu" aria-label="Open index" onclick={() => (ui.drawer = !ui.drawer)}>
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
 				<path d="M2 4h12M2 8h12M2 12h7" />
 			</svg>
 		</button>
 
-		<a href="/" class="wordmark mono" class:fx-flicker={prefs.fx}>
-			<span class="lamp-dot" aria-hidden="true"></span>
-			backrooms
+		<a href="/" class="wordmark" class:fx-flicker={prefs.fx}>
+			<span class="glyph ui" aria-hidden="true">▚</span>
+			<span class="name"><span class="name-pre">The Universal{" "}</span>Backrooms</span>
+			<span class="sub ui">machine dialogue, on record</span>
 		</a>
 
-		<nav class="nav mono">
-			<button class="nav-link" onclick={enterRandom} title="Open a random session (Shift+R)">random</button>
+		<nav class="nav ui">
+			<button class="nav-link" onclick={enterRandom} title="Open a random session (Shift+R)">
+				random <kbd>⇧R</kbd>
+			</button>
 			<a class="nav-link" href="/about" class:active={page.url.pathname === '/about'}>about</a>
+			<div class="theme" role="group" aria-label="Theme (t)" title="Theme (t)">
+				<button aria-pressed={theme === 'day'} onclick={() => (prefs.theme = 'day')}>day</button>
+				<button aria-pressed={theme === 'night'} onclick={() => (prefs.theme = 'night')}>night</button>
+			</div>
 			<button class="nav-link keys" onclick={() => (ui.shortcuts = true)} aria-label="Keyboard shortcuts">
 				<kbd>?</kbd>
 			</button>
@@ -103,6 +132,8 @@
 
 <style>
 	.shell {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		height: 100dvh;
@@ -112,11 +143,11 @@
 		flex: none;
 		display: flex;
 		align-items: center;
-		gap: 12px;
+		gap: 14px;
 		height: var(--topbar-h);
-		padding: 0 16px;
+		padding: 0 14px 0 18px;
 		border-bottom: 1px solid var(--line);
-		background: var(--bg);
+		background: var(--glass);
 	}
 
 	.menu {
@@ -126,48 +157,91 @@
 
 	.wordmark {
 		display: inline-flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 10px;
 		color: var(--ink);
 		text-decoration: none;
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.32em;
-		text-transform: uppercase;
+		min-width: 0;
 	}
-
-	.lamp-dot {
-		width: 6px;
-		height: 6px;
+	.glyph {
+		align-self: center;
+		display: inline-grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
 		background: var(--lamp);
-		box-shadow: 0 0 12px rgba(201, 195, 154, 0.45);
+		color: var(--on-lamp);
+		font-size: 11px;
+	}
+	.name {
+		font-family: var(--f-serif);
+		font-size: 21px;
+		font-style: italic;
+		font-weight: 400;
+		font-variation-settings: 'opsz' 36;
+		letter-spacing: -0.01em;
+	}
+	.sub {
+		color: var(--faint);
+		white-space: nowrap;
 	}
 
 	.nav {
 		margin-left: auto;
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 2px;
 	}
 
 	.nav-link {
-		padding: 6px 10px;
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		height: 26px;
+		padding: 0 9px;
 		background: none;
 		border: 0;
 		color: var(--dim);
 		font: inherit;
-		font-size: 11.5px;
-		letter-spacing: 0.04em;
 		text-decoration: none;
 		cursor: pointer;
-		transition: color 0.15s;
+		transition: color 0.12s, background-color 0.12s;
 	}
-	.nav-link:hover,
-	.nav-link.active {
+	.nav-link:hover {
 		color: var(--ink);
 	}
+	.nav-link.active {
+		color: var(--on-lamp);
+		background: var(--lamp);
+	}
+	.nav-link kbd {
+		height: 16px;
+	}
 	.keys {
-		padding: 4px 6px;
+		padding: 0 4px;
+	}
+
+	.theme {
+		display: inline-flex;
+		margin: 0 6px;
+		border: 1px solid var(--line-strong);
+	}
+	.theme button {
+		height: 24px;
+		padding: 0 9px;
+		border: 0;
+		background: none;
+		color: var(--faint);
+		font: inherit;
+		cursor: pointer;
+		transition: color 0.12s, background-color 0.12s;
+	}
+	.theme button:hover {
+		color: var(--ink);
+	}
+	.theme button[aria-pressed='true'] {
+		background: var(--ink);
+		color: var(--bg);
 	}
 
 	.body {
@@ -184,6 +258,7 @@
 		min-height: 0;
 		display: flex;
 		flex-direction: column;
+		background: var(--glass);
 	}
 
 	.main {
@@ -203,9 +278,25 @@
 		display: none;
 	}
 
+	@media (max-width: 1100px) {
+		.sub {
+			display: none;
+		}
+	}
+
 	@media (max-width: 900px) {
 		.menu {
 			display: inline-grid;
+		}
+		.topbar {
+			padding: 0 10px 0 14px;
+			gap: 8px;
+		}
+		.nav-link kbd {
+			display: none;
+		}
+		.theme {
+			margin: 0 2px;
 		}
 
 		.sidebar {
@@ -229,7 +320,7 @@
 			inset: 0;
 			z-index: 30;
 			border: 0;
-			background: rgba(0, 0, 0, 0.6);
+			background: var(--scrim);
 		}
 
 		.home .body {
@@ -249,8 +340,21 @@
 			border-top: 1px solid var(--line);
 			height: 85dvh;
 			flex: none;
+			background: var(--glass);
 		}
 		.home .menu {
+			display: none;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.name-pre {
+			display: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.keys {
 			display: none;
 		}
 	}

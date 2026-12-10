@@ -3,13 +3,13 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} — Backrooms</title>
+	<title>{page.status} — The Universal Backrooms</title>
 </svelte:head>
 
-<div class="err mono">
+<div class="err">
 	<p class="code">{page.status}</p>
-	<p>{page.status === 404 ? 'No record under this id.' : page.error?.message}</p>
-	<a href="/">back to the index</a>
+	<p class="msg">{page.status === 404 ? 'No record under this id. The corridor just keeps going.' : page.error?.message}</p>
+	<a class="ui" href="/">← back to the index</a>
 </div>
 
 <style>
@@ -18,22 +18,30 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 10px;
-		padding: 56px;
-		color: var(--dim);
-		font-size: 13px;
+		gap: 14px;
+		padding: clamp(24px, 6vw, 88px);
 	}
 	.code {
 		margin: 0;
-		font-size: 40px;
+		font-size: clamp(80px, 12vw, 180px);
+		font-weight: 300;
+		font-style: italic;
+		font-variation-settings: 'opsz' 72;
+		line-height: 0.9;
+		letter-spacing: -0.04em;
 		color: var(--ink);
 	}
-	p {
+	.msg {
 		margin: 0;
+		font-size: 20px;
+		color: var(--dim);
 	}
 	a {
-		color: var(--lamp);
-		text-decoration: none;
+		align-self: flex-start;
 		margin-top: 12px;
+		padding: 4px 8px;
+		background: var(--lamp);
+		color: var(--on-lamp);
+		text-decoration: none;
 	}
 </style>

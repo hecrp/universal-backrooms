@@ -59,7 +59,7 @@ npx vercel --prod # production
 | `src/routes/+page.svelte` | Landing page |
 | `src/routes/s/[id]/` | Session page (prerendered for every log) |
 | `src/routes/about/` | Background and system prompts |
-| `src/lib/components/Terminal.svelte` | Transcript renderer, turn navigation, focus/fullscreen, replay |
+| `src/lib/components/Terminal.svelte` | Transcript renderer, turn navigation, focus/fullscreen |
 | `src/lib/components/SessionIndex.svelte` | Search, filters and sorting |
 
 ## Keyboard

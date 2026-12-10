@@ -31,3 +31,8 @@ batch.pid
 
 # Raw pre-cleaning copies written by utils/log_cleaner.py (the cleaned .json is the source of truth)
 BackroomsLogs/**/*.backup
+
+# Curation: a local development tool, not part of the repo or the site.
+# Only its decisions are versioned, because the site build reads them to leave out discarded sessions.
+curation/*
+!curation/curation.json

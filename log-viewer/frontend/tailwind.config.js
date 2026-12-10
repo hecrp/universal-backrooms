@@ -13,7 +13,8 @@ export default {
 				lamp: 'var(--lamp)'
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', 'sans-serif'],
+				serif: ['"Newsreader Variable"', 'Georgia', 'serif'],
+				ui: ['"Departure Mono"', 'ui-monospace', 'monospace'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace']
 			}
 		}

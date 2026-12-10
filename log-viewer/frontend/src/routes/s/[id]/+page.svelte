@@ -6,7 +6,7 @@
 	let { data } = $props();
 
 	const s = $derived(data.session);
-	const title = $derived(`${recordLabel(s)} · ${modelPair(s.models)} — Backrooms`);
+	const title = $derived(`${recordLabel(s)} · ${modelPair(s.models)} — The Universal Backrooms`);
 	const description = $derived(
 		`${s.turns.length} turns, ${formatDate(s.start)}. ` +
 			stripAnsi(s.turns[0]?.content ?? '')
