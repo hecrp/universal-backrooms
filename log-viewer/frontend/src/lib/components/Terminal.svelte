@@ -5,6 +5,8 @@
 	import { page } from '$app/state';
 	import { renderTurn, stripAnsi } from '$lib/ansi.js';
 	import { ui, prefs, setFontSize, isTypingTarget } from '$lib/ui.svelte.js';
+	// `t` is the turn in this component's loops, so the translator is `tr`.
+	import { t as tr } from '$lib/i18n.svelte.js';
 	import {
 		neighbours,
 		formatTokens,
@@ -100,16 +102,16 @@
 			await navigator.clipboard.writeText(text);
 			flash(message);
 		} catch {
-			flash('copy failed');
+			flash(tr('term.copyFailed'));
 		}
 	}
 
 	function copyTurnLink(i = active) {
-		copy(`${location.origin}/s/${session.id}#t-${i + 1}`, `link to turn ${i + 1} copied`);
+		copy(`${location.origin}/s/${session.id}#t-${i + 1}`, tr('term.linkCopied', i + 1));
 	}
 
 	function copyTurn(i) {
-		copy(stripAnsi(session.turns[i].content), `turn ${i + 1} copied`);
+		copy(stripAnsi(session.turns[i].content), tr('term.turnCopied', i + 1));
 	}
 
 	function asPlainText() {
@@ -139,7 +141,7 @@
 
 	async function toggleFullscreen() {
 		if (document.fullscreenElement) await document.exitFullscreen();
-		else await frameEl?.requestFullscreen?.().catch(() => flash('fullscreen unavailable'));
+		else await frameEl?.requestFullscreen?.().catch(() => flash(tr('term.fsUnavailable')));
 	}
 
 	function onFullscreenChange() {
@@ -218,10 +220,10 @@
 
 {#snippet incident(ev)}
 	<div class="event ui {ev.kind}">
-		<span class="tag">{ev.label}</span>
+		<span class="tag">{tr(`event.${ev.kind}`)}</span>
 		{#if ev.ts}<span class="when">{formatTime(ev.ts)}</span>{/if}
 		{#if ev.actor}<span class="who">{ev.actor.toLowerCase()}</span>{/if}
-		{#if ev.attempt}<span class="when">attempt {ev.attempt}</span>{/if}
+		{#if ev.attempt}<span class="when">{tr('term.attempt', ev.attempt)}</span>{/if}
 		<span class="reason">{ev.reason}</span>
 	</div>
 {/snippet}
@@ -234,17 +236,17 @@
 	class:fullscreen
 	bind:this={frameEl}
 	style="--term-font-size: {prefs.fontSize}px"
-	aria-label="Session transcript"
+	aria-label={tr('term.aria')}
 >
 	<header class="bar">
 		<div class="title">
 			<span class="cat">{recordLabel(session)}</span>
 			<span class="models ui">{modelPair(session.models)}</span>
-			{#if session.featured}<span class="star ui" title="Featured session">★ featured</span>{/if}
+			{#if session.featured}<span class="star ui" title={tr('term.featured')}>{tr('term.featuredTag')}</span>{/if}
 			<span class="facts ui">
 				<span>{formatDate(session.start)}</span>
-				<span>{session.turns.length} turns</span>
-				<span>{formatTokens(session.tokens)} tokens</span>
+				<span>{tr('term.turns', session.turns.length)}</span>
+				<span>{tr('term.tokens', formatTokens(session.tokens))}</span>
 				<span>{formatDuration(session.duration)}</span>
 			</span>
 		</div>
@@ -254,38 +256,38 @@
 				<span class="notice ui" role="status">{notice}</span>
 			{/if}
 			<div class="tool-group">
-				<button class="btn" aria-pressed={prefs.wrap} onclick={() => (prefs.wrap = !prefs.wrap)} title="Wrap long lines (w)">
-					wrap
+				<button class="btn" aria-pressed={prefs.wrap} onclick={() => (prefs.wrap = !prefs.wrap)} title={tr('term.wrapTitle')}>
+					{tr('term.wrap')}
 				</button>
 				<div class="font">
-					<button class="icon-btn" onclick={() => setFontSize(prefs.fontSize - 1)} aria-label="Smaller text (-)">A−</button>
+					<button class="icon-btn" onclick={() => setFontSize(prefs.fontSize - 1)} aria-label={tr('term.smaller')} title={tr('term.smaller')}>A−</button>
 					<span class="ui size">{prefs.fontSize}</span>
-					<button class="icon-btn" onclick={() => setFontSize(prefs.fontSize + 1)} aria-label="Larger text (+)">A+</button>
+					<button class="icon-btn" onclick={() => setFontSize(prefs.fontSize + 1)} aria-label={tr('term.larger')} title={tr('term.larger')}>A+</button>
 				</div>
 			</div>
 			<div class="tool-group">
 				<details class="menu">
-					<summary class="icon-btn" aria-label="Download" title="Download">
+					<summary class="icon-btn" aria-label={tr('term.download')} title={tr('term.download')}>
 						<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" /></svg>
 					</summary>
 					<div class="menu-pop">
-						<button onclick={downloadTxt}>plain text (.txt)</button>
-						<a href="/data/s/{session.id}.json" download="{session.id}.json">raw data (.json)</a>
+						<button onclick={downloadTxt}>{tr('term.txt')}</button>
+						<a href="/data/s/{session.id}.json" download="{session.id}.json">{tr('term.json')}</a>
 					</div>
 				</details>
-				<button class="icon-btn" onclick={() => copyTurnLink()} aria-label="Copy link to current turn (c)" title="Copy link to current turn (c)">
+				<button class="icon-btn" onclick={() => copyTurnLink()} aria-label={tr('term.copyLink')} title={tr('term.copyLink')}>
 					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" /></svg>
 				</button>
 			</div>
 			<div class="tool-group">
-				<button class="icon-btn" aria-pressed={ui.focus} onclick={toggleFocus} aria-label="Focus mode (f)" title="Focus mode (f)">
+				<button class="icon-btn" aria-pressed={ui.focus} onclick={toggleFocus} aria-label={tr('term.focus')} title={tr('term.focus')}>
 					{#if ui.focus}
 						<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" /></svg>
 					{:else}
 						<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" /></svg>
 					{/if}
 				</button>
-				<button class="icon-btn" aria-pressed={fullscreen} onclick={toggleFullscreen} aria-label="Fullscreen (Shift+F)" title="Fullscreen (Shift+F)">
+				<button class="icon-btn" aria-pressed={fullscreen} onclick={toggleFullscreen} aria-label={tr('term.fullscreen')} title={tr('term.fullscreen')}>
 					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="3.5" width="11" height="9" /><path d="M5 6h2M5 6v2M11 10H9M11 10V8" /></svg>
 				</button>
 			</div>
@@ -298,15 +300,15 @@
 			bind:this={scrollEl}
 			onscroll={onScroll}
 			role="region"
-			aria-label="Transcript"
+			aria-label={tr('term.transcript')}
 			tabindex="-1"
 		>
 			<div class="log ansi" class:wrap={prefs.wrap}>
 				<div class="boot">
-					<div><span class="dim">session</span> {session.id}</div>
+					<div><span class="dim">{tr('term.session')}</span> {session.id}</div>
 					<div class="dim">
-						{session.start ?? 'unknown start'} · {session.turns.length} turns · {session.language}
-						{#if session.template}· template {session.template}{/if}
+						{session.start ?? tr('term.unknownStart')} · {tr('term.turns', session.turns.length)} · {session.language}
+						{#if session.template}· {tr('term.template')} {session.template}{/if}
 					</div>
 				</div>
 
@@ -321,8 +323,8 @@
 							{#if t.model}<span class="model">@{t.model}</span>{/if}
 							<span class="rule" aria-hidden="true"></span>
 							<span class="tmeta">{turnMeta(t)}</span>
-							<button class="turn-act" onclick={() => copyTurn(i)} title="Copy turn text">copy</button>
-							<button class="turn-act" onclick={() => copyTurnLink(i)} title="Copy link to this turn">link</button>
+							<button class="turn-act" onclick={() => copyTurn(i)} title={tr('term.copyTitle')}>{tr('term.copy')}</button>
+							<button class="turn-act" onclick={() => copyTurnLink(i)} title={tr('term.linkTitle')}>{tr('term.link')}</button>
 						</header>
 						<pre class="content">{@html rendered[i]}</pre>
 					</article>
@@ -333,13 +335,13 @@
 				{/each}
 
 				<footer class="eof ui">
-					<div class="eof-rule"><span>end of record</span></div>
+					<div class="eof-rule"><span>{tr('term.eof')}</span></div>
 					<nav class="eof-nav">
 						{#if near.prev}
-							<a href="/s/{near.prev.id}"><span class="dim">newer</span> {recordLabel(near.prev)} · {modelPair(near.prev.models)}</a>
+							<a href="/s/{near.prev.id}"><span class="dim">{tr('term.newer')}</span> {recordLabel(near.prev)} · {modelPair(near.prev.models)}</a>
 						{:else}<span></span>{/if}
 						{#if near.next}
-							<a href="/s/{near.next.id}">{recordLabel(near.next)} · {modelPair(near.next.models)} <span class="dim">older</span></a>
+							<a href="/s/{near.next.id}">{recordLabel(near.next)} · {modelPair(near.next.models)} <span class="dim">{tr('term.older')}</span></a>
 						{/if}
 					</nav>
 				</footer>
@@ -347,13 +349,13 @@
 		</div>
 
 		{#if session.turns.length > 1}
-			<nav class="rail" aria-label="Turns">
+			<nav class="rail" aria-label={tr('term.turnsNav')}>
 				{#each session.turns as t, i (i)}
 					<button
 						class="tick {actorClass(t.actor)}"
 						class:on={i === active}
 						onclick={() => goToTurn(i)}
-						aria-label="Turn {i + 1}, {t.actor}"
+						aria-label={tr('term.turnAria', { n: i + 1, actor: t.actor })}
 						title="{i + 1} · {t.actor}"
 					></button>
 				{/each}
@@ -363,11 +365,11 @@
 	</div>
 
 	<div class="status ui">
-		<span>turn {active + 1}/{session.turns.length}</span>
+		<span>{tr('term.position', { i: active + 1, n: session.turns.length })}</span>
 		<span class="hint">
-			<span><kbd>j</kbd><kbd>k</kbd> turns</span>
-			<span><kbd>f</kbd> focus</span>
-			<span><kbd>?</kbd> all keys</span>
+			<span><kbd>j</kbd><kbd>k</kbd> {tr('term.hintTurns')}</span>
+			<span><kbd>f</kbd> {tr('term.hintFocus')}</span>
+			<span><kbd>?</kbd> {tr('term.hintKeys')}</span>
 		</span>
 		{#if faultSummary(session)}<span class="errs">{faultSummary(session)}</span>{/if}
 	</div>

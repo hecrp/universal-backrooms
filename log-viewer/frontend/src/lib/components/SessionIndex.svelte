@@ -1,11 +1,12 @@
 <script>
 	import { tick } from 'svelte';
 	import { ui } from '$lib/ui.svelte.js';
+	import { t } from '$lib/i18n.svelte.js';
 	import {
 		sessions,
 		stats,
 		facets,
-		GROUP_LABELS,
+		groupLabel,
 		formatTokens,
 		formatDate,
 		modelPair,
@@ -30,7 +31,11 @@
 	const numbers = new Map(sessions.map((s, i) => [s.id, String(sessions.length - i).padStart(pad, '0')]));
 
 	const haystacks = new Map(
-		sessions.map((s) => [s.id, `${s.id} ${s.category} ${s.group} ${s.models.join(' ')} ${s.start ?? ''}`.toLowerCase()])
+		sessions.map((s) => [
+			s.id,
+			// Both languages, so a search matches whichever names the reader sees.
+			`${s.id} ${s.category} ${s.group} ${recordLabel(s, 'en')} ${recordLabel(s, 'es')} ${s.models.join(' ')} ${s.start ?? ''}`.toLowerCase()
+		])
 	);
 
 	const categoryOptions = $derived(
@@ -80,11 +85,11 @@
 <div class="index">
 	<div class="controls">
 		<label class="search">
-			<span class="prompt ui" aria-hidden="true">find</span>
+			<span class="prompt ui" aria-hidden="true">{t('index.find')}</span>
 			<input
 				id="session-search"
 				type="search"
-				placeholder="model, category, date…"
+				placeholder={t('index.placeholder')}
 				autocomplete="off"
 				spellcheck="false"
 				bind:value={ui.query}
@@ -92,31 +97,31 @@
 			<kbd>/</kbd>
 		</label>
 
-		<div class="tabs ui" role="group" aria-label="Category group">
+		<div class="tabs ui" role="group" aria-label={t('index.groups')}>
 			<button class="tab" aria-pressed={!ui.group} onclick={() => setGroup(null)}>
-				all<sup>{sessions.length}</sup>
+				{t('index.all')}<sup>{sessions.length}</sup>
 			</button>
 			{#each facets.groups as g (g.value)}
 				<button class="tab" aria-pressed={ui.group === g.value} onclick={() => setGroup(g.value)}>
-					{GROUP_LABELS[g.value] ?? g.value}<sup>{g.n}</sup>
+					{groupLabel(g.value)}<sup>{g.n}</sup>
 				</button>
 			{/each}
 			{#if stats.featured}
 				<button class="tab star" aria-pressed={ui.featured} onclick={() => (ui.featured = !ui.featured)}>
-					★ featured<sup>{stats.featured}</sup>
+					★ {t('index.featured')}<sup>{stats.featured}</sup>
 				</button>
 			{/if}
 		</div>
 
 		<div class="selects ui">
-			<select bind:value={ui.category} aria-label="Category">
-				<option value={null}>any category</option>
+			<select bind:value={ui.category} aria-label={t('index.category')}>
+				<option value={null}>{t('index.anyCategory')}</option>
 				{#each categoryOptions as c (c.value)}
 					<option value={c.value}>{categoryOption(c.value)} ({c.n})</option>
 				{/each}
 			</select>
-			<select bind:value={ui.model} aria-label="Model">
-				<option value={null}>any model</option>
+			<select bind:value={ui.model} aria-label={t('index.model')}>
+				<option value={null}>{t('index.anyModel')}</option>
 				{#each facets.models as m (m.value)}
 					<option value={m.value}>{modelName(m.value)} ({m.n})</option>
 				{/each}
@@ -124,14 +129,14 @@
 		</div>
 
 		<div class="meta-row ui">
-			<span class="count"><b>{filtered.length}</b> {filtered.length === 1 ? 'record' : 'records'}</span>
+			<span class="count">{t('index.records', filtered.length)}</span>
 			{#if hasFilters}
-				<button class="link" onclick={clearFilters}>clear</button>
+				<button class="link" onclick={clearFilters}>{t('index.clear')}</button>
 			{/if}
-			<div class="sort" role="group" aria-label="Sort">
-				<span class="faint">by</span>
+			<div class="sort" role="group" aria-label={t('index.sort')}>
+				<span class="faint">{t('index.by')}</span>
 				{#each Object.keys(SORTS) as key (key)}
-					<button class="sort-btn" aria-pressed={ui.sort === key} onclick={() => (ui.sort = key)}>{key}</button>
+					<button class="sort-btn" aria-pressed={ui.sort === key} onclick={() => (ui.sort = key)}>{t(`sort.${key}`)}</button>
 				{/each}
 			</div>
 		</div>
@@ -148,7 +153,7 @@
 					aria-current={s.id === activeId ? 'page' : undefined}
 				>
 					<span class="no ui">{numbers.get(s.id)}</span>
-					<span class="cat">{#if s.featured}<span class="star" title="Featured">★</span> {/if}{recordLabel(s)}</span>
+					<span class="cat">{#if s.featured}<span class="star" title={t('index.featuredOne')}>★</span> {/if}{recordLabel(s)}</span>
 					<span class="date ui">{formatDate(s.start)}</span>
 					<span class="models ui">{modelPair(s.models)}</span>
 					<span class="nums ui">
@@ -159,8 +164,8 @@
 			</li>
 		{:else}
 			<li class="empty ui">
-				nothing on record matches.
-				<button class="link" onclick={clearFilters}>clear filters</button>
+				{t('index.empty')}
+				<button class="link" onclick={clearFilters}>{t('index.clearFilters')}</button>
 			</li>
 		{/each}
 	</ol>
@@ -297,9 +302,8 @@
 		gap: 10px;
 		color: var(--faint);
 	}
-	.count b {
-		font-weight: 400;
-		color: var(--ink);
+	.count {
+		color: var(--dim);
 	}
 	.faint {
 		color: var(--faint);

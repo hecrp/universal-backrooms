@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 
 	/**
-	 * Ambient background: an ASCII nebula. Domain-warped fractal noise drifts slowly and is
-	 * ordered-dithered with a 4×4 Bayer matrix onto a density ramp. Only cells whose glyph
+	 * Ambient background: an ASCII nebula. Domain-warped fractal noise drifts, breathes and slowly
+	 * turns around the centre of the screen, so the clouds travel everywhere. It is ordered-dithered with a 4×4 Bayer matrix onto a density ramp. Only cells whose glyph
 	 * changes are redrawn, from a pre-rendered glyph atlas.
 	 */
 	let { theme = 'night', animate = true } = $props();
@@ -12,8 +12,8 @@
 	const LEVELS = RAMP.length;
 	const FONT_PX = 11;
 	const CELL_H = 14;
-	const FPS = 12;
-	const SCALE = 46; // cells per noise unit: larger means broader clouds
+	const FPS = 15;
+	const SCALE = 28; // cells per noise unit: larger means broader, fewer clouds
 	const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
 	let canvas = $state();
@@ -119,28 +119,42 @@
 		const aspect = CELL_H / cw;
 		const sw = cw * dpr;
 		const sh = CELL_H * dpr;
-		const drift = t * 0.018;
+		const drift = t * 0.08;
+		// The whole field turns slowly around the screen centre, and the warp strength breathes.
+		const angle = t * 0.022;
+		const cos = Math.cos(angle);
+		const sin = Math.sin(angle);
+		const cx = cols / SCALE / 2;
+		const cy = (rows * aspect) / SCALE / 2;
+		const warp = 2 + 0.9 * Math.sin(t * 0.15);
+		const ripple = t * 1.2;
 
 		for (let y = 0; y < rows; y++) {
 			const py = (y * aspect) / SCALE;
 			for (let x = 0; x < cols; x++) {
 				const px = x / SCALE;
+				const dx = px - cx;
+				const dy = py - cy;
+				const rx = cx + dx * cos - dy * sin;
+				const ry = cy + dx * sin + dy * cos;
 				// Warp the domain by another noise field: the clouds fold into themselves as they drift.
-				const qx = fbm(px + drift, py - drift * 0.7, 2);
-				const qy = fbm(px - drift * 0.5 + 5.2, py + 1.3, 2);
-				const n = fbm(px + 1.9 * qx - drift * 0.4, py + 1.9 * qy + drift * 0.3, 3);
+				const qx = fbm(rx + drift, ry - drift * 0.7 + 7.1, 2);
+				const qy = fbm(rx - drift * 0.6 + 5.2, ry + drift * 0.5 + 1.3, 2);
+				const n =
+					fbm(rx + warp * qx - drift * 0.8, ry + warp * qy + drift * 0.4, 3) +
+					0.035 * Math.sin(ripple + rx * 3 + ry * 2);
 
-				const q = Math.min(LEVELS - 1, Math.max(0, (n - 0.44) * 2.6) * (LEVELS - 1));
+				const q = Math.min(LEVELS - 1, Math.max(0, (n - 0.36) * 2.2) * (LEVELS - 1));
 				const base = Math.floor(q);
 				const level = Math.min(LEVELS - 1, base + (q - base > BAYER[(y & 3) * 4 + (x & 3)] ? 1 : 0));
 
 				const idx = y * cols + x;
 				if (levels[idx] === level) continue;
 				levels[idx] = level;
-				const dx = Math.round(x * sw);
-				const dy = Math.round(y * sh);
-				ctx.clearRect(dx, dy, Math.ceil(sw), Math.ceil(sh));
-				if (level) ctx.drawImage(atlas, level * sw, 0, sw, sh, dx, dy, sw, sh);
+				const ox = Math.round(x * sw);
+				const oy = Math.round(y * sh);
+				ctx.clearRect(ox, oy, Math.ceil(sw), Math.ceil(sh));
+				if (level) ctx.drawImage(atlas, level * sw, 0, sw, sh, ox, oy, sw, sh);
 			}
 		}
 	}

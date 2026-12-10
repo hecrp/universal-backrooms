@@ -7,6 +7,17 @@
 	import AsciiField from '$lib/components/AsciiField.svelte';
 	import { ui, prefs, persistPrefs, isTypingTarget, currentTheme, toggleTheme } from '$lib/ui.svelte.js';
 	import { randomSession } from '$lib/sessions.js';
+	import { t, locale, resolveLang, LANGS } from '$lib/i18n.svelte.js';
+
+	// Pixel icons on a 13×13 grid, drawn as rects so they sit with Departure Mono.
+	const SUN = [[4, 4, 5, 5], [6, 0, 1, 2], [6, 11, 1, 2], [0, 6, 2, 1], [11, 6, 2, 1], [2, 2, 1, 1], [10, 2, 1, 1], [2, 10, 1, 1], [10, 10, 1, 1]];
+	const MOON = [];
+	for (let y = 0; y < 13; y++)
+		for (let x = 0; x < 13; x++) {
+			const inDisc = (x - 6) ** 2 + (y - 6) ** 2 <= 30;
+			const inBite = (x - 9) ** 2 + (y - 3.5) ** 2 <= 20;
+			if (inDisc && !inBite) MOON.push([x, y, 1, 1]);
+		}
 
 	let { children } = $props();
 
@@ -19,7 +30,14 @@
 		prefs.fontSize;
 		prefs.fx;
 		prefs.theme;
+		prefs.lang;
 		persistPrefs();
+	});
+
+	// Runs after hydration, so the prerendered English HTML always hydrates cleanly first.
+	$effect(() => {
+		locale.current = resolveLang();
+		document.documentElement.lang = locale.current;
 	});
 
 	$effect(() => {
@@ -88,7 +106,7 @@
 
 <div class="shell" class:focus={ui.focus} class:home={isHome}>
 	<header class="topbar">
-		<button class="icon-btn menu" aria-label="Open index" onclick={() => (ui.drawer = !ui.drawer)}>
+		<button class="icon-btn menu" aria-label={t('nav.openIndex')} onclick={() => (ui.drawer = !ui.drawer)}>
 			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
 				<path d="M2 4h12M2 8h12M2 12h7" />
 			</svg>
@@ -97,19 +115,32 @@
 		<a href="/" class="wordmark" class:fx-flicker={prefs.fx}>
 			<span class="glyph ui" aria-hidden="true">▚</span>
 			<span class="name"><span class="name-pre">The Universal{" "}</span>Backrooms</span>
-			<span class="sub ui">machine dialogue, on record</span>
+			<span class="sub ui">{t('brand.sub')}</span>
 		</a>
 
 		<nav class="nav ui">
-			<button class="nav-link" onclick={enterRandom} title="Open a random session (Shift+R)">
-				random <kbd>⇧R</kbd>
+			<button class="nav-link random" onclick={enterRandom} title={t('nav.randomTitle')}>
+				{t('nav.random')} <kbd>⇧R</kbd>
 			</button>
-			<a class="nav-link" href="/about" class:active={page.url.pathname === '/about'}>about</a>
-			<div class="theme" role="group" aria-label="Theme (t)" title="Theme (t)">
-				<button aria-pressed={theme === 'day'} onclick={() => (prefs.theme = 'day')}>day</button>
-				<button aria-pressed={theme === 'night'} onclick={() => (prefs.theme = 'night')}>night</button>
+			<a class="nav-link" href="/about" class:active={page.url.pathname === '/about'}>{t('nav.about')}</a>
+			<div class="seg" role="group" aria-label={t('lang.label')}>
+				{#each LANGS as l (l)}
+					<button aria-pressed={locale.current === l} onclick={() => (prefs.lang = l)} lang={l}>{l}</button>
+				{/each}
 			</div>
-			<button class="nav-link keys" onclick={() => (ui.shortcuts = true)} aria-label="Keyboard shortcuts">
+			<button
+				class="icon-btn theme-btn"
+				onclick={toggleTheme}
+				aria-label={theme === 'day' ? t('theme.toNight') : t('theme.toDay')}
+				title={theme === 'day' ? t('theme.toNight') : t('theme.toDay')}
+			>
+				<svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+					{#each theme === 'day' ? SUN : MOON as [x, y, w, h], i (i)}
+						<rect {x} {y} width={w} height={h} />
+					{/each}
+				</svg>
+			</button>
+			<button class="nav-link keys" onclick={() => (ui.shortcuts = true)} aria-label={t('nav.keys')}>
 				<kbd>?</kbd>
 			</button>
 		</nav>
@@ -120,7 +151,7 @@
 			<SessionIndex activeId={currentId} />
 		</aside>
 		{#if ui.drawer}
-			<button class="scrim" aria-label="Close index" onclick={() => (ui.drawer = false)}></button>
+			<button class="scrim" aria-label={t('nav.closeIndex')} onclick={() => (ui.drawer = false)}></button>
 		{/if}
 		<main class="main">
 			{@render children()}
@@ -204,6 +235,7 @@
 		color: var(--dim);
 		font: inherit;
 		text-decoration: none;
+		white-space: nowrap;
 		cursor: pointer;
 		transition: color 0.12s, background-color 0.12s;
 	}
@@ -220,15 +252,21 @@
 	.keys {
 		padding: 0 4px;
 	}
+	.theme-btn {
+		color: var(--ink);
+	}
+	.theme-btn:hover {
+		color: var(--lamp-fg);
+	}
 
-	.theme {
+	.seg {
 		display: inline-flex;
-		margin: 0 6px;
+		margin: 0 4px 0 6px;
 		border: 1px solid var(--line-strong);
 	}
-	.theme button {
+	.seg button {
 		height: 24px;
-		padding: 0 9px;
+		padding: 0 7px;
 		border: 0;
 		background: none;
 		color: var(--faint);
@@ -236,10 +274,10 @@
 		cursor: pointer;
 		transition: color 0.12s, background-color 0.12s;
 	}
-	.theme button:hover {
+	.seg button:hover {
 		color: var(--ink);
 	}
-	.theme button[aria-pressed='true'] {
+	.seg button[aria-pressed='true'] {
 		background: var(--ink);
 		color: var(--bg);
 	}
@@ -295,7 +333,7 @@
 		.nav-link kbd {
 			display: none;
 		}
-		.theme {
+		.seg {
 			margin: 0 2px;
 		}
 
@@ -354,8 +392,12 @@
 	}
 
 	@media (max-width: 480px) {
-		.keys {
+		.keys,
+		.random {
 			display: none;
+		}
+		.nav-link {
+			padding: 0 6px;
 		}
 	}
 </style>

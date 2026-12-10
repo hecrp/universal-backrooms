@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import { t } from '$lib/i18n.svelte.js';
 </script>
 
 <svelte:head>
@@ -8,8 +9,8 @@
 
 <div class="err">
 	<p class="code">{page.status}</p>
-	<p class="msg">{page.status === 404 ? 'No record under this id. The corridor just keeps going.' : page.error?.message}</p>
-	<a class="ui" href="/">← back to the index</a>
+	<p class="msg">{page.status === 404 ? t('error.notFound') : page.error?.message}</p>
+	<a class="ui" href="/">{t('error.back')}</a>
 </div>
 
 <style>

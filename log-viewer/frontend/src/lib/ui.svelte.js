@@ -1,8 +1,8 @@
 import { browser } from '$app/environment';
 
 const PREFS_KEY = 'backrooms:prefs';
-// theme: null follows the system until the reader picks one.
-const DEFAULT_PREFS = { wrap: false, fontSize: 13, fx: true, theme: null };
+// theme and lang: null follows the system / browser until the reader picks one.
+const DEFAULT_PREFS = { wrap: false, fontSize: 13, fx: true, theme: null, lang: null };
 
 function loadPrefs() {
 	if (!browser) return { ...DEFAULT_PREFS };

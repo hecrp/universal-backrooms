@@ -1,39 +1,40 @@
 <script>
 	import { ui } from '$lib/ui.svelte.js';
+	import { t } from '$lib/i18n.svelte.js';
 
 	const GROUPS = [
 		{
-			title: 'Anywhere',
+			title: 'keys.anywhere',
 			keys: [
-				[['/'], 'search sessions'],
-				[['⌘', 'K'], 'search sessions (anywhere)'],
-				[['⇧', 'R'], 'open a random session'],
-				[['t'], 'day / night'],
-				[['?'], 'toggle this panel'],
-				[['esc'], 'close / exit']
+				[['/'], 'keys.search'],
+				[['⌘', 'K'], 'keys.searchAnywhere'],
+				[['⇧', 'R'], 'keys.random'],
+				[['t'], 'keys.theme'],
+				[['?'], 'keys.panel'],
+				[['esc'], 'keys.escape']
 			]
 		},
 		{
-			title: 'In a session',
+			title: 'keys.session',
 			keys: [
-				[['j'], 'next turn'],
-				[['k'], 'previous turn'],
-				[['g'], 'first turn'],
-				[['⇧', 'G'], 'last turn'],
-				[['['], 'previous session'],
-				[[']'], 'next session'],
-				[['c'], 'copy link to current turn']
+				[['j'], 'keys.next'],
+				[['k'], 'keys.prev'],
+				[['g'], 'keys.first'],
+				[['⇧', 'G'], 'keys.last'],
+				[['['], 'keys.prevSession'],
+				[[']'], 'keys.nextSession'],
+				[['c'], 'keys.copyLink']
 			]
 		},
 		{
-			title: 'Display',
+			title: 'keys.display',
 			keys: [
-				[['f'], 'focus mode'],
-				[['⇧', 'F'], 'fullscreen'],
-				[['w'], 'toggle line wrap'],
-				[['+'], 'larger text'],
-				[['-'], 'smaller text'],
-				[['0'], 'reset text size']
+				[['f'], 'keys.focus'],
+				[['⇧', 'F'], 'keys.fullscreen'],
+				[['w'], 'keys.wrap'],
+				[['+'], 'keys.larger'],
+				[['-'], 'keys.smaller'],
+				[['0'], 'keys.reset']
 			]
 		}
 	];
@@ -41,22 +42,22 @@
 
 {#if ui.shortcuts}
 	<div class="overlay" role="presentation" onclick={(e) => e.target === e.currentTarget && (ui.shortcuts = false)}>
-		<div class="panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+		<div class="panel" role="dialog" aria-modal="true" aria-label={t('nav.keys')}>
 			<header>
-				<span class="title">Keyboard</span>
-				<button class="icon-btn" aria-label="Close" onclick={() => (ui.shortcuts = false)}>
+				<span class="title">{t('keys.title')}</span>
+				<button class="icon-btn" aria-label={t('keys.close')} onclick={() => (ui.shortcuts = false)}>
 					<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.3"><path d="m2 2 8 8M10 2l-8 8" /></svg>
 				</button>
 			</header>
 			<div class="grid">
 				{#each GROUPS as group (group.title)}
 					<section>
-						<h3 class="ui">{group.title.toLowerCase()}</h3>
+						<h3 class="ui">{t(group.title)}</h3>
 						<dl>
 							{#each group.keys as [combo, desc] (desc)}
 								<div>
 									<dt>{#each combo as k (k)}<kbd>{k}</kbd>{/each}</dt>
-									<dd>{desc}</dd>
+									<dd>{t(desc)}</dd>
 								</div>
 							{/each}
 						</dl>

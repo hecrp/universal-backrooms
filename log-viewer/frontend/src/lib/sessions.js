@@ -1,4 +1,5 @@
 import index from '$lib/data/index.json';
+import { locale, t, localizeGroup, localizeCategory } from '$lib/i18n.svelte.js';
 
 /** @typedef {typeof index.sessions[number]} SessionSummary */
 
@@ -67,10 +68,15 @@ export function categoryName(category) {
 	return category.replace(/_(gallery|scenario)$/, '').replace(/_/g, ' ');
 }
 
-export function recordLabel(session) {
+export function groupLabel(group, lang = locale.current) {
+	return localizeGroup(GROUP_LABELS[group] ?? group, lang);
+}
+
+export function recordLabel(session, lang = locale.current) {
 	const group = GROUP_LABELS[session.group] ?? session.group;
 	const name = categoryName(session.category);
-	return name === group ? group : `${group} · ${name}`;
+	if (name === group) return localizeGroup(group, lang);
+	return `${localizeGroup(group, lang)} · ${localizeCategory(name, lang)}`;
 }
 
 const groupOf = new Map(sessions.map((s) => [s.category, s.group]));
@@ -81,8 +87,8 @@ export function categoryOption(category) {
 
 export function faultSummary(session) {
 	const parts = [];
-	if (session.refusals) parts.push(`${session.refusals} refused`);
-	if (session.faults) parts.push(`${session.faults} ${session.faults === 1 ? 'fault' : 'faults'}`);
+	if (session.refusals) parts.push(t('fault.refused', session.refusals));
+	if (session.faults) parts.push(t('fault.faults', session.faults));
 	return parts.join(' · ');
 }
 
@@ -112,7 +118,7 @@ export function formatTime(iso) {
 }
 
 export function modelPair(models) {
-	if (!models?.length) return 'unknown';
+	if (!models?.length) return t('model.unknown');
 	const names = models.map(modelName);
 	if (names.length === 1 || names[0] === names[1]) return names.length > 1 ? `${names[0]} ×2` : names[0];
 	return names.join(' ↔ ');
